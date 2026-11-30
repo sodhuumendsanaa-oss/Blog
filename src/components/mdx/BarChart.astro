@@ -1,0 +1,132 @@
+---
+export interface BarDatum {
+  label: string;
+  value: number;
+  highlight?: boolean;
+  displayValue?: string;
+}
+
+interface Props {
+  title: string;
+  subtitle?: string;
+  unit?: string;
+  source?: string;
+  data: BarDatum[];
+}
+
+const { title, subtitle, unit = '', source, data } = Astro.props;
+const maxValue = Math.max(...data.map((d) => d.value), 1);
+---
+
+<figure class="chart-card">
+  <figcaption class="chart-card__header">
+    <div class="chart-card__title">{title}</div>
+    {subtitle && <div class="chart-card__subtitle">{subtitle}</div>}
+  </figcaption>
+
+  <div class="bar-chart" role="img" aria-label={title}>
+    {data.map((item) => {
+      const pct = Math.max(2, Math.round((item.value / maxValue) * 1000) / 10);
+      const formatted = item.displayValue ?? `${item.value.toLocaleString('en-US')}${unit}`;
+      return (
+        <div class={`bar-row ${item.highlight ? 'bar-row--highlight' : ''}`}>
+          <div class="bar-row__meta">
+            <span class="bar-row__label">{item.label}</span>
+            <span class="bar-row__value">{formatted}</span>
+          </div>
+          <div class="bar-row__track">
+            <div class="bar-row__fill" style={`width: ${pct}%;`} />
+          </div>
+        </div>
+      );
+    })}
+  </div>
+
+  {source && <div class="chart-card__source">Эх сурвалж: {source}</div>}
+</figure>
+
+<style>
+  .chart-card {
+    margin: 2rem 0;
+    padding: 1.35rem 1.45rem;
+    border-radius: var(--radius);
+    border: 1px solid var(--border);
+    background: var(--bg-elevated);
+    box-shadow: var(--shadow-sm);
+  }
+
+  .chart-card__header {
+    margin-bottom: 1.2rem;
+  }
+
+  .chart-card__title {
+    font-size: 1.05rem;
+    font-weight: 700;
+    line-height: 1.35;
+    color: var(--text);
+  }
+
+  .chart-card__subtitle {
+    margin-top: 0.2rem;
+    font-size: 0.86rem;
+    color: var(--text-muted);
+  }
+
+  .bar-chart {
+    display: flex;
+    flex-direction: column;
+    gap: 0.9rem;
+  }
+
+  .bar-row__meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 0.75rem;
+    margin-bottom: 0.32rem;
+    font-size: 0.9rem;
+  }
+
+  .bar-row__label {
+    font-weight: 600;
+    color: var(--text);
+  }
+
+  .bar-row__value {
+    font-family: var(--font-mono);
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--text-muted);
+    white-space: nowrap;
+  }
+
+  .bar-row--highlight .bar-row__value {
+    color: var(--accent);
+  }
+
+  .bar-row__track {
+    width: 100%;
+    height: 12px;
+    border-radius: 999px;
+    background: var(--bg-subtle);
+    overflow: hidden;
+  }
+
+  .bar-row__fill {
+    height: 100%;
+    border-radius: 999px;
+    background: linear-gradient(90deg, var(--accent), color-mix(in srgb, var(--accent) 75%, #6366f1));
+  }
+
+  .bar-row--highlight .bar-row__fill {
+    background: linear-gradient(90deg, var(--highlight), #f97316);
+  }
+
+  .chart-card__source {
+    margin-top: 1.05rem;
+    padding-top: 0.75rem;
+    border-top: 1px solid var(--border);
+    font-size: 0.78rem;
+    color: var(--text-faint);
+  }
+</style>

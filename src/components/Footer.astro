@@ -1,0 +1,82 @@
+---
+import { SITE } from '@/site.config';
+const year = new Date().getFullYear();
+---
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <div>
+      <div class="footer-brand">{SITE.shortTitle}</div>
+      <p class="footer-desc">{SITE.description}</p>
+    </div>
+    <div class="footer-links">
+      <a href="/blog">Нийтлэлүүд</a>
+      <a href="/tags">Сэдвүүд</a>
+      <a href="/rss.xml">RSS Feed</a>
+      <a href={SITE.social.facebook} target="_blank" rel="noopener noreferrer">
+        Facebook Page
+      </a>
+    </div>
+  </div>
+  <div class="container footer-bottom">
+    <span>© {year} {SITE.shortTitle}. Бүх эрх хуулиар хамгаалагдсан.</span>
+    <span>Astro + Cloudflare Pages</span>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    margin-top: 5rem;
+    border-top: 1px solid var(--border);
+    background: var(--bg-elevated);
+  }
+
+  .footer-inner {
+    padding: 2.5rem 1.25rem 1.75rem;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 1.5rem;
+  }
+
+  .footer-brand {
+    font-weight: 800;
+    font-size: 1.05rem;
+    color: var(--text);
+  }
+
+  .footer-desc {
+    margin: 0.4rem 0 0;
+    max-width: 440px;
+    font-size: 0.88rem;
+    color: var(--text-muted);
+    line-height: 1.6;
+  }
+
+  .footer-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.2rem;
+    align-items: flex-start;
+    font-size: 0.9rem;
+  }
+
+  .footer-links a {
+    color: var(--text-muted);
+  }
+
+  .footer-links a:hover {
+    color: var(--accent);
+  }
+
+  .footer-bottom {
+    padding: 1rem 1.25rem 1.75rem;
+    border-top: 1px solid var(--border);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.75rem;
+    font-size: 0.8rem;
+    color: var(--text-faint);
+  }
+</style>

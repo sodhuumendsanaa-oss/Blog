@@ -1,0 +1,97 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { getPublishedPosts, slugifyTag } from '@/utils/blog';
+
+const posts = await getPublishedPosts();
+const tagMap = new Map<string, { label: string; count: number }>();
+
+for (const post of posts) {
+  for (const tag of post.data.tags) {
+    const slug = slugifyTag(tag);
+    const existing = tagMap.get(slug);
+    if (existing) {
+      existing.count += 1;
+    } else {
+      tagMap.set(slug, { label: tag, count: 1 });
+    }
+  }
+}
+
+const sortedTags = [...tagMap.entries()].sort((a, b) => b[1].count - a[1].count);
+---
+
+<BaseLayout
+  title="Сэдвүүд"
+  description="Нийтлэлүүдийг технологи, компани болон инженерчлэлийн сэдвүүдээр шүүж унших."
+>
+  <section class="container page-shell">
+    <header class="page-head">
+      <h1>Сэдвүүд</h1>
+      <p>Сонирхсон технологи эсвэл чиглэлээрээ нийтлэлүүдийг шүүж уншаарай.</p>
+    </header>
+
+    <div class="tags-grid">
+      {sortedTags.map(([slug, info]) => (
+        <a href={`/tags/${slug}`} class="tag-card">
+          <span class="tag-card__name">#{info.label}</span>
+          <span class="tag-card__count">{info.count} нийтлэл</span>
+        </a>
+      ))}
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .page-shell {
+    padding-top: 2.75rem;
+  }
+
+  .page-head {
+    margin-bottom: 2rem;
+  }
+
+  .page-head h1 {
+    margin: 0;
+    font-size: 2rem;
+    letter-spacing: -0.025em;
+  }
+
+  .page-head p {
+    margin: 0.45rem 0 0;
+    color: var(--text-muted);
+  }
+
+  .tags-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+    gap: 0.9rem;
+  }
+
+  .tag-card {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 1.2rem;
+    border-radius: var(--radius);
+    border: 1px solid var(--border);
+    background: var(--bg-elevated);
+    color: var(--text);
+    box-shadow: var(--shadow-sm);
+    transition: border-color 0.15s ease, transform 0.15s ease;
+  }
+
+  .tag-card:hover {
+    text-decoration: none;
+    border-color: var(--accent);
+    transform: translateY(-2px);
+  }
+
+  .tag-card__name {
+    font-weight: 700;
+  }
+
+  .tag-card__count {
+    font-size: 0.82rem;
+    color: var(--text-faint);
+  }
+</style>

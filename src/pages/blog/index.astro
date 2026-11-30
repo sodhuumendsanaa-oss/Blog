@@ -1,0 +1,52 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import PostCard from '@/components/PostCard.astro';
+import { getPublishedPosts } from '@/utils/blog';
+
+const posts = await getPublishedPosts();
+---
+
+<BaseLayout
+  title="Нийтлэлүүд"
+  description="Big Tech, системийн архитектур, AI болон инженерчлэлийн бүх нийтлэлүүдийн архив."
+>
+  <section class="container page-shell">
+    <header class="page-head">
+      <h1>Бүх нийтлэлүүд</h1>
+      <p>Нийт {posts.length} задлан шинжилгээ нийтлэгдсэн байна.</p>
+    </header>
+
+    <div class="archive-list">
+      {posts.map((post) => (
+        <PostCard post={post} />
+      ))}
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .page-shell {
+    padding-top: 2.75rem;
+  }
+
+  .page-head {
+    margin-bottom: 2rem;
+  }
+
+  .page-head h1 {
+    margin: 0;
+    font-size: 2rem;
+    letter-spacing: -0.025em;
+  }
+
+  .page-head p {
+    margin: 0.45rem 0 0;
+    color: var(--text-muted);
+  }
+
+  .archive-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 1.2rem;
+  }
+</style>

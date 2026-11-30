@@ -1,0 +1,71 @@
+---
+interface Props {
+  title?: string;
+  type?: 'takeaway' | 'info' | 'warning';
+}
+
+const { title, type = 'info' } = Astro.props;
+
+const defaultTitles: Record<NonNullable<Props['type']>, string> = {
+  takeaway: 'Гол дүгнэлт',
+  info: 'Тэмдэглэл',
+  warning: 'Анхаарах зүйл',
+};
+
+const heading = title ?? defaultTitles[type];
+---
+
+<aside class={`callout callout--${type}`}>
+  <div class="callout__title">{heading}</div>
+  <div class="callout__body">
+    <slot />
+  </div>
+</aside>
+
+<style>
+  .callout {
+    margin: 1.75rem 0;
+    padding: 1.1rem 1.3rem;
+    border-radius: var(--radius);
+    border: 1px solid var(--border);
+    background: var(--bg-elevated);
+    box-shadow: var(--shadow-sm);
+  }
+
+  .callout--takeaway {
+    border-left: 4px solid var(--highlight);
+    background: color-mix(in srgb, var(--highlight-soft) 45%, var(--bg-elevated));
+  }
+
+  .callout--info {
+    border-left: 4px solid var(--accent);
+    background: color-mix(in srgb, var(--accent-soft) 45%, var(--bg-elevated));
+  }
+
+  .callout--warning {
+    border-left: 4px solid #ef4444;
+    background: color-mix(in srgb, rgba(239, 68, 68, 0.12) 45%, var(--bg-elevated));
+  }
+
+  .callout__title {
+    font-weight: 700;
+    font-size: 0.92rem;
+    letter-spacing: 0.01em;
+    margin-bottom: 0.4rem;
+    color: var(--text);
+  }
+
+  .callout__body {
+    font-size: 0.97rem;
+    line-height: 1.7;
+    color: var(--text-muted);
+  }
+
+  .callout__body :global(p:first-child) {
+    margin-top: 0;
+  }
+
+  .callout__body :global(p:last-child) {
+    margin-bottom: 0;
+  }
+</style>

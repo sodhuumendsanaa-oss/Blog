@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+# Update this domain once your .mn domain is connected in Cloudflare Pages
+Sitemap: https://example.mn/sitemap-index.xml

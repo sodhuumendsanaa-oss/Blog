@@ -1,0 +1,93 @@
+---
+title: "Яагаад Big Tech компаниуд AI дэд бүтцэд жилд 100 тэрбум доллар зарцуулж байна вэ?"
+description: "Hyperscaler-үүдийн GPU кластер, цахилгаан эрчим хүчний хязгаарлалт болон 1 сая токены inference зардлын бууралтыг дата график дээр задлан шинжиллээ."
+pubDate: 2026-11-30
+category: "Big Tech"
+tags:
+  - AI
+  - Infrastructure
+  - BigTech
+  - Economics
+keyTakeaway: "AI загвар сургах зардал өсөж байгаа ч архитектур ба техник хангамжийн оновчлолын ачаар 1 сая токены inference үнэ 2 жилд 10 дахин буурч, бүтээгдэхүүн хөгжүүлэгчдэд шинэ зах зээл нээж байна."
+facebookHook: "Big Tech-үүд жилд $100B зарцуулж байхад AI ашиглах үнэ яагаад 10 дахин хямдарсан бэ? 👀"
+sources:
+  - title: "Cloudflare Pages Documentation"
+    url: "https://developers.cloudflare.com/pages/"
+    publisher: "Cloudflare"
+    date: "2026"
+  - title: "Astro Content Collections Guide"
+    url: "https://docs.astro.build/en/guides/content-collections/"
+    publisher: "Astro Docs"
+    date: "2026"
+---
+
+import StatGrid from '@/components/mdx/StatGrid.astro';
+import BarChart from '@/components/mdx/BarChart.astro';
+import LineChart from '@/components/mdx/LineChart.astro';
+import Callout from '@/components/mdx/Callout.astro';
+
+Энэ бол таны шинэ **Astro + MDX** блогт зориулсан жишээ нийтлэл юм. Та өөрийн бодит Big Tech эсвэл инженерчлэлийн нийтлэлээ бичихдээ энэ файлыг загвар болгон ашиглаад, эсвэл `npm run new-post` командаар шинэ `.mdx` файл үүсгэж болно.
+
+<StatGrid
+  items={[
+    { label: 'Хөрөнгө оруулалтын өсөлт', value: '3.2x', note: 'Сүүлийн 3 жилийн CapEx чиг хандлага (жишээ дата)' },
+    { label: 'Inference үнийн бууралт', value: '-90%', note: 'Ижил чанартай загварын 1M токен тутамд' },
+    { label: 'Статик хуудас ачаалах', value: '<100ms', note: 'Cloudflare Edge дээрх HTML кэш' },
+  ]}
+/>
+
+## 1. Инженерчлэлийн үндсэн сорилт: Сургалт vs Ажиллуулалт (Inference)
+
+AI системийн зардлыг хоёр тусдаа давхаргад хувааж харах нь чухал:
+
+1. **Pre-training (Сургалт):** Нэг удаагийн асар өндөр CapEx шаардана — мянга мянган GPU-г InfiniBand сүлжээгээр холбож сараар тасралтгүй ажиллуулдаг.
+2. **Inference (Ажиллуулалт):** Хэрэглэгчийн хүсэлт бүрд гардаг хувьсах зардал бөгөөд KV-cache, quantization (FP8/INT4), Mixture-of-Experts (MoE) зэрэг оновчлолоор хурдтай хямдарч байна.
+
+<BarChart
+  title="Жишээ харьцуулалт: Инженерчлэлийн давхарга бүрийн зардал бууруулах нөлөө"
+  subtitle="Токен тутамд ногдох харьцангуй хэмнэлт (%)"
+  unit="%"
+  source="Дотоод жишээ өгөгдөл (өөрийн судалгааны тоогоор солино уу)"
+  data={[
+    { label: 'Mixture-of-Experts (MoE) архитектур', value: 62, highlight: true },
+    { label: 'FP8 / INT4 Quantization', value: 45 },
+    { label: 'Speculative Decoding', value: 38 },
+    { label: 'KV-Cache Prompt Caching', value: 54 },
+  ]}
+/>
+
+## 2. Цаг хугацааны чиг хандлага (Trend Graph)
+
+Та `.mdx` дотор `<LineChart />` компонентийг шууд дуудаж, JavaScript ачаалахгүй цэвэр SVG график үүсгэж чадна. Энэ график нь харанхуй болон гэрэлтэй горимд автоматаар зохицдог.
+
+<LineChart
+  title="Жишээ чиг хандлага: 1 сая токены харьцангуй зардал"
+  subtitle="Жил тутам буурч буй индекс (USD, жишээ өгөгдөл)"
+  unit="$"
+  source="Жишээ дата — бодит нийтлэлдээ эх сурвалжаа оруулна уу"
+  data={[
+    { label: '2023 Q1', value: 30 },
+    { label: '2023 Q4', value: 15 },
+    { label: '2024 Q2', value: 5 },
+    { label: '2025 Q1', value: 2.5 },
+    { label: '2026 Q1', value: 1.2 },
+  ]}
+/>
+
+<Callout type="takeaway" title="Facebook Reel-д зориулсан зөвлөмж">
+  Энэ нийтлэлийн frontmatter доторх <code>keyTakeaway</code> болон <code>facebookHook</code> талбаруудыг шууд хуулж Claude + Remotion/Manim руу өгснөөр 30–60 секундийн 9:16 анимэйшн видео бэлтгэхэд хялбар болно.
+</Callout>
+
+## 3. Код болон техникийн тайлбар
+
+Инженерчлэлийн нийтлэлдээ код оруулахад Shiki автоматаар өнгөөр ялгаж (syntax highlighting) build хийх үед статик HTML болгоно:
+
+```ts
+// Жишээ: 1 сая токены зардал тооцоолох энгийн функц
+export function estimateMonthlyCost(requestsPerDay: number, avgTokens: number, pricePerMillion: number) {
+  const monthlyTokens = requestsPerDay * avgTokens * 30;
+  return (monthlyTokens / 1_000_000) * pricePerMillion;
+}
+```
+
+Нийтлэлийн төгсгөлд frontmatter дотор бичсэн `sources` жагсаалт автоматаар **Эх сурвалжууд** хэсэг болон харагдана.

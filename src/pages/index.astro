@@ -1,0 +1,211 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import PostCard from '@/components/PostCard.astro';
+import { SITE } from '@/site.config';
+import { getPublishedPosts, slugifyTag } from '@/utils/blog';
+
+const posts = await getPublishedPosts();
+const [featuredPost, ...recentPosts] = posts;
+
+const tagCounts = new Map<string, number>();
+for (const post of posts) {
+  for (const tag of post.data.tags) {
+    tagCounts.set(tag, (tagCounts.get(tag) ?? 0) + 1);
+  }
+}
+const topTags = [...tagCounts.entries()]
+  .sort((a, b) => b[1] - a[1])
+  .slice(0, 10);
+---
+
+<BaseLayout>
+  <section class="hero">
+    <div class="container">
+      <div class="hero-badge">Инженерчлэл · Big Tech · Дата задлан шинжилгээ</div>
+      <h1 class="hero-title">
+        Технологийн том шийдвэрүүдийг<br />
+        <span>дата ба архитектур</span> дээр задлах нь
+      </h1>
+      <p class="hero-desc">{SITE.description}</p>
+      <div class="hero-actions">
+        <a href="/blog" class="btn-primary">Бүх нийтлэл унших</a>
+        <a href="/tags" class="btn-secondary">Сэдвүүдээр шүүх</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="container section-block">
+    {featuredPost ? (
+      <>
+        <div class="section-head">
+          <h2>Шинэ нийтлэл</h2>
+          <a href="/blog">Бүгдийг харах →</a>
+        </div>
+        <PostCard post={featuredPost} featured />
+      </>
+    ) : (
+      <div class="empty-state">
+        Одоогоор нийтлэгдсэн өгүүлэл алга байна. <code>src/content/blog/</code> хавтсанд анхны <code>.mdx</code> файлаа нэмээрэй.
+      </div>
+    )}
+  </section>
+
+  {recentPosts.length > 0 && (
+    <section class="container section-block">
+      <div class="section-head">
+        <h2>Сүүлийн задлан шинжилгээнүүд</h2>
+      </div>
+      <div class="posts-grid">
+        {recentPosts.slice(0, 6).map((post) => (
+          <PostCard post={post} />
+        ))}
+      </div>
+    </section>
+  )}
+
+  {topTags.length > 0 && (
+    <section class="container section-block">
+      <div class="section-head">
+        <h2>Түгээмэл сэдвүүд</h2>
+        <a href="/tags">Бүх сэдэв →</a>
+      </div>
+      <div class="tags-wrap">
+        {topTags.map(([tag, count]) => (
+          <a href={`/tags/${slugifyTag(tag)}`} class="tag-pill">
+            #{tag} <span class="tag-count">({count})</span>
+          </a>
+        ))}
+      </div>
+    </section>
+  )}
+</BaseLayout>
+
+<style>
+  .hero {
+    padding: 4rem 0 2.75rem;
+    border-bottom: 1px solid var(--border);
+    background: radial-gradient(
+      ellipse 80% 60% at 50% -10%,
+      color-mix(in srgb, var(--accent-soft) 70%, transparent),
+      transparent
+    );
+  }
+
+  .hero-badge {
+    display: inline-block;
+    padding: 0.3rem 0.8rem;
+    border-radius: 999px;
+    border: 1px solid color-mix(in srgb, var(--accent) 30%, var(--border));
+    background: var(--bg-elevated);
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--accent-text);
+    margin-bottom: 1.15rem;
+  }
+
+  .hero-title {
+    margin: 0;
+    max-width: 760px;
+    font-size: clamp(2rem, 4.5vw, 3.1rem);
+    line-height: 1.18;
+    letter-spacing: -0.03em;
+    color: var(--text);
+  }
+
+  .hero-title span {
+    color: var(--accent);
+  }
+
+  .hero-desc {
+    margin: 1.1rem 0 0;
+    max-width: 620px;
+    font-size: 1.08rem;
+    color: var(--text-muted);
+    line-height: 1.7;
+  }
+
+  .hero-actions {
+    margin-top: 1.75rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+
+  .btn-primary,
+  .btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.68rem 1.2rem;
+    border-radius: 10px;
+    font-size: 0.92rem;
+    font-weight: 600;
+  }
+
+  .btn-primary {
+    background: var(--accent);
+    color: #ffffff;
+  }
+
+  .btn-primary:hover {
+    text-decoration: none;
+    filter: brightness(1.06);
+  }
+
+  .btn-secondary {
+    background: var(--bg-elevated);
+    color: var(--text);
+    border: 1px solid var(--border-strong);
+  }
+
+  .btn-secondary:hover {
+    text-decoration: none;
+    border-color: var(--accent);
+  }
+
+  .section-block {
+    margin-top: 3rem;
+  }
+
+  .section-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    margin-bottom: 1.15rem;
+  }
+
+  .section-head h2 {
+    margin: 0;
+    font-size: 1.3rem;
+    letter-spacing: -0.02em;
+  }
+
+  .section-head a {
+    font-size: 0.9rem;
+    font-weight: 600;
+  }
+
+  .posts-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 1.15rem;
+  }
+
+  .tags-wrap {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+  }
+
+  .tag-count {
+    margin-left: 0.25rem;
+    opacity: 0.7;
+  }
+
+  .empty-state {
+    padding: 2rem;
+    border-radius: var(--radius);
+    border: 1px dashed var(--border-strong);
+    color: var(--text-muted);
+    text-align: center;
+  }
+</style>

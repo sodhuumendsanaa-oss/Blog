@@ -1,0 +1,207 @@
+---
+export interface LineDatum {
+  label: string;
+  value: number;
+}
+
+interface Props {
+  title: string;
+  subtitle?: string;
+  unit?: string;
+  source?: string;
+  data: LineDatum[];
+}
+
+const { title, subtitle, unit = '', source, data } = Astro.props;
+
+const width = 680;
+const height = 270;
+const padLeft = 56;
+const padRight = 26;
+const padTop = 28;
+const padBottom = 42;
+const innerW = width - padLeft - padRight;
+const innerH = height - padTop - padBottom;
+
+const values = data.map((d) => d.value);
+const rawMax = Math.max(...values, 1);
+const rawMin = Math.min(...values, 0);
+const minVal = rawMin > 0 ? 0 : rawMin;
+const maxVal = rawMax === minVal ? minVal + 1 : rawMax * 1.12;
+
+const points = data.map((d, i) => {
+  const x =
+    data.length === 1
+      ? padLeft + innerW / 2
+      : padLeft + (i / (data.length - 1)) * innerW;
+  const y = padTop + innerH - ((d.value - minVal) / (maxVal - minVal)) * innerH;
+  return { ...d, x, y };
+});
+
+const linePath = points
+  .map((p, i) => `${i === 0 ? 'M' : 'L'} ${p.x.toFixed(1)} ${p.y.toFixed(1)}`)
+  .join(' ');
+
+const areaPath =
+  points.length > 0
+    ? `${linePath} L ${points[points.length - 1].x.toFixed(1)} ${(padTop + innerH).toFixed(1)} L ${points[0].x.toFixed(1)} ${(padTop + innerH).toFixed(1)} Z`
+    : '';
+
+const yTicks = [0, 0.25, 0.5, 0.75, 1].map((t) => {
+  const val = minVal + t * (maxVal - minVal);
+  const y = padTop + innerH - t * innerH;
+  return { val: Math.round(val * 10) / 10, y };
+});
+
+const gradId = `line-grad-${Math.abs(
+  title.split('').reduce((acc, ch) => acc * 31 + ch.charCodeAt(0), 7)
+)}`;
+---
+
+<figure class="chart-card">
+  <figcaption class="chart-card__header">
+    <div class="chart-card__title">{title}</div>
+    {subtitle && <div class="chart-card__subtitle">{subtitle}</div>}
+  </figcaption>
+
+  <div class="line-chart-wrap">
+    <svg
+      viewBox={`0 0 ${width} ${height}`}
+      role="img"
+      aria-label={title}
+      class="line-chart-svg"
+    >
+      <defs>
+        <linearGradient id={gradId} x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="var(--accent)" stop-opacity="0.28" />
+          <stop offset="100%" stop-color="var(--accent)" stop-opacity="0.01" />
+        </linearGradient>
+      </defs>
+
+      {yTicks.map((tick) => (
+        <g>
+          <line
+            x1={padLeft}
+            y1={tick.y}
+            x2={width - padRight}
+            y2={tick.y}
+            stroke="var(--border)"
+            stroke-dasharray="4 4"
+          />
+          <text
+            x={padLeft - 10}
+            y={tick.y + 4}
+            text-anchor="end"
+            class="axis-text"
+          >
+            {`${tick.val}${unit}`}
+          </text>
+        </g>
+      ))}
+
+      {areaPath && <path d={areaPath} fill={`url(#${gradId})`} />}
+      {linePath && (
+        <path
+          d={linePath}
+          fill="none"
+          stroke="var(--accent)"
+          stroke-width="3"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+      )}
+
+      {points.map((p) => (
+        <g>
+          <circle
+            cx={p.x}
+            cy={p.y}
+            r="4.5"
+            fill="var(--bg-elevated)"
+            stroke="var(--accent)"
+            stroke-width="2.5"
+          />
+          <text
+            x={p.x}
+            y={p.y - 11}
+            text-anchor="middle"
+            class="point-label"
+          >
+            {`${p.value}${unit}`}
+          </text>
+          <text
+            x={p.x}
+            y={height - 14}
+            text-anchor="middle"
+            class="axis-text"
+          >
+            {p.label}
+          </text>
+        </g>
+      ))}
+    </svg>
+  </div>
+
+  {source && <div class="chart-card__source">Эх сурвалж: {source}</div>}
+</figure>
+
+<style>
+  .chart-card {
+    margin: 2rem 0;
+    padding: 1.35rem 1.45rem;
+    border-radius: var(--radius);
+    border: 1px solid var(--border);
+    background: var(--bg-elevated);
+    box-shadow: var(--shadow-sm);
+  }
+
+  .chart-card__header {
+    margin-bottom: 0.9rem;
+  }
+
+  .chart-card__title {
+    font-size: 1.05rem;
+    font-weight: 700;
+    line-height: 1.35;
+    color: var(--text);
+  }
+
+  .chart-card__subtitle {
+    margin-top: 0.2rem;
+    font-size: 0.86rem;
+    color: var(--text-muted);
+  }
+
+  .line-chart-wrap {
+    width: 100%;
+    overflow-x: auto;
+  }
+
+  .line-chart-svg {
+    width: 100%;
+    height: auto;
+    display: block;
+    min-width: 440px;
+  }
+
+  .axis-text {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    fill: var(--text-faint);
+  }
+
+  .point-label {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 700;
+    fill: var(--text);
+  }
+
+  .chart-card__source {
+    margin-top: 0.85rem;
+    padding-top: 0.75rem;
+    border-top: 1px solid var(--border);
+    font-size: 0.78rem;
+    color: var(--text-faint);
+  }
+</style>

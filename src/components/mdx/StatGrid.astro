@@ -1,0 +1,63 @@
+---
+interface StatItem {
+  label: string;
+  value: string;
+  note?: string;
+}
+
+interface Props {
+  items: StatItem[];
+}
+
+const { items } = Astro.props;
+---
+
+<div class="stat-grid">
+  {items.map((item) => (
+    <div class="stat-card">
+      <div class="stat-card__value">{item.value}</div>
+      <div class="stat-card__label">{item.label}</div>
+      {item.note && <div class="stat-card__note">{item.note}</div>}
+    </div>
+  ))}
+</div>
+
+<style>
+  .stat-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+    gap: 0.9rem;
+    margin: 1.75rem 0;
+  }
+
+  .stat-card {
+    background: var(--bg-elevated);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.05rem 1.15rem;
+    box-shadow: var(--shadow-sm);
+  }
+
+  .stat-card__value {
+    font-size: 1.55rem;
+    font-weight: 800;
+    letter-spacing: -0.025em;
+    color: var(--accent);
+    line-height: 1.2;
+  }
+
+  .stat-card__label {
+    margin-top: 0.35rem;
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: var(--text);
+    line-height: 1.4;
+  }
+
+  .stat-card__note {
+    margin-top: 0.2rem;
+    font-size: 0.78rem;
+    color: var(--text-faint);
+    line-height: 1.4;
+  }
+</style>

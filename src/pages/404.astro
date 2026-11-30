@@ -1,0 +1,52 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+---
+
+<BaseLayout title="404 — Хуудас олдсонгүй">
+  <section class="container-narrow not-found">
+    <div class="code">404</div>
+    <h1>Энэ хуудас олдсонгүй</h1>
+    <p>Таны хайсан нийтлэл эсвэл холбоос устсан, эсвэл хаяг нь өөрчлөгдсөн байж магадгүй.</p>
+    <a href="/" class="home-btn">Нүүр хуудас руу буцах</a>
+  </section>
+</BaseLayout>
+
+<style>
+  .not-found {
+    padding: 6rem 1.25rem;
+    text-align: center;
+  }
+
+  .code {
+    font-family: var(--font-mono);
+    font-size: 3.5rem;
+    font-weight: 800;
+    color: var(--accent);
+    line-height: 1;
+  }
+
+  h1 {
+    margin: 0.75rem 0 0.5rem;
+    font-size: 1.75rem;
+  }
+
+  p {
+    color: var(--text-muted);
+    margin: 0 auto 1.75rem;
+    max-width: 460px;
+  }
+
+  .home-btn {
+    display: inline-flex;
+    padding: 0.7rem 1.25rem;
+    border-radius: 10px;
+    background: var(--accent);
+    color: #ffffff;
+    font-weight: 600;
+  }
+
+  .home-btn:hover {
+    text-decoration: none;
+    filter: brightness(1.06);
+  }
+</style>
