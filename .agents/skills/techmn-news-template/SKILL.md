@@ -67,15 +67,16 @@ sources:
 8. **Dark-Header Comparison Table**:
    Standard Markdown pipe tables automatically render with dark slate headers.
 
-## Article Structure Blueprint
+## Article Structure & Anti-Repetition Rules
 
-Use the starter file at [resources/post-template.mdx](./resources/post-template.mdx):
+Do **NOT** force every article into the exact same outline or length! Vary the structure, headings, visual mix, and word count so consecutive posts feel fresh rather than formulaic:
 
-1. `## Оршил` — Hook + relatable framing question in bold quotes (`**«...»**`) + `<Callout type="note">`.
-2. `## Энэ мэдээ хэнд хамаатай вэ?` — 2-3 clear bullet points for target readers.
-3. `## Гол 3 өөрчлөлт ба тоо баримт` (or `## Энгийнээр ойлгох 3 гол онцлог`) — numbered `### 1.`, `### 2.`, `### 3.` sections combining `<StatGrid />`, a Markdown comparison table, and `<BarChart />` / `<LineChart />`.
-4. Closing `## Яагаад ... вэ?` / `## Хаанаас ашиглах вэ?` section with a crisp takeaway and primary link.
-5. `sources` frontmatter renders automatically as **Эх сурвалжууд** at the bottom.
+- **Vary Openings:** Start directly with a punchy lead paragraph, a surprising stat, a `<QuoteCard />`, or a question — do not repeat `## Оршил` on every single article.
+- **Vary Headings:** Write natural, story-specific Mongolian headings (`## Юу өөрчлөгдөв?`, `## Хэн хожиж, хэн хохирох вэ?`, `## Хөшигний ард`, `## Товчхондоо`) instead of reusing identical section titles.
+- **Vary Length:** Match length to the story's depth — quick **Flash Briefings** (~300–450 words, 2–3 min read), **Standard Explainers** (~550–800 words, 3–5 min read), or **Deep Dives** (~950–1,400 words, 6–8 min read).
+- **Vary Visual Blocks:** Pick 1–3 complementary blocks (`StatGrid`, `BeforeAfter`, `FlowSteps`, `Timeline`, `QuoteCard`, `ChatPreview`, `BarChart`, `LineChart`, Markdown table) that best fit the story instead of dropping the same trio into every post.
+- Optional starter blueprint (only as a baseline when needed): [resources/post-template.mdx](./resources/post-template.mdx).
+- `sources` frontmatter always renders automatically as **Эх сурвалжууд** at the bottom.
 
 ## Verification & Publishing Checklist
 
