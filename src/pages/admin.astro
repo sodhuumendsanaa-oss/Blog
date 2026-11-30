@@ -1,5 +1,6 @@
 ---
 import '@/styles/global.css';
+import BrandLogo from '@/components/BrandLogo.astro';
 import { SITE } from '@/site.config';
 ---
 
@@ -23,8 +24,7 @@ import { SITE } from '@/site.config';
     <header class="adm-topbar">
       <div class="adm-topbar__left">
         <a href="/" class="adm-logo" title="Сайт руу буцах">
-          <span class="adm-logo__mark">M</span>
-          <span>{SITE.shortTitle} Admin</span>
+          <BrandLogo size="sm" suffix="Admin" />
         </a>
         <span id="conn-badge" class="adm-badge adm-badge--off">Холбогдоогүй</span>
       </div>

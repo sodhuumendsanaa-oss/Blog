@@ -1,0 +1,73 @@
+---
+interface Props {
+  size?: 'sm' | 'md';
+  suffix?: string;
+}
+
+const { size = 'md', suffix } = Astro.props;
+const iconPx = size === 'sm' ? 24 : 30;
+---
+
+<span class={`brand-lockup brand-lockup--${size}`}>
+  <svg
+    width={iconPx}
+    height={iconPx}
+    viewBox="0 0 64 64"
+    fill="none"
+    aria-hidden="true"
+    class="brand-lockup__icon"
+  >
+    <rect width="64" height="64" rx="14" fill="#171923" />
+    <rect x="12" y="17" width="20" height="6" rx="2" fill="#FFFFFF" />
+    <rect x="19" y="21" width="6" height="26" rx="2" fill="#FFFFFF" />
+    <rect x="34" y="34" width="4.8" height="13" rx="1.6" fill="#2DA44E" />
+    <rect x="40.6" y="26" width="4.8" height="21" rx="1.6" fill="#34D399" />
+    <rect x="47.2" y="17" width="4.8" height="30" rx="1.6" fill="#4ADE80" />
+  </svg>
+  <span class="brand-lockup__word">
+    <span class="brand-lockup__tech">Tech</span><span class="brand-lockup__mn">MN</span>
+    {suffix && <span class="brand-lockup__suffix">{suffix}</span>}
+  </span>
+</span>
+
+<style>
+  .brand-lockup {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    line-height: 1;
+  }
+
+  .brand-lockup__icon {
+    flex-shrink: 0;
+    display: block;
+  }
+
+  .brand-lockup__word {
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    font-size: 1.12rem;
+    display: inline-flex;
+    align-items: baseline;
+  }
+
+  .brand-lockup--sm .brand-lockup__word {
+    font-size: 0.98rem;
+  }
+
+  .brand-lockup__tech {
+    color: var(--text);
+  }
+
+  .brand-lockup__mn {
+    color: var(--accent-dark);
+  }
+
+  .brand-lockup__suffix {
+    margin-left: 0.35rem;
+    font-size: 0.82em;
+    font-weight: 600;
+    color: var(--text-muted);
+    letter-spacing: 0;
+  }
+</style>
