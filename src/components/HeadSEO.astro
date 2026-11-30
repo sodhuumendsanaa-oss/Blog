@@ -34,7 +34,7 @@ const jsonLd = article
       datePublished: article.publishedTime.toISOString(),
       dateModified: (article.modifiedTime ?? article.publishedTime).toISOString(),
       author: {
-        '@type': 'Person',
+        '@type': 'Organization',
         name: SITE.author,
       },
       publisher: {

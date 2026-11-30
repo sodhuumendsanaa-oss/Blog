@@ -8,12 +8,11 @@ export const SITE = {
   url: 'https://example.mn',
   locale: 'mn_MN',
   lang: 'mn',
-  author: 'Мэндсанаа',
-  authorHandle: '@mendsanaa',
+  author: 'TechMN Редакц',
+  authorHandle: '@techmn',
   /** Optional: Cloudflare Web Analytics beacon token (PUBLIC_CF_ANALYTICS_TOKEN) */
   cloudflareAnalyticsToken: import.meta.env.PUBLIC_CF_ANALYTICS_TOKEN ?? '',
   social: {
     facebook: 'https://facebook.com/',
-    github: 'https://github.com/sodhuumendsanaa-oss/Blog',
   },
 } as const;
