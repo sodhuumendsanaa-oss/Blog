@@ -34,19 +34,19 @@ const { label, posts } = Astro.props;
 ---
 
 <BaseLayout
-  title={`#${label}`}
-  description={`#${label} сэдэвтэй нийтлэлүүдийн жагсаалт.`}
+  title={`${label} — Сэдэв`}
+  description={`${label} сэдэвтэй мэдээ болон задлан шинжилгээнүүд.`}
 >
-  <section class="container page-shell">
+  <section class="container-narrow page-shell">
     <div class="back-link">
       <a href="/tags">← Бүх сэдвүүд</a>
     </div>
     <header class="page-head">
-      <h1>#{label}</h1>
-      <p>{posts.length} нийтлэл олдлоо.</p>
+      <h1>{label}</h1>
+      <p>{posts.length} нийтлэл</p>
     </header>
 
-    <div class="archive-list">
+    <div class="feed-sheet">
       {posts.map((post) => (
         <PostCard post={post} />
       ))}
@@ -56,32 +56,38 @@ const { label, posts } = Astro.props;
 
 <style>
   .page-shell {
-    padding-top: 2.25rem;
+    padding-top: 1.75rem;
   }
 
   .back-link {
-    margin-bottom: 1rem;
-    font-size: 0.9rem;
+    margin-bottom: 0.75rem;
+    font-size: 0.85rem;
   }
 
   .page-head {
-    margin-bottom: 1.75rem;
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    margin-bottom: 1rem;
   }
 
   .page-head h1 {
     margin: 0;
-    font-size: 2rem;
-    letter-spacing: -0.025em;
+    font-size: 1.45rem;
+    font-weight: 800;
+    color: var(--text);
   }
 
   .page-head p {
-    margin: 0.4rem 0 0;
+    margin: 0;
+    font-size: 0.85rem;
     color: var(--text-muted);
   }
 
-  .archive-list {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
-    gap: 1.2rem;
+  .feed-sheet {
+    background: #ffffff;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-card);
   }
 </style>

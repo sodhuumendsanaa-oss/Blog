@@ -6,33 +6,36 @@ const year = new Date().getFullYear();
 <footer class="site-footer">
   <div class="container footer-inner">
     <div>
-      <div class="footer-brand">{SITE.shortTitle}</div>
+      <div class="footer-brand">
+        <span class="footer-dot" aria-hidden="true"></span>
+        {SITE.shortTitle}
+      </div>
       <p class="footer-desc">{SITE.description}</p>
     </div>
     <div class="footer-links">
-      <a href="/blog">Нийтлэлүүд</a>
+      <a href="/blog">Мэдээ & Нийтлэл</a>
       <a href="/tags">Сэдвүүд</a>
-      <a href="/rss.xml">RSS Feed</a>
+      <a href="/rss.xml">RSS</a>
       <a href={SITE.social.facebook} target="_blank" rel="noopener noreferrer">
         Facebook Page
       </a>
     </div>
   </div>
   <div class="container footer-bottom">
-    <span>© {year} {SITE.shortTitle}. Бүх эрх хуулиар хамгаалагдсан.</span>
-    <span>Astro + Cloudflare Pages</span>
+    <span>© {year} {SITE.shortTitle}</span>
+    <span>Технологийн мэдээ ба инженерчлэлийн задлан шинжилгээ</span>
   </div>
 </footer>
 
 <style>
   .site-footer {
-    margin-top: 5rem;
+    margin-top: 3.5rem;
     border-top: 1px solid var(--border);
-    background: var(--bg-elevated);
+    background: #ffffff;
   }
 
   .footer-inner {
-    padding: 2.5rem 1.25rem 1.75rem;
+    padding: 2rem 1.25rem 1.5rem;
     display: flex;
     flex-wrap: wrap;
     justify-content: space-between;
@@ -40,15 +43,25 @@ const year = new Date().getFullYear();
   }
 
   .footer-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
     font-weight: 800;
-    font-size: 1.05rem;
+    font-size: 1rem;
     color: var(--text);
+  }
+
+  .footer-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 3px;
+    background: var(--accent);
   }
 
   .footer-desc {
     margin: 0.4rem 0 0;
-    max-width: 440px;
-    font-size: 0.88rem;
+    max-width: 460px;
+    font-size: 0.85rem;
     color: var(--text-muted);
     line-height: 1.6;
   }
@@ -58,7 +71,7 @@ const year = new Date().getFullYear();
     flex-wrap: wrap;
     gap: 1.2rem;
     align-items: flex-start;
-    font-size: 0.9rem;
+    font-size: 0.86rem;
   }
 
   .footer-links a {
@@ -66,17 +79,17 @@ const year = new Date().getFullYear();
   }
 
   .footer-links a:hover {
-    color: var(--accent);
+    color: var(--text);
   }
 
   .footer-bottom {
-    padding: 1rem 1.25rem 1.75rem;
+    padding: 0.9rem 1.25rem 1.5rem;
     border-top: 1px solid var(--border);
     display: flex;
     flex-wrap: wrap;
     justify-content: space-between;
     gap: 0.75rem;
-    font-size: 0.8rem;
+    font-size: 0.78rem;
     color: var(--text-faint);
   }
 </style>

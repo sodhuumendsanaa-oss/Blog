@@ -1,17 +1,19 @@
 export const SITE = {
-  title: 'TechMN — Инженерчлэл ба Big Tech задлан шинжилгээ',
+  title: 'TechMN — Технологи ба Инженерчлэлийн Мэдээ',
   shortTitle: 'TechMN',
+  publicationLabel: 'TechMN Редакц',
   description:
-    'Дэлхийн технологийн компаниуд, системийн архитектур, AI болон инженерчлэлийн гүнзгий задлан шинжилгээ — Монгол хэлээр.',
-  /** Update this to your real .mn domain (also update astro.config.mjs & public/robots.txt) */
+    'Big Tech компаниуд, хиймэл оюун ухаан, системийн архитектур болон технологийн шинэ мэдээний задлан шинжилгээ — Монгол хэлээр.',
+  /** Update this to your real .mn domain when ready */
   url: 'https://example.mn',
   locale: 'mn_MN',
   lang: 'mn',
-  author: 'Solo Tech Writer',
-  /** Optional: Cloudflare Web Analytics beacon token (set via PUBLIC_CF_ANALYTICS_TOKEN in Cloudflare Pages) */
+  author: 'Мэндсанаа',
+  authorHandle: '@mendsanaa',
+  /** Optional: Cloudflare Web Analytics beacon token (PUBLIC_CF_ANALYTICS_TOKEN) */
   cloudflareAnalyticsToken: import.meta.env.PUBLIC_CF_ANALYTICS_TOKEN ?? '',
   social: {
     facebook: 'https://facebook.com/',
-    github: 'https://github.com/',
+    github: 'https://github.com/sodhuumendsanaa-oss/Blog',
   },
 } as const;

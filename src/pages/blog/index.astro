@@ -7,16 +7,16 @@ const posts = await getPublishedPosts();
 ---
 
 <BaseLayout
-  title="Нийтлэлүүд"
-  description="Big Tech, системийн архитектур, AI болон инженерчлэлийн бүх нийтлэлүүдийн архив."
+  title="Мэдээ & Нийтлэл"
+  description="Big Tech, системийн архитектур, AI болон технологийн мэдээний архив."
 >
-  <section class="container page-shell">
+  <section class="container-narrow page-shell">
     <header class="page-head">
-      <h1>Бүх нийтлэлүүд</h1>
-      <p>Нийт {posts.length} задлан шинжилгээ нийтлэгдсэн байна.</p>
+      <h1>Мэдээ & Нийтлэлүүд</h1>
+      <p>Нийт {posts.length} нийтлэл</p>
     </header>
 
-    <div class="archive-list">
+    <div class="feed-sheet">
       {posts.map((post) => (
         <PostCard post={post} />
       ))}
@@ -26,27 +26,33 @@ const posts = await getPublishedPosts();
 
 <style>
   .page-shell {
-    padding-top: 2.75rem;
+    padding-top: 2rem;
   }
 
   .page-head {
-    margin-bottom: 2rem;
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    margin-bottom: 1rem;
   }
 
   .page-head h1 {
     margin: 0;
-    font-size: 2rem;
-    letter-spacing: -0.025em;
+    font-size: 1.45rem;
+    font-weight: 800;
+    color: var(--text);
   }
 
   .page-head p {
-    margin: 0.45rem 0 0;
+    margin: 0;
+    font-size: 0.85rem;
     color: var(--text-muted);
   }
 
-  .archive-list {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
-    gap: 1.2rem;
+  .feed-sheet {
+    background: #ffffff;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-card);
   }
 </style>

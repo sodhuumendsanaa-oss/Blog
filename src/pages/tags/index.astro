@@ -22,19 +22,19 @@ const sortedTags = [...tagMap.entries()].sort((a, b) => b[1].count - a[1].count)
 
 <BaseLayout
   title="Сэдвүүд"
-  description="Нийтлэлүүдийг технологи, компани болон инженерчлэлийн сэдвүүдээр шүүж унших."
+  description="Мэдээ болон задлан шинжилгээг сэдвээр шүүж унших."
 >
-  <section class="container page-shell">
+  <section class="container-narrow page-shell">
     <header class="page-head">
       <h1>Сэдвүүд</h1>
-      <p>Сонирхсон технологи эсвэл чиглэлээрээ нийтлэлүүдийг шүүж уншаарай.</p>
+      <p>Сонирхсон чиглэлээрээ нийтлэлүүдийг шүүж уншаарай.</p>
     </header>
 
-    <div class="tags-grid">
+    <div class="tags-sheet">
       {sortedTags.map(([slug, info]) => (
-        <a href={`/tags/${slug}`} class="tag-card">
-          <span class="tag-card__name">#{info.label}</span>
-          <span class="tag-card__count">{info.count} нийтлэл</span>
+        <a href={`/tags/${slug}`} class="tag-row">
+          <span class="tag-row__name">{info.label}</span>
+          <span class="tag-row__count">{info.count} нийтлэл</span>
         </a>
       ))}
     </div>
@@ -43,55 +43,60 @@ const sortedTags = [...tagMap.entries()].sort((a, b) => b[1].count - a[1].count)
 
 <style>
   .page-shell {
-    padding-top: 2.75rem;
+    padding-top: 2rem;
   }
 
   .page-head {
-    margin-bottom: 2rem;
+    margin-bottom: 1.25rem;
   }
 
   .page-head h1 {
     margin: 0;
-    font-size: 2rem;
-    letter-spacing: -0.025em;
+    font-size: 1.45rem;
+    font-weight: 800;
+    color: var(--text);
   }
 
   .page-head p {
-    margin: 0.45rem 0 0;
+    margin: 0.35rem 0 0;
+    font-size: 0.9rem;
     color: var(--text-muted);
   }
 
-  .tags-grid {
+  .tags-sheet {
+    background: #ffffff;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-card);
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
-    gap: 0.9rem;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 1px;
+    background-color: var(--border);
+    overflow: hidden;
   }
 
-  .tag-card {
+  .tag-row {
+    background: #ffffff;
+    padding: 0.95rem 1.15rem;
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: 1rem 1.2rem;
-    border-radius: var(--radius);
-    border: 1px solid var(--border);
-    background: var(--bg-elevated);
     color: var(--text);
-    box-shadow: var(--shadow-sm);
-    transition: border-color 0.15s ease, transform 0.15s ease;
-  }
-
-  .tag-card:hover {
     text-decoration: none;
-    border-color: var(--accent);
-    transform: translateY(-2px);
   }
 
-  .tag-card__name {
-    font-weight: 700;
+  .tag-row:hover {
+    background: var(--bg-subtle);
+    text-decoration: none;
   }
 
-  .tag-card__count {
-    font-size: 0.82rem;
+  .tag-row__name {
+    font-weight: 600;
+    font-size: 0.92rem;
+  }
+
+  .tag-row__count {
+    font-size: 0.78rem;
     color: var(--text-faint);
   }
 </style>

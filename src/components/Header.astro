@@ -3,7 +3,8 @@ import { SITE } from '@/site.config';
 
 const pathname = Astro.url.pathname;
 const navLinks = [
-  { href: '/blog', label: 'Нийтлэлүүд' },
+  { href: '/', label: 'Нүүр' },
+  { href: '/blog', label: 'Мэдээ & Нийтлэл' },
   { href: '/tags', label: 'Сэдвүүд' },
   { href: '/rss.xml', label: 'RSS' },
 ];
@@ -12,14 +13,18 @@ const navLinks = [
 <header class="site-header">
   <div class="container header-inner">
     <a href="/" class="brand">
-      <span class="brand-mark" aria-hidden="true">M</span>
-      <span class="brand-text">{SITE.shortTitle}</span>
+      <span class="brand-badge" aria-hidden="true">M</span>
+      <span class="brand-title">{SITE.shortTitle}</span>
+      <span class="brand-divider" aria-hidden="true"></span>
+      <span class="brand-sub">Технологийн мэдээ & задлан</span>
     </a>
 
     <nav class="nav" aria-label="Үндсэн цэс">
       {navLinks.map((link) => {
         const isActive =
-          link.href !== '/' && pathname.startsWith(link.href);
+          link.href === '/'
+            ? pathname === '/'
+            : pathname.startsWith(link.href);
         return (
           <a
             href={link.href}
@@ -29,45 +34,21 @@ const navLinks = [
           </a>
         );
       })}
-      <button
-        type="button"
-        id="theme-toggle"
-        class="theme-btn"
-        aria-label="Гэрэлтэй болон харанхуй горим солих"
-        title="Горим солих"
-      >
-        <span class="theme-icon theme-icon--sun" aria-hidden="true">☀</span>
-        <span class="theme-icon theme-icon--moon" aria-hidden="true">☾</span>
-      </button>
     </nav>
   </div>
 </header>
-
-<script is:inline>
-  (() => {
-    const btn = document.getElementById('theme-toggle');
-    if (!btn) return;
-    btn.addEventListener('click', () => {
-      const current = document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light';
-      const next = current === 'dark' ? 'light' : 'dark';
-      document.documentElement.dataset.theme = next;
-      localStorage.setItem('theme', next);
-    });
-  })();
-</script>
 
 <style>
   .site-header {
     position: sticky;
     top: 0;
     z-index: 40;
-    backdrop-filter: blur(12px);
-    background: color-mix(in srgb, var(--bg) 85%, transparent);
+    background: #ffffff;
     border-bottom: 1px solid var(--border);
   }
 
   .header-inner {
-    height: 64px;
+    height: 56px;
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -77,70 +58,79 @@ const navLinks = [
   .brand {
     display: inline-flex;
     align-items: center;
-    gap: 0.6rem;
+    gap: 0.55rem;
     color: var(--text);
-    font-weight: 800;
-    font-size: 1.05rem;
-    letter-spacing: -0.02em;
+    text-decoration: none;
   }
 
   .brand:hover {
     text-decoration: none;
   }
 
-  .brand-mark {
+  .brand-badge {
     display: inline-grid;
     place-items: center;
-    width: 30px;
-    height: 30px;
-    border-radius: 8px;
-    background: var(--text);
-    color: var(--bg);
-    font-size: 0.92rem;
+    width: 28px;
+    height: 28px;
+    border-radius: 6px;
+    background: var(--accent);
+    color: #ffffff;
+    font-size: 0.9rem;
     font-weight: 800;
+  }
+
+  .brand-title {
+    font-weight: 800;
+    font-size: 1.08rem;
+    letter-spacing: -0.02em;
+    color: var(--text);
+  }
+
+  .brand-divider {
+    width: 1px;
+    height: 16px;
+    background: var(--border);
+    margin: 0 0.15rem;
+  }
+
+  .brand-sub {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    font-weight: 500;
   }
 
   .nav {
     display: flex;
     align-items: center;
-    gap: 1.25rem;
+    gap: 1.35rem;
   }
 
   .nav-link {
-    font-size: 0.92rem;
+    font-size: 0.88rem;
     font-weight: 500;
     color: var(--text-muted);
+    padding: 0.25rem 0;
+    border-bottom: 2px solid transparent;
   }
 
-  .nav-link:hover,
-  .nav-link--active {
+  .nav-link:hover {
     color: var(--text);
     text-decoration: none;
   }
 
-  .theme-btn {
-    display: inline-grid;
-    place-items: center;
-    width: 34px;
-    height: 34px;
-    border-radius: 8px;
-    border: 1px solid var(--border);
-    background: var(--bg-elevated);
+  .nav-link--active {
     color: var(--text);
-    cursor: pointer;
-    font-size: 0.95rem;
-    transition: border-color 0.15s ease;
+    font-weight: 600;
+    border-bottom-color: var(--accent);
   }
 
-  .theme-btn:hover {
-    border-color: var(--accent);
-  }
-
-  :global(:root[data-theme='dark']) .theme-icon--moon {
-    display: none;
-  }
-
-  :global(:root:not([data-theme='dark'])) .theme-icon--sun {
-    display: none;
+  @media (max-width: 640px) {
+    .brand-divider,
+    .brand-sub {
+      display: none;
+    }
+    .nav {
+      gap: 0.9rem;
+    }
   }
 </style>

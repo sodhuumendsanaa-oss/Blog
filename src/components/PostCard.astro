@@ -1,37 +1,41 @@
 ---
+import { SITE } from '@/site.config';
 import { estimateReadingTime, formatDateMN, slugifyTag, type BlogPost } from '@/utils/blog';
 
 interface Props {
   post: BlogPost;
-  featured?: boolean;
 }
 
-const { post, featured = false } = Astro.props;
+const { post } = Astro.props;
 const { title, description, pubDate, category, tags, readingTime, draft } = post.data;
 const readLabel = estimateReadingTime(post.body, readingTime);
+const dateISO = formatDateMN(pubDate).replace(/\./g, '-');
 ---
 
-<article class={`post-card ${featured ? 'post-card--featured' : ''}`}>
-  <div class="post-card__meta">
-    <span class="post-card__category">{category}</span>
-    <span class="dot" aria-hidden="true">·</span>
-    <time datetime={pubDate.toISOString()}>{formatDateMN(pubDate)}</time>
-    <span class="dot" aria-hidden="true">·</span>
+<article class="feed-item">
+  <div class="feed-item__byline">
+    <span class="author-avatar" aria-hidden="true">{SITE.author.slice(0, 1)}</span>
+    <span class="author-handle">{SITE.authorHandle}</span>
+    <span class="meta-sep">·</span>
+    <span class="org-label">{category}</span>
+    <span class="meta-sep">·</span>
+    <time datetime={pubDate.toISOString()}>{dateISO}</time>
+    <span class="meta-sep">·</span>
     <span>{readLabel}</span>
-    {draft && <span class="draft-badge">DRAFT</span>}
+    {draft && <span class="draft-badge">НООРОГ</span>}
   </div>
 
-  <h2 class="post-card__title">
+  <h2 class="feed-item__title">
     <a href={`/blog/${post.id}`}>{title}</a>
   </h2>
 
-  <p class="post-card__desc">{description}</p>
+  <p class="feed-item__desc">{description}</p>
 
   {tags.length > 0 && (
-    <div class="post-card__tags">
+    <div class="feed-item__tags">
       {tags.map((tag) => (
-        <a href={`/tags/${slugifyTag(tag)}`} class="tag-pill">
-          #{tag}
+        <a href={`/tags/${slugifyTag(tag)}`} class="tag-chip">
+          {tag}
         </a>
       ))}
     </div>
@@ -39,84 +43,99 @@ const readLabel = estimateReadingTime(post.body, readingTime);
 </article>
 
 <style>
-  .post-card {
-    background: var(--bg-elevated);
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    padding: 1.4rem 1.5rem;
-    box-shadow: var(--shadow-sm);
-    transition: border-color 0.15s ease, transform 0.15s ease, box-shadow 0.15s ease;
+  .feed-item {
+    background: #ffffff;
+    padding: 1.35rem 1.5rem;
+    border-bottom: 1px solid var(--border);
     display: flex;
     flex-direction: column;
-    gap: 0.7rem;
+    gap: 0.5rem;
   }
 
-  .post-card:hover {
-    border-color: var(--accent);
-    transform: translateY(-2px);
-    box-shadow: var(--shadow-md);
+  .feed-item:first-child {
+    border-radius: var(--radius) var(--radius) 0 0;
   }
 
-  .post-card--featured {
-    padding: 1.85rem 2rem;
-    border-color: color-mix(in srgb, var(--accent) 40%, var(--border));
+  .feed-item:last-child {
+    border-bottom: none;
+    border-radius: 0 0 var(--radius) var(--radius);
   }
 
-  .post-card__meta {
+  .feed-item:only-child {
+    border-radius: var(--radius);
+  }
+
+  .feed-item__byline {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 0.45rem;
-    font-size: 0.82rem;
+    gap: 0.4rem;
+    font-size: 0.78rem;
     color: var(--text-faint);
   }
 
-  .post-card__category {
+  .author-avatar {
+    display: inline-grid;
+    place-items: center;
+    width: 20px;
+    height: 20px;
+    border-radius: 999px;
+    background: #e5e7eb;
+    color: var(--text);
+    font-size: 0.68rem;
     font-weight: 700;
-    color: var(--accent);
+  }
+
+  .author-handle {
+    color: var(--text-body);
+    font-weight: 600;
+  }
+
+  .org-label {
+    color: var(--accent-dark);
+    font-weight: 600;
   }
 
   .draft-badge {
     margin-left: auto;
-    padding: 0.1rem 0.45rem;
-    border-radius: 6px;
-    background: var(--highlight-soft);
-    color: var(--highlight);
+    padding: 0.08rem 0.45rem;
+    border-radius: 4px;
+    background: #fef3c7;
+    color: #92400e;
     font-weight: 700;
-    font-size: 0.72rem;
+    font-size: 0.7rem;
   }
 
-  .post-card__title {
-    margin: 0;
-    font-size: 1.28rem;
-    line-height: 1.35;
-    letter-spacing: -0.02em;
+  .feed-item__title {
+    margin: 0.1rem 0 0;
+    font-size: 1.22rem;
+    font-weight: 700;
+    line-height: 1.4;
+    letter-spacing: -0.015em;
   }
 
-  .post-card--featured .post-card__title {
-    font-size: 1.65rem;
-  }
-
-  .post-card__title a {
+  .feed-item__title a {
     color: var(--text);
-  }
-
-  .post-card__title a:hover {
-    color: var(--accent);
     text-decoration: none;
   }
 
-  .post-card__desc {
+  .feed-item__title a:hover {
+    color: var(--accent-dark);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .feed-item__desc {
     margin: 0;
-    font-size: 0.95rem;
+    font-size: 0.92rem;
     color: var(--text-muted);
     line-height: 1.65;
   }
 
-  .post-card__tags {
+  .feed-item__tags {
     margin-top: 0.25rem;
     display: flex;
     flex-wrap: wrap;
-    gap: 0.45rem;
+    gap: 0.4rem;
   }
 </style>

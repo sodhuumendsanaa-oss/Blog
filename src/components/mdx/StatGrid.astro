@@ -1,63 +1,140 @@
 ---
-interface StatItem {
+export interface StatItem {
   label: string;
   value: string;
+  sublabel?: string;
   note?: string;
 }
 
 interface Props {
+  kicker?: string;
+  title?: string;
+  subtitle?: string;
+  footerNote?: string;
   items: StatItem[];
 }
 
-const { items } = Astro.props;
+const { kicker, title, subtitle, footerNote, items } = Astro.props;
 ---
 
-<div class="stat-grid">
-  {items.map((item) => (
-    <div class="stat-card">
-      <div class="stat-card__value">{item.value}</div>
-      <div class="stat-card__label">{item.label}</div>
-      {item.note && <div class="stat-card__note">{item.note}</div>}
-    </div>
-  ))}
-</div>
+<figure class="slide-frame">
+  {(kicker || title || subtitle) && (
+    <figcaption class="slide-frame__head">
+      {kicker && <div class="slide-frame__kicker">{kicker}</div>}
+      {title && <div class="slide-frame__title">{title}</div>}
+      {subtitle && <div class="slide-frame__subtitle">{subtitle}</div>}
+    </figcaption>
+  )}
+
+  <div class="stat-grid">
+    {items.map((item) => (
+      <div class="stat-card">
+        <div class="stat-card__badge">{item.value}</div>
+        <div class="stat-card__label">{item.label}</div>
+        {item.sublabel && <div class="stat-card__sublabel">{item.sublabel}</div>}
+        {item.note && <div class="stat-card__note">{item.note}</div>}
+      </div>
+    ))}
+  </div>
+
+  {footerNote && <div class="slide-frame__footer">{footerNote}</div>}
+</figure>
 
 <style>
+  .slide-frame {
+    margin: 1.85rem 0;
+    padding: 1.5rem 1.55rem;
+    background: #ffffff;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-card);
+  }
+
+  .slide-frame__head {
+    margin-bottom: 1.15rem;
+  }
+
+  .slide-frame__kicker {
+    font-size: 0.74rem;
+    font-weight: 700;
+    color: #0d9488;
+    letter-spacing: 0.03em;
+    margin-bottom: 0.2rem;
+  }
+
+  .slide-frame__title {
+    font-size: 1.2rem;
+    font-weight: 800;
+    color: var(--text);
+    line-height: 1.35;
+  }
+
+  .slide-frame__subtitle {
+    margin-top: 0.3rem;
+    font-size: 0.86rem;
+    color: var(--text-muted);
+    line-height: 1.55;
+  }
+
   .stat-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
-    gap: 0.9rem;
-    margin: 1.75rem 0;
+    grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
+    gap: 0.85rem;
   }
 
   .stat-card {
-    background: var(--bg-elevated);
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    padding: 1.05rem 1.15rem;
-    box-shadow: var(--shadow-sm);
+    background: var(--bg-card-inner);
+    border-radius: 6px;
+    padding: 1.1rem 1.1rem;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
   }
 
-  .stat-card__value {
-    font-size: 1.55rem;
-    font-weight: 800;
-    letter-spacing: -0.025em;
-    color: var(--accent);
+  .stat-card__badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.28rem 0.6rem;
+    border-radius: 6px;
+    background: var(--slate-dark);
+    color: #ffffff;
+    font-family: var(--font-mono);
+    font-size: 0.92rem;
+    font-weight: 700;
     line-height: 1.2;
+    margin-bottom: 0.7rem;
   }
 
   .stat-card__label {
-    margin-top: 0.35rem;
-    font-size: 0.88rem;
-    font-weight: 600;
+    font-size: 0.95rem;
+    font-weight: 700;
     color: var(--text);
+    line-height: 1.35;
+  }
+
+  .stat-card__sublabel {
+    margin-top: 0.25rem;
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: #0f766e;
     line-height: 1.4;
   }
 
   .stat-card__note {
-    margin-top: 0.2rem;
-    font-size: 0.78rem;
-    color: var(--text-faint);
-    line-height: 1.4;
+    margin-top: 0.4rem;
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    line-height: 1.55;
+  }
+
+  .slide-frame__footer {
+    margin-top: 1rem;
+    padding: 0.65rem 0.9rem;
+    border-radius: 5px;
+    background: var(--slate-dark);
+    color: #f8fafc;
+    font-size: 0.8rem;
+    line-height: 1.5;
   }
 </style>
