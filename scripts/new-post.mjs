@@ -28,18 +28,19 @@ if (fs.existsSync(targetFile)) {
   process.exit(1);
 }
 
-const today = new Date().toISOString().slice(0, 10);
+const nowISO = new Date().toISOString();
+const today = nowISO.slice(0, 10);
 
 const template = `---
 title: "Мэдээний тод, ойлгомжтой гарчиг энд орно"
 description: "Google хайлт болон мэдээний жагсаалтад харагдах 140–160 тэмдэгттэй товч хураангуй."
-pubDate: ${today}
+pubDate: ${nowISO}
 category: "Big Tech"
 tags:
   - AI
   - BigTech
   - Инженерчлэл
-draft: true
+draft: false
 keyTakeaway: "Remotion/Manim видео руу өгөх 1–2 өгүүлбэр гол дүгнэлт."
 facebookHook: "Facebook Reel дээр тавих анхаарал татсан богино Монгол гарчиг"
 sources:
