@@ -1,0 +1,71 @@
+media:
+  input: public
+  output: /
+
+content:
+  - name: blog
+    label: Мэдээ & Нийтлэлүүд (Blog Posts)
+    type: collection
+    path: src/content/blog
+    filename: "{primary}.mdx"
+    format: yaml-frontmatter
+    view:
+      fields: [title, category, pubDate, draft]
+      primary: title
+      sort: [pubDate]
+      default:
+        sort: pubDate
+        order: desc
+    fields:
+      - name: title
+        label: Гарчиг (Title)
+        type: string
+        required: true
+      - name: description
+        label: Товч тайлбар (SEO Description)
+        type: text
+        required: true
+      - name: pubDate
+        label: Нийтэлсэн огноо (Publish Date)
+        type: string
+        required: true
+      - name: category
+        label: Ангилал (Category)
+        type: string
+        default: "Big Tech"
+      - name: draft
+        label: Ноорог (Draft — нуух бол чагтална)
+        type: boolean
+        default: false
+      - name: tags
+        label: Сэдвүүд (Tags)
+        type: string
+        list: true
+      - name: facebookHook
+        label: Facebook Reel гарчиг (Hook)
+        type: string
+      - name: keyTakeaway
+        label: Гол дүгнэлт (Key Takeaway)
+        type: text
+      - name: sources
+        label: Эх сурвалжууд (Sources)
+        type: object
+        list: true
+        fields:
+          - name: title
+            label: Эх сурвалжийн нэр
+            type: string
+          - name: url
+            label: Холбоос (URL)
+            type: string
+          - name: publisher
+            label: Нийтлэгч
+            type: string
+          - name: date
+            label: Огноо
+            type: string
+      - name: body
+        label: Нийтлэлийн агуулга (MDX / Markdown)
+        type: code
+        options:
+          format: mdx

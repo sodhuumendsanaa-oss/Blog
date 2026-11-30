@@ -12,7 +12,7 @@ export default defineConfig({
   integrations: [
     mdx(),
     sitemap({
-      filter: (page) => !page.includes('/drafts/'),
+      filter: (page) => !page.includes('/drafts/') && !page.includes('/admin'),
     }),
   ],
   markdown: {

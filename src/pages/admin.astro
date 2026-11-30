@@ -1,0 +1,1310 @@
+---
+import '@/styles/global.css';
+import { SITE } from '@/site.config';
+---
+
+<!doctype html>
+<html lang="mn">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>Редакцын Удирдлага (Admin) | {SITE.shortTitle}</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <!-- Top Admin Bar -->
+    <header class="adm-topbar">
+      <div class="adm-topbar__left">
+        <a href="/" class="adm-logo" title="Сайт руу буцах">
+          <span class="adm-logo__mark">M</span>
+          <span>{SITE.shortTitle} Admin</span>
+        </a>
+        <span id="conn-badge" class="adm-badge adm-badge--off">Холбогдоогүй</span>
+      </div>
+
+      <div class="adm-topbar__right">
+        <a
+          href="https://app.pagescms.org"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="adm-btn adm-btn--ghost"
+          title="Pages CMS (GitHub OAuth)-аар нээх"
+        >
+          Pages CMS ↗
+        </a>
+        <button type="button" id="btn-disconnect" class="adm-btn adm-btn--ghost" hidden>
+          Холболт салгах
+        </button>
+        <button type="button" id="btn-save" class="adm-btn adm-btn--primary" disabled>
+          💾 Хадгалах & Нийтлэх
+        </button>
+      </div>
+    </header>
+
+    <!-- Login / Connect Screen (Credentials stored ONLY in your browser localStorage) -->
+    <section id="auth-screen" class="adm-auth">
+      <div class="adm-auth__card">
+        <h1>Мэдээ засах & нийтлэх удирдлага</h1>
+        <p class="adm-auth__sub">
+          Та доорх 2 аргын аль амарханаар нь вэб хөтчөөсөө нийтлэлээ шууд засаж, хадгалах боломжтой (VS Code болон Git команд шаардлагагүй).
+        </p>
+
+        <div class="adm-option-box adm-option-box--highlight">
+          <div class="adm-option-box__title">Арга 1: Pages CMS (Хамгийн хялбар — Token үүсгэхгүй)</div>
+          <p>
+            Таны репозиторид <code>.pages.yml</code> тохиргоо бэлэн орсон. Доорх товчийг дараад <strong>Sign in with GitHub</strong> хийж <code>Blog</code> төслөө сонгоход бүх нийтлэл жагсаалтаар гарч ирнэ.
+          </p>
+          <a
+            href="https://app.pagescms.org"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="adm-btn adm-btn--primary"
+          >
+            Pages CMS нээх (1-click GitHub Login) ↗
+          </a>
+        </div>
+
+        <div class="adm-divider"><span>ЭСВЭЛ ЭНЭ ХУУДСАН ДЭЭР ШУУД ЗАСАХ</span></div>
+
+        <form id="auth-form" class="adm-option-box">
+          <div class="adm-option-box__title">Арга 2: Дотоод Шууд Засварлагч (/admin)</div>
+          <p>
+            GitHub мэдээлэл зөвхөн таны хөтчийн <code>localStorage</code>-д хадгалагдах тул гаднын хүнд таны нэр болон репозитори харагдахгүй.
+          </p>
+
+          <label class="adm-field">
+            <span>GitHub Репозитори (owner/repo)</span>
+            <input
+              type="text"
+              id="inp-repo"
+              placeholder="Жишээ: username/Blog"
+              required
+              autocomplete="off"
+            />
+          </label>
+
+          <label class="adm-field">
+            <span>GitHub Personal Access Token (Contents: Read & Write эрхтэй)</span>
+            <input
+              type="password"
+              id="inp-token"
+              placeholder="github_pat_..."
+              required
+              autocomplete="off"
+            />
+          </label>
+
+          <details class="adm-help">
+            <summary>GitHub Token яаж 30 секундэд авах вэ?</summary>
+            <ol>
+              <li>
+                GitHub → <strong>Settings → Developer settings → Personal access tokens → Fine-grained tokens → Generate new token</strong> руу орно.
+              </li>
+              <li>
+                <strong>Repository access</strong> хэсэгт <em>Only select repositories</em> сонгоод өөрийн <code>Blog</code> репозиторийг сонгоно.
+              </li>
+              <li>
+                <strong>Permissions → Repository permissions → Contents</strong> хэсгийг <strong>Read and write</strong> болгоод үүсгэнэ.
+              </li>
+            </ol>
+          </details>
+
+          <div id="auth-err" class="adm-alert adm-alert--err" hidden></div>
+
+          <button type="submit" id="btn-connect" class="adm-btn adm-btn--primary">
+            Холбогдох
+          </button>
+        </form>
+      </div>
+    </section>
+
+    <!-- Main Studio Workspace -->
+    <div id="studio-screen" class="adm-workspace" hidden>
+      <!-- Sidebar: Post List -->
+      <aside class="adm-sidebar">
+        <div class="adm-sidebar__head">
+          <strong>Нийтлэлүүд</strong>
+          <button type="button" id="btn-new" class="adm-btn adm-btn--sm adm-btn--primary">
+            + Шинэ
+          </button>
+        </div>
+        <div id="posts-list" class="adm-postlist"></div>
+      </aside>
+
+      <!-- Editor Column -->
+      <section class="adm-editor">
+        <div id="status-banner" class="adm-status" hidden></div>
+
+        <div class="adm-form-grid">
+          <label class="adm-field adm-field--full">
+            <span>Гарчиг (Title)</span>
+            <input type="text" id="f-title" placeholder="Нийтлэлийн гарчиг" />
+          </label>
+
+          <label class="adm-field adm-field--full">
+            <span>Товч тайлбар (Description)</span>
+            <textarea id="f-desc" rows="2" placeholder="140–160 тэмдэгттэй товч агуулга"></textarea>
+          </label>
+
+          <label class="adm-field">
+            <span>Файлын нэр / URL (Slug)</span>
+            <input type="text" id="f-slug" readonly />
+          </label>
+
+          <label class="adm-field">
+            <span>Ангилал (Category)</span>
+            <input type="text" id="f-category" placeholder="Big Tech" />
+          </label>
+
+          <label class="adm-field">
+            <span>Нийтэлсэн огноо (pubDate)</span>
+            <input type="text" id="f-pubdate" placeholder="2026-11-30T12:00:00+09:00" />
+          </label>
+
+          <label class="adm-field">
+            <span>Сэдвүүд (Таслалаар тусгаарлана)</span>
+            <input type="text" id="f-tags" placeholder="AI, Google, BigTech" />
+          </label>
+
+          <label class="adm-check adm-field--full">
+            <input type="checkbox" id="f-draft" />
+            <span>Ноорог төлөв (Draft — чагталбал нийтийн сайтаас түр нууна)</span>
+          </label>
+
+          <details class="adm-collapsible adm-field--full">
+            <summary>Facebook Reel & Эх сурвалжууд (Нэмэлт талбарууд)</summary>
+            <div class="adm-collapsible__body">
+              <label class="adm-field">
+                <span>Facebook Reel гарчиг (facebookHook)</span>
+                <input type="text" id="f-fbhook" placeholder="Анхаарал татсан богино гарчиг" />
+              </label>
+
+              <label class="adm-field">
+                <span>Гол дүгнэлт (keyTakeaway)</span>
+                <textarea id="f-takeaway" rows="2"></textarea>
+              </label>
+
+              <div class="adm-sources-wrap">
+                <div class="adm-sources-head">
+                  <span>Эх сурвалжууд (Sources)</span>
+                  <button type="button" id="btn-add-source" class="adm-btn adm-btn--sm adm-btn--ghost">
+                    + Эх сурвалж нэмэх
+                  </button>
+                </div>
+                <div id="sources-container" class="adm-sources-list"></div>
+              </div>
+            </div>
+          </details>
+        </div>
+
+        <!-- Toolbar + Body Textarea -->
+        <div class="adm-body-wrap">
+          <div class="adm-toolbar">
+            <span class="adm-toolbar__label">Нийтлэлийн текст (Markdown / MDX):</span>
+            <button type="button" data-ins="h2" class="adm-tool">H2 Гарчиг</button>
+            <button type="button" data-ins="h3" class="adm-tool">H3 Дэд гарчиг</button>
+            <button type="button" data-ins="bold" class="adm-tool">Тод үг</button>
+            <button type="button" data-ins="link" class="adm-tool">Холбоос</button>
+            <button type="button" data-ins="callout" class="adm-tool">Ногоон Callout</button>
+            <button type="button" data-ins="table" class="adm-tool">Хүснэгт</button>
+          </div>
+          <textarea
+            id="f-body"
+            class="adm-body-textarea"
+            spellcheck="false"
+            placeholder="## Оршил&#10;&#10;Нийтлэлийнхээ текстийг энд бичнэ үү..."
+          ></textarea>
+        </div>
+      </section>
+
+      <!-- Live Qiita-style Preview Column -->
+      <section class="adm-preview-col">
+        <div class="adm-preview-head">Шууд харагдах байдал (Preview)</div>
+        <div class="adm-preview-sheet">
+          <div class="adm-prev-cat" id="p-cat">Big Tech</div>
+          <h1 class="adm-prev-title" id="p-title">Гарчиг</h1>
+          <div class="adm-prev-tags" id="p-tags"></div>
+          <div id="p-body" class="prose"></div>
+        </div>
+      </section>
+    </div>
+
+    <script>
+      import { parse as parseYaml, stringify as stringifyYaml } from 'yaml';
+
+      interface SourceEntry {
+        title: string;
+        url: string;
+        publisher?: string;
+        date?: string;
+      }
+
+      interface PostFileSummary {
+        name: string;
+        path: string;
+        sha: string;
+      }
+
+      const LS_REPO = 'techmn_cms_repo';
+      const LS_TOKEN = 'techmn_cms_token';
+
+      let ghRepo = localStorage.getItem(LS_REPO) || '';
+      let ghToken = localStorage.getItem(LS_TOKEN) || '';
+      let currentSha: string | null = null;
+      let currentPath = '';
+      let extraFrontmatter: Record<string, unknown> = {};
+      let sourcesState: SourceEntry[] = [];
+
+      // DOM elements
+      const authScreen = document.getElementById('auth-screen') as HTMLElement;
+      const studioScreen = document.getElementById('studio-screen') as HTMLElement;
+      const authForm = document.getElementById('auth-form') as HTMLFormElement;
+      const inpRepo = document.getElementById('inp-repo') as HTMLInputElement;
+      const inpToken = document.getElementById('inp-token') as HTMLInputElement;
+      const authErr = document.getElementById('auth-err') as HTMLElement;
+      const connBadge = document.getElementById('conn-badge') as HTMLElement;
+      const btnDisconnect = document.getElementById('btn-disconnect') as HTMLButtonElement;
+      const btnSave = document.getElementById('btn-save') as HTMLButtonElement;
+      const btnNew = document.getElementById('btn-new') as HTMLButtonElement;
+      const postsListEl = document.getElementById('posts-list') as HTMLElement;
+      const statusBanner = document.getElementById('status-banner') as HTMLElement;
+
+      const fTitle = document.getElementById('f-title') as HTMLInputElement;
+      const fDesc = document.getElementById('f-desc') as HTMLTextAreaElement;
+      const fSlug = document.getElementById('f-slug') as HTMLInputElement;
+      const fCategory = document.getElementById('f-category') as HTMLInputElement;
+      const fPubdate = document.getElementById('f-pubdate') as HTMLInputElement;
+      const fTags = document.getElementById('f-tags') as HTMLInputElement;
+      const fDraft = document.getElementById('f-draft') as HTMLInputElement;
+      const fFbhook = document.getElementById('f-fbhook') as HTMLInputElement;
+      const fTakeaway = document.getElementById('f-takeaway') as HTMLTextAreaElement;
+      const fBody = document.getElementById('f-body') as HTMLTextAreaElement;
+      const sourcesContainer = document.getElementById('sources-container') as HTMLElement;
+      const btnAddSource = document.getElementById('btn-add-source') as HTMLButtonElement;
+
+      const pCat = document.getElementById('p-cat') as HTMLElement;
+      const pTitle = document.getElementById('p-title') as HTMLElement;
+      const pTags = document.getElementById('p-tags') as HTMLElement;
+      const pBody = document.getElementById('p-body') as HTMLElement;
+
+      // UTF-8 <-> Base64 helpers (handles Mongolian Cyrillic & emojis cleanly)
+      function utf8ToBase64(str: string): string {
+        const bytes = new TextEncoder().encode(str);
+        let binary = '';
+        for (let i = 0; i < bytes.length; i++) {
+          binary += String.fromCharCode(bytes[i]);
+        }
+        return btoa(binary);
+      }
+
+      function base64ToUtf8(b64: string): string {
+        const clean = b64.replace(/\s+/g, '');
+        const binary = atob(clean);
+        const bytes = new Uint8Array(binary.length);
+        for (let i = 0; i < binary.length; i++) {
+          bytes[i] = binary.charCodeAt(i);
+        }
+        return new TextDecoder().decode(bytes);
+      }
+
+      async function ghFetch(endpoint: string, init: RequestInit = {}) {
+        const res = await fetch(`https://api.github.com${endpoint}`, {
+          ...init,
+          headers: {
+            Accept: 'application/vnd.github+json',
+            Authorization: `Bearer ${ghToken}`,
+            'X-GitHub-Api-Version': '2022-11-28',
+            ...(init.headers || {}),
+          },
+        });
+        if (!res.ok) {
+          const errBody = await res.json().catch(() => ({}));
+          throw new Error(errBody.message || `GitHub API error (${res.status})`);
+        }
+        return res.json();
+      }
+
+      function showStatus(msg: string, isError = false) {
+        statusBanner.hidden = false;
+        statusBanner.textContent = msg;
+        statusBanner.className = `adm-status ${isError ? 'adm-status--err' : 'adm-status--ok'}`;
+      }
+
+      function splitMdx(raw: string): { data: Record<string, any>; body: string } {
+        const match = raw.match(/^---\r?\n([\s\S]*?)\r?\n---\r?\n?([\s\S]*)$/);
+        if (!match) {
+          return { data: {}, body: raw };
+        }
+        const parsed = (parseYaml(match[1]) as Record<string, any>) || {};
+        return { data: parsed, body: match[2].replace(/^\r?\n/, '') };
+      }
+
+      function buildMdx(): string {
+        const tags = fTags.value
+          .split(',')
+          .map((t) => t.trim())
+          .filter(Boolean);
+
+        const cleanSources = sourcesState
+          .map((s) => ({
+            title: s.title.trim(),
+            url: s.url.trim(),
+            ...(s.publisher?.trim() ? { publisher: s.publisher.trim() } : {}),
+            ...(s.date?.trim() ? { date: s.date.trim() } : {}),
+          }))
+          .filter((s) => s.title && s.url);
+
+        const frontmatter: Record<string, any> = {
+          ...extraFrontmatter,
+          title: fTitle.value.trim() || 'Гарчиггүй нийтлэл',
+          description: fDesc.value.trim(),
+          pubDate: fPubdate.value.trim() || new Date().toISOString(),
+          category: fCategory.value.trim() || 'Big Tech',
+          tags,
+          draft: fDraft.checked,
+        };
+
+        if (fTakeaway.value.trim()) {
+          frontmatter.keyTakeaway = fTakeaway.value.trim();
+        } else {
+          delete frontmatter.keyTakeaway;
+        }
+
+        if (fFbhook.value.trim()) {
+          frontmatter.facebookHook = fFbhook.value.trim();
+        } else {
+          delete frontmatter.facebookHook;
+        }
+
+        if (cleanSources.length > 0) {
+          frontmatter.sources = cleanSources;
+        } else {
+          frontmatter.sources = [];
+        }
+
+        const yamlBlock = stringifyYaml(frontmatter, { lineWidth: 0 }).trimEnd();
+        const bodyContent = fBody.value.replace(/\r\n/g, '\n').trim();
+        return `---\n${yamlBlock}\n---\n\n${bodyContent}\n`;
+      }
+
+      function renderSourcesEditor() {
+        sourcesContainer.innerHTML = '';
+        sourcesState.forEach((src, idx) => {
+          const row = document.createElement('div');
+          row.className = 'adm-source-row';
+          row.innerHTML = `
+            <input type="text" placeholder="Гарчиг" value="${escapeAttr(src.title)}" data-idx="${idx}" data-key="title" />
+            <input type="url" placeholder="https://..." value="${escapeAttr(src.url)}" data-idx="${idx}" data-key="url" />
+            <input type="text" placeholder="Нийтлэгч" value="${escapeAttr(src.publisher || '')}" data-idx="${idx}" data-key="publisher" />
+            <input type="text" placeholder="Огноо" value="${escapeAttr(src.date || '')}" data-idx="${idx}" data-key="date" />
+            <button type="button" class="adm-src-del" data-del="${idx}" title="Устгах">✕</button>
+          `;
+          sourcesContainer.appendChild(row);
+        });
+
+        sourcesContainer.querySelectorAll('input').forEach((inp) => {
+          inp.addEventListener('input', (e) => {
+            const target = e.target as HTMLInputElement;
+            const i = Number(target.dataset.idx);
+            const k = target.dataset.key as keyof SourceEntry;
+            sourcesState[i][k] = target.value;
+          });
+        });
+
+        sourcesContainer.querySelectorAll('[data-del]').forEach((btn) => {
+          btn.addEventListener('click', (e) => {
+            const i = Number((e.currentTarget as HTMLElement).dataset.del);
+            sourcesState.splice(i, 1);
+            renderSourcesEditor();
+          });
+        });
+      }
+
+      function escapeHtml(s: string): string {
+        return s
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;');
+      }
+
+      function escapeAttr(s: string): string {
+        return escapeHtml(s).replace(/"/g, '&quot;');
+      }
+
+      // Lightweight preview renderer for Markdown + MDX blocks
+      function renderLivePreview() {
+        pCat.textContent = fCategory.value.trim() || 'Big Tech';
+        pTitle.textContent = fTitle.value.trim() || 'Гарчиг';
+
+        const tags = fTags.value
+          .split(',')
+          .map((t) => t.trim())
+          .filter(Boolean);
+        pTags.innerHTML = tags.map((t) => `<span class="tag-chip">${escapeHtml(t)}</span>`).join('');
+
+        let md = fBody.value;
+
+        // Visual placeholders for custom MDX blocks so writer sees them clearly
+        md = md.replace(/<Callout[^>]*>([\s\S]*?)<\/Callout>/g, (_m, inner) => {
+          return `\n<div class="prev-callout">✓ ${inner.trim()}</div>\n`;
+        });
+        md = md.replace(/<(StatGrid|BarChart|LineChart)\s+([\s\S]*?)\/>/g, (_m, comp, attrs) => {
+          const titleMatch = attrs.match(/title="([^"]+)"/);
+          const label = titleMatch ? titleMatch[1] : comp;
+          return `\n<div class="prev-widget">📊 [${comp}] ${escapeHtml(label)}</div>\n`;
+        });
+
+        // Basic Markdown rendering (headings, bold, code, tables, lists, paragraphs)
+        const lines = md.split(/\r?\n/);
+        const htmlOut: string[] = [];
+        let inTable = false;
+        let inList = false;
+
+        const inlineFmt = (txt: string) =>
+          txt
+            .replace(/`([^`]+)`/g, '<code>$1</code>')
+            .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
+            .replace(/\*([^*]+)\*/g, '<em>$1</em>')
+            .replace(/\[([^\]]+)\]\(([^)]+)\)/g, '<a href="$2" target="_blank">$1</a>');
+
+        for (let i = 0; i < lines.length; i++) {
+          const line = lines[i];
+          const trimmed = line.trim();
+
+          if (trimmed.startsWith('<div class="prev-')) {
+            if (inTable) { htmlOut.push('</tbody></table>'); inTable = false; }
+            if (inList) { htmlOut.push('</ul>'); inList = false; }
+            htmlOut.push(trimmed);
+            continue;
+          }
+
+          // Table row
+          if (trimmed.startsWith('|') && trimmed.endsWith('|')) {
+            if (inList) { htmlOut.push('</ul>'); inList = false; }
+            const cells = trimmed
+              .slice(1, -1)
+              .split('|')
+              .map((c) => c.trim());
+            if (cells.every((c) => /^:?-+:?$/.test(c))) continue;
+            if (!inTable) {
+              inTable = true;
+              htmlOut.push(
+                '<table><thead><tr>' +
+                  cells.map((c) => `<th>${inlineFmt(escapeHtml(c))}</th>`).join('') +
+                  '</tr></thead><tbody>'
+              );
+            } else {
+              htmlOut.push(
+                '<tr>' + cells.map((c) => `<td>${inlineFmt(escapeHtml(c))}</td>`).join('') + '</tr>'
+              );
+            }
+            continue;
+          } else if (inTable) {
+            htmlOut.push('</tbody></table>');
+            inTable = false;
+          }
+
+          // Bullet list
+          if (/^[-*]\s+/.test(trimmed)) {
+            if (!inList) {
+              inList = true;
+              htmlOut.push('<ul>');
+            }
+            htmlOut.push(`<li>${inlineFmt(escapeHtml(trimmed.replace(/^[-*]\s+/, '')))}</li>`);
+            continue;
+          } else if (inList) {
+            htmlOut.push('</ul>');
+            inList = false;
+          }
+
+          if (!trimmed) continue;
+
+          if (trimmed.startsWith('### ')) {
+            htmlOut.push(`<h3>${inlineFmt(escapeHtml(trimmed.slice(4)))}</h3>`);
+          } else if (trimmed.startsWith('## ')) {
+            htmlOut.push(`<h2>${inlineFmt(escapeHtml(trimmed.slice(3)))}</h2>`);
+          } else {
+            htmlOut.push(`<p>${inlineFmt(tmpAllowLinks(trimmed))}</p>`);
+          }
+        }
+        if (inTable) htmlOut.push('</tbody></table>');
+        if (inList) htmlOut.push('</ul>');
+
+        pBody.innerHTML = htmlOut.join('\n');
+      }
+
+      function tmpAllowLinks(s: string): string {
+        return escapeHtml(s)
+          .replace(/&lt;a href=&quot;([^&]+)&quot;[^&]*&gt;([\s\S]*?)&lt;\/a&gt;/g, '<a href="$1">$2</a>')
+          .replace(/&lt;strong&gt;([\s\S]*?)&lt;\/strong&gt;/g, '<strong>$1</strong>');
+      }
+
+      async function loadPostList(selectPath?: string) {
+        postsListEl.innerHTML = '<div class="adm-loading">Ачаалж байна...</div>';
+        const items = (await ghFetch(
+          `/repos/${ghRepo}/contents/src/content/blog?ref=main`
+        )) as PostFileSummary[];
+
+        const mdxFiles = items
+          .filter((f) => f.name.endsWith('.mdx') || f.name.endsWith('.md'))
+          .sort((a, b) => a.name.localeCompare(b.name));
+
+        postsListEl.innerHTML = '';
+        mdxFiles.forEach((file) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = `adm-postitem ${file.path === (selectPath || currentPath) ? 'adm-postitem--active' : ''}`;
+          btn.textContent = file.name.replace(/\.(mdx|md)$/, '');
+          btn.addEventListener('click', () => openPost(file.path));
+          postsListEl.appendChild(btn);
+        });
+
+        if (!currentPath && mdxFiles.length > 0) {
+          await openPost(selectPath || mdxFiles[0].path);
+        }
+      }
+
+      async function openPost(path: string) {
+        statusBanner.hidden = true;
+        btnSave.disabled = true;
+        const fileData = await ghFetch(`/repos/${ghRepo}/contents/${path}?ref=main`);
+        currentPath = fileData.path;
+        currentSha = fileData.sha;
+
+        const raw = base64ToUtf8(fileData.content);
+        const { data, body } = splitMdx(raw);
+
+        const knownKeys = new Set([
+          'title',
+          'description',
+          'pubDate',
+          'category',
+          'tags',
+          'draft',
+          'keyTakeaway',
+          'facebookHook',
+          'sources',
+        ]);
+        extraFrontmatter = {};
+        Object.keys(data).forEach((k) => {
+          if (!knownKeys.has(k)) extraFrontmatter[k] = data[k];
+        });
+
+        fTitle.value = data.title || '';
+        fDesc.value = data.description || '';
+        fSlug.value = path.replace('src/content/blog/', '').replace(/\.(mdx|md)$/, '');
+        fSlug.readOnly = true;
+        fCategory.value = data.category || 'Big Tech';
+        fPubdate.value =
+          data.pubDate instanceof Date ? data.pubDate.toISOString() : String(data.pubDate || '');
+        fTags.value = Array.isArray(data.tags) ? data.tags.join(', ') : '';
+        fDraft.checked = Boolean(data.draft);
+        fFbhook.value = data.facebookHook || '';
+        fTakeaway.value = data.keyTakeaway || '';
+        sourcesState = Array.isArray(data.sources) ? [...data.sources] : [];
+        fBody.value = body;
+
+        renderSourcesEditor();
+        renderLivePreview();
+        btnSave.disabled = false;
+
+        // Highlight active item in sidebar
+        postsListEl.querySelectorAll('.adm-postitem').forEach((el) => {
+          const slug = path.replace('src/content/blog/', '').replace(/\.(mdx|md)$/, '');
+          el.classList.toggle('adm-postitem--active', el.textContent === slug);
+        });
+      }
+
+      function createNewDraft() {
+        const slugInput = prompt(
+          'Шинэ нийтлэлийн англи URL нэр (жишээ нь: openai-new-agent):'
+        );
+        if (!slugInput) return;
+        const slug = slugInput
+          .trim()
+          .toLowerCase()
+          .replace(/[^a-z0-9-]+/g, '-')
+          .replace(/^-+|-+$/g, '');
+        if (!slug) return;
+
+        currentSha = null;
+        currentPath = `src/content/blog/${slug}.mdx`;
+        extraFrontmatter = {};
+        fTitle.value = '';
+        fDesc.value = '';
+        fSlug.value = slug;
+        fCategory.value = 'Big Tech';
+        fPubdate.value = new Date().toISOString();
+        fTags.value = 'AI, BigTech';
+        fDraft.checked = false;
+        fFbhook.value = '';
+        fTakeaway.value = '';
+        sourcesState = [{ title: '', url: '', publisher: '', date: new Date().toISOString().slice(0, 10) }];
+        fBody.value = `## Оршил\n\nЯмар үйл явдал болсныг энд товч, ойлгомжтой бичнэ.\n\n<Callout type="note">\n  Гол санамж эсвэл эх сурвалжийн тайлбараа энд оруулна.\n</Callout>\n\n## Энэ мэдээ хэнд хамаатай вэ?\n\n- Эхний бүлэг уншигчид\n- Хоёр дахь бүлэг уншигчид\n\n## Гол өөрчлөлт ба тоо баримт\n\n### 1. Эхний гол санаа\n\nДэлгэрэнгүй тайлбараа энд бичнэ үү.\n`;
+
+        renderSourcesEditor();
+        renderLivePreview();
+        btnSave.disabled = false;
+        showStatus(`Шинэ нийтлэл бэлэн: ${slug}.mdx — Засаад "Хадгалах & Нийтлэх" дарна уу.`);
+      }
+
+      async function saveCurrentPost() {
+        if (!currentPath) return;
+        btnSave.disabled = true;
+        btnSave.textContent = 'Хадгалж байна...';
+        try {
+          const mdxString = buildMdx();
+          const payload: Record<string, any> = {
+            message: `${currentSha ? 'edit' : 'post'}: ${fSlug.value}`,
+            content: utf8ToBase64(mdxString),
+            branch: 'main',
+          };
+          if (currentSha) payload.sha = currentSha;
+
+          const res = await ghFetch(`/repos/${ghRepo}/contents/${currentPath}`, {
+            method: 'PUT',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload),
+          });
+
+          currentSha = res.content.sha;
+          showStatus('✓ GitHub руу амжилттай хадгалагдлаа! Cloudflare ~45 секундийн дараа сайтыг шинэчилнэ.');
+          await loadPostList(currentPath);
+        } catch (err: any) {
+          showStatus(`Алдаа гарлаа: ${err.message}`, true);
+        } finally {
+          btnSave.disabled = false;
+          btnSave.textContent = '💾 Хадгалах & Нийтлэх';
+        }
+      }
+
+      async function connectStudio() {
+        authErr.hidden = true;
+        try {
+          await ghFetch(`/repos/${ghRepo}`);
+          localStorage.setItem(LS_REPO, ghRepo);
+          localStorage.setItem(LS_TOKEN, ghToken);
+
+          authScreen.hidden = true;
+          studioScreen.hidden = false;
+          btnDisconnect.hidden = false;
+          connBadge.textContent = ghRepo;
+          connBadge.className = 'adm-badge adm-badge--on';
+
+          await loadPostList();
+        } catch (err: any) {
+          authScreen.hidden = false;
+          studioScreen.hidden = true;
+          authErr.hidden = false;
+          authErr.textContent = `Холбогдож чадсангүй: ${err.message}`;
+        }
+      }
+
+      // Event bindings
+      authForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        ghRepo = inpRepo.value.trim().replace(/^https?:\/\/github\.com\//, '').replace(/\.git$/, '');
+        ghToken = inpToken.value.trim();
+        await connectStudio();
+      });
+
+      btnDisconnect.addEventListener('click', () => {
+        localStorage.removeItem(LS_REPO);
+        localStorage.removeItem(LS_TOKEN);
+        ghRepo = '';
+        ghToken = '';
+        currentPath = '';
+        currentSha = null;
+        studioScreen.hidden = true;
+        authScreen.hidden = false;
+        btnDisconnect.hidden = true;
+        btnSave.disabled = true;
+        connBadge.textContent = 'Холбогдоогүй';
+        connBadge.className = 'adm-badge adm-badge--off';
+      });
+
+      btnNew.addEventListener('click', createNewDraft);
+      btnSave.addEventListener('click', saveCurrentPost);
+      btnAddSource.addEventListener('click', () => {
+        sourcesState.push({ title: '', url: '', publisher: '', date: '' });
+        renderSourcesEditor();
+      });
+
+      [fTitle, fCategory, fTags, fBody].forEach((el) => {
+        el.addEventListener('input', renderLivePreview);
+      });
+
+      // Quick Markdown formatting toolbar
+      document.querySelectorAll('[data-ins]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const kind = (btn as HTMLElement).dataset.ins;
+          const snippets: Record<string, string> = {
+            h2: '\n## Шинэ бүлгийн гарчиг\n\n',
+            h3: '\n### Дэд гарчиг\n\n',
+            bold: '**тод текст**',
+            link: '[холбоосын текст](https://example.com)',
+            callout: '\n<Callout type="note">\n  Чухал санамж энд бичнэ.\n</Callout>\n',
+            table:
+              '\n| Үзүүлэлт | Тайлбар | Үр дүн |\n| :--- | :--- | :--- |\n| **Мөр 1** | Тайлбар | Утга |\n',
+          };
+          const ins = snippets[kind || ''] || '';
+          const start = fBody.selectionStart;
+          const end = fBody.selectionEnd;
+          fBody.value = fBody.value.slice(0, start) + ins + fBody.value.slice(end);
+          fBody.focus();
+          fBody.selectionStart = fBody.selectionEnd = start + ins.length;
+          renderLivePreview();
+        });
+      });
+
+      // Auto-connect if already saved in localStorage
+      if (ghRepo && ghToken) {
+        inpRepo.value = ghRepo;
+        inpToken.value = ghToken;
+        connectStudio();
+      }
+    </script>
+
+    <style>
+      .adm-topbar {
+        position: sticky;
+        top: 0;
+        z-index: 50;
+        height: 54px;
+        background: #ffffff;
+        border-bottom: 1px solid var(--border);
+        padding: 0 1.25rem;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+      }
+
+      .adm-topbar__left,
+      .adm-topbar__right {
+        display: flex;
+        align-items: center;
+        gap: 0.65rem;
+      }
+
+      .adm-logo {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        font-weight: 800;
+        font-size: 0.96rem;
+        color: var(--text);
+        text-decoration: none;
+      }
+
+      .adm-logo__mark {
+        display: inline-grid;
+        place-items: center;
+        width: 26px;
+        height: 26px;
+        border-radius: 6px;
+        background: var(--accent);
+        color: #fff;
+        font-size: 0.84rem;
+      }
+
+      .adm-badge {
+        font-size: 0.74rem;
+        font-weight: 600;
+        padding: 0.15rem 0.55rem;
+        border-radius: 999px;
+      }
+
+      .adm-badge--off {
+        background: #f1f5f9;
+        color: var(--text-faint);
+      }
+
+      .adm-badge--on {
+        background: var(--accent-soft);
+        color: var(--accent-dark);
+      }
+
+      .adm-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 0.45rem 0.9rem;
+        border-radius: 6px;
+        font-size: 0.84rem;
+        font-weight: 600;
+        cursor: pointer;
+        border: 1px solid transparent;
+        text-decoration: none;
+        font-family: inherit;
+      }
+
+      .adm-btn:disabled {
+        opacity: 0.5;
+        cursor: not-allowed;
+      }
+
+      .adm-btn--sm {
+        padding: 0.28rem 0.65rem;
+        font-size: 0.78rem;
+      }
+
+      .adm-btn--primary {
+        background: var(--accent);
+        color: #ffffff;
+      }
+
+      .adm-btn--primary:hover:not(:disabled) {
+        background: var(--accent-dark);
+        text-decoration: none;
+      }
+
+      .adm-btn--ghost {
+        background: #ffffff;
+        border-color: var(--border-strong);
+        color: var(--text-body);
+      }
+
+      .adm-btn--ghost:hover {
+        background: var(--bg-subtle);
+        text-decoration: none;
+      }
+
+      /* Auth Screen */
+      .adm-auth {
+        max-width: 620px;
+        margin: 2.25rem auto;
+        padding: 0 1rem;
+      }
+
+      .adm-auth__card {
+        background: #ffffff;
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        padding: 2rem;
+        box-shadow: var(--shadow-card);
+      }
+
+      .adm-auth__card h1 {
+        margin: 0;
+        font-size: 1.35rem;
+        color: var(--text);
+      }
+
+      .adm-auth__sub {
+        margin: 0.45rem 0 1.4rem;
+        font-size: 0.9rem;
+        color: var(--text-muted);
+        line-height: 1.6;
+      }
+
+      .adm-option-box {
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        padding: 1.15rem 1.25rem;
+        background: #ffffff;
+        display: flex;
+        flex-direction: column;
+        gap: 0.75rem;
+      }
+
+      .adm-option-box--highlight {
+        background: var(--accent-soft);
+        border-color: var(--accent-border);
+      }
+
+      .adm-option-box__title {
+        font-weight: 700;
+        font-size: 0.95rem;
+        color: var(--text);
+      }
+
+      .adm-option-box p {
+        margin: 0;
+        font-size: 0.85rem;
+        color: var(--text-body);
+        line-height: 1.6;
+      }
+
+      .adm-divider {
+        margin: 1.25rem 0;
+        text-align: center;
+        position: relative;
+        font-size: 0.72rem;
+        font-weight: 700;
+        letter-spacing: 0.05em;
+        color: var(--text-faint);
+      }
+
+      .adm-help {
+        font-size: 0.82rem;
+        color: var(--text-muted);
+        background: var(--bg-subtle);
+        padding: 0.65rem 0.85rem;
+        border-radius: 6px;
+      }
+
+      .adm-help summary {
+        cursor: pointer;
+        font-weight: 600;
+        color: var(--text);
+      }
+
+      .adm-help ol {
+        margin: 0.5rem 0 0;
+        padding-left: 1.2rem;
+        line-height: 1.6;
+      }
+
+      .adm-alert--err {
+        padding: 0.6rem 0.8rem;
+        border-radius: 6px;
+        background: #fef2f2;
+        border: 1px solid #fecaca;
+        color: #b91c1c;
+        font-size: 0.84rem;
+      }
+
+      /* Studio Workspace */
+      .adm-workspace {
+        display: grid;
+        grid-template-columns: 230px minmax(0, 1fr) minmax(0, 1fr);
+        min-height: calc(100vh - 54px);
+      }
+
+      .adm-workspace[hidden] {
+        display: none !important;
+      }
+
+      .adm-sidebar {
+        background: #ffffff;
+        border-right: 1px solid var(--border);
+        padding: 1rem 0.75rem;
+        display: flex;
+        flex-direction: column;
+        gap: 0.75rem;
+      }
+
+      .adm-sidebar__head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0 0.35rem;
+        font-size: 0.88rem;
+      }
+
+      .adm-postlist {
+        display: flex;
+        flex-direction: column;
+        gap: 0.25rem;
+      }
+
+      .adm-postitem {
+        text-align: left;
+        padding: 0.55rem 0.65rem;
+        border-radius: 6px;
+        border: none;
+        background: transparent;
+        color: var(--text-body);
+        font-size: 0.82rem;
+        font-weight: 500;
+        cursor: pointer;
+        word-break: break-word;
+        font-family: inherit;
+      }
+
+      .adm-postitem:hover {
+        background: var(--bg-subtle);
+      }
+
+      .adm-postitem--active {
+        background: var(--accent-soft);
+        color: var(--accent-dark);
+        font-weight: 700;
+      }
+
+      .adm-editor {
+        padding: 1.25rem;
+        background: var(--bg-canvas);
+        border-right: 1px solid var(--border);
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+        overflow-y: auto;
+      }
+
+      .adm-status {
+        padding: 0.65rem 0.9rem;
+        border-radius: 6px;
+        font-size: 0.84rem;
+        font-weight: 600;
+      }
+
+      .adm-status--ok {
+        background: var(--accent-soft);
+        border: 1px solid var(--accent-border);
+        color: var(--accent-dark);
+      }
+
+      .adm-status--err {
+        background: #fef2f2;
+        border: 1px solid #fecaca;
+        color: #b91c1c;
+      }
+
+      .adm-form-grid {
+        background: #ffffff;
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        padding: 1rem 1.1rem;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 0.75rem;
+      }
+
+      .adm-field {
+        display: flex;
+        flex-direction: column;
+        gap: 0.28rem;
+      }
+
+      .adm-field--full {
+        grid-column: 1 / -1;
+      }
+
+      .adm-field span {
+        font-size: 0.76rem;
+        font-weight: 600;
+        color: var(--text-muted);
+      }
+
+      .adm-field input,
+      .adm-field textarea {
+        width: 100%;
+        padding: 0.48rem 0.65rem;
+        border: 1px solid var(--border-strong);
+        border-radius: 6px;
+        font-size: 0.88rem;
+        font-family: inherit;
+        color: var(--text);
+        background: #ffffff;
+      }
+
+      .adm-field input[readonly] {
+        background: #f3f5f7;
+        color: var(--text-muted);
+      }
+
+      .adm-check {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        font-size: 0.84rem;
+        color: var(--text-body);
+        cursor: pointer;
+      }
+
+      .adm-collapsible {
+        border-top: 1px solid var(--border);
+        padding-top: 0.65rem;
+      }
+
+      .adm-collapsible summary {
+        cursor: pointer;
+        font-size: 0.82rem;
+        font-weight: 600;
+        color: var(--text-muted);
+      }
+
+      .adm-collapsible__body {
+        margin-top: 0.75rem;
+        display: flex;
+        flex-direction: column;
+        gap: 0.75rem;
+      }
+
+      .adm-sources-head {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-size: 0.78rem;
+        font-weight: 600;
+        color: var(--text-muted);
+        margin-bottom: 0.45rem;
+      }
+
+      .adm-sources-list {
+        display: flex;
+        flex-direction: column;
+        gap: 0.4rem;
+      }
+
+      :global(.adm-source-row) {
+        display: grid;
+        grid-template-columns: 1.2fr 1.4fr 0.9fr 0.7fr auto;
+        gap: 0.35rem;
+      }
+
+      :global(.adm-source-row input) {
+        padding: 0.38rem 0.5rem;
+        border: 1px solid var(--border-strong);
+        border-radius: 5px;
+        font-size: 0.8rem;
+      }
+
+      :global(.adm-src-del) {
+        border: 1px solid var(--border);
+        background: #fff;
+        color: #b91c1c;
+        border-radius: 5px;
+        cursor: pointer;
+        padding: 0 0.5rem;
+      }
+
+      .adm-body-wrap {
+        background: #ffffff;
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        display: flex;
+        flex-direction: column;
+        flex: 1;
+        min-height: 440px;
+      }
+
+      .adm-toolbar {
+        padding: 0.5rem 0.75rem;
+        border-bottom: 1px solid var(--border);
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 0.35rem;
+        background: var(--bg-subtle);
+      }
+
+      .adm-toolbar__label {
+        font-size: 0.76rem;
+        font-weight: 600;
+        color: var(--text-muted);
+        margin-right: 0.35rem;
+      }
+
+      .adm-tool {
+        padding: 0.22rem 0.55rem;
+        border-radius: 4px;
+        border: 1px solid var(--border-strong);
+        background: #ffffff;
+        font-size: 0.75rem;
+        font-weight: 600;
+        color: var(--text-body);
+        cursor: pointer;
+      }
+
+      .adm-tool:hover {
+        background: #eef2f6;
+      }
+
+      .adm-body-textarea {
+        flex: 1;
+        width: 100%;
+        min-height: 400px;
+        padding: 1rem;
+        border: none;
+        outline: none;
+        resize: vertical;
+        font-family: var(--font-mono);
+        font-size: 0.86rem;
+        line-height: 1.75;
+        color: var(--text);
+      }
+
+      /* Live Preview Column */
+      .adm-preview-col {
+        padding: 1.25rem;
+        background: var(--bg-canvas);
+        overflow-y: auto;
+      }
+
+      .adm-preview-head {
+        font-size: 0.76rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+        color: var(--text-faint);
+        margin-bottom: 0.65rem;
+      }
+
+      .adm-preview-sheet {
+        background: #ffffff;
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        padding: 1.75rem 2rem;
+        box-shadow: var(--shadow-card);
+      }
+
+      .adm-prev-cat {
+        font-size: 0.78rem;
+        font-weight: 700;
+        color: var(--accent-dark);
+        margin-bottom: 0.35rem;
+      }
+
+      .adm-prev-title {
+        margin: 0;
+        font-size: 1.45rem;
+        line-height: 1.35;
+        color: var(--text);
+      }
+
+      .adm-prev-tags {
+        margin: 0.65rem 0 1.35rem;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.35rem;
+      }
+
+      :global(.prev-callout) {
+        margin: 1rem 0;
+        padding: 0.85rem 1rem;
+        border-radius: 8px;
+        background: var(--accent-soft);
+        border: 1px solid var(--accent-border);
+        font-size: 0.88rem;
+      }
+
+      :global(.prev-widget) {
+        margin: 1rem 0;
+        padding: 0.85rem 1rem;
+        border-radius: 8px;
+        background: #f3f5f7;
+        border: 1px dashed var(--border-strong);
+        font-size: 0.84rem;
+        font-weight: 600;
+        color: var(--text-muted);
+      }
+
+      .adm-loading {
+        padding: 0.75rem;
+        font-size: 0.82rem;
+        color: var(--text-faint);
+      }
+
+      @media (max-width: 1100px) {
+        .adm-workspace {
+          grid-template-columns: 1fr;
+        }
+        .adm-sidebar,
+        .adm-editor {
+          border-right: none;
+          border-bottom: 1px solid var(--border);
+        }
+      }
+    </style>
+  </body>
+</html>

@@ -50,11 +50,6 @@ sources:
     date: "${today}"
 ---
 
-import StatGrid from '@/components/mdx/StatGrid.astro';
-import BarChart from '@/components/mdx/BarChart.astro';
-import LineChart from '@/components/mdx/LineChart.astro';
-import Callout from '@/components/mdx/Callout.astro';
-
 ## Оршил
 
 Ямар үйл явдал болсон, яагаад анхаарал татаж байгааг 2–3 богино догол мөрөөр энд бичнэ.

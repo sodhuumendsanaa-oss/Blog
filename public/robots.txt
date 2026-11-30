@@ -1,5 +1,6 @@
 User-agent: *
 Allow: /
+Disallow: /admin
 
-# Update this domain once your .mn domain is connected in Cloudflare Pages
+# Update this domain once your .mn domain is connected in Cloudflare
 Sitemap: https://example.mn/sitemap-index.xml
