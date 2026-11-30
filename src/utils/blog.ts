@@ -23,6 +23,11 @@ export async function getLearnPosts(): Promise<BlogPost[]> {
   return posts.filter(isLearnPost);
 }
 
+export async function getNewsPosts(): Promise<BlogPost[]> {
+  const posts = await getPublishedPosts();
+  return posts.filter((post) => !isLearnPost(post));
+}
+
 /** Format a Date as Mongolian-friendly ISO date: 2026.11.30 */
 export function formatDateMN(date: Date): string {
   const y = date.getFullYear();
