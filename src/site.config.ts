@@ -13,6 +13,6 @@ export const SITE = {
   /** Optional: Cloudflare Web Analytics beacon token (PUBLIC_CF_ANALYTICS_TOKEN) */
   cloudflareAnalyticsToken: import.meta.env.PUBLIC_CF_ANALYTICS_TOKEN ?? '',
   social: {
-    facebook: 'https://facebook.com/',
+    facebook: 'https://www.facebook.com/profile.php?id=61597216705078',
   },
 } as const;
