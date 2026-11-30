@@ -13,6 +13,16 @@ export async function getPublishedPosts(): Promise<BlogPost[]> {
   return posts.sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
 }
 
+export function isLearnPost(post: BlogPost): boolean {
+  const cat = post.data.category.trim().toLowerCase();
+  return cat === 'сургалт' || cat === 'learn' || cat.startsWith('сургалт');
+}
+
+export async function getLearnPosts(): Promise<BlogPost[]> {
+  const posts = await getPublishedPosts();
+  return posts.filter(isLearnPost);
+}
+
 /** Format a Date as Mongolian-friendly ISO date: 2026.11.30 */
 export function formatDateMN(date: Date): string {
   const y = date.getFullYear();
