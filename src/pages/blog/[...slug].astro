@@ -5,6 +5,11 @@ import StatGrid from '@/components/mdx/StatGrid.astro';
 import BarChart from '@/components/mdx/BarChart.astro';
 import LineChart from '@/components/mdx/LineChart.astro';
 import Callout from '@/components/mdx/Callout.astro';
+import BeforeAfter from '@/components/mdx/BeforeAfter.astro';
+import FlowSteps from '@/components/mdx/FlowSteps.astro';
+import Timeline from '@/components/mdx/Timeline.astro';
+import QuoteCard from '@/components/mdx/QuoteCard.astro';
+import ChatPreview from '@/components/mdx/ChatPreview.astro';
 import { getPublishedPosts, type BlogPost } from '@/utils/blog';
 
 export async function getStaticPaths() {
@@ -24,5 +29,17 @@ const { Content } = await render(post);
 ---
 
 <BlogPostLayout post={post}>
-  <Content components={{ StatGrid, BarChart, LineChart, Callout }} />
+  <Content
+    components={{
+      StatGrid,
+      BarChart,
+      LineChart,
+      Callout,
+      BeforeAfter,
+      FlowSteps,
+      Timeline,
+      QuoteCard,
+      ChatPreview,
+    }}
+  />
 </BlogPostLayout>

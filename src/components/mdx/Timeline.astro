@@ -1,0 +1,123 @@
+---
+interface TimelineItem {
+  date: string;
+  title: string;
+  note: string;
+  highlight?: boolean;
+}
+
+interface Props {
+  kicker?: string;
+  title?: string;
+  items: TimelineItem[];
+}
+
+const { kicker, title, items } = Astro.props;
+---
+
+<figure class="tl-frame">
+  {(kicker || title) && (
+    <figcaption class="tl-frame__head">
+      {kicker && <div class="tl-frame__kicker">{kicker}</div>}
+      {title && <div class="tl-frame__title">{title}</div>}
+    </figcaption>
+  )}
+
+  <div class="tl-list">
+    {items.map((item) => (
+      <div class={`tl-item ${item.highlight ? 'tl-item--hi' : ''}`}>
+        <div class="tl-dot" aria-hidden="true" />
+        <div class="tl-body">
+          <div class="tl-date">{item.date}</div>
+          <div class="tl-title">{item.title}</div>
+          <div class="tl-note">{item.note}</div>
+        </div>
+      </div>
+    ))}
+  </div>
+</figure>
+
+<style>
+  .tl-frame {
+    margin: 1.85rem 0;
+    padding: 1.45rem 1.5rem;
+    background: #ffffff;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-card);
+  }
+
+  .tl-frame__head {
+    margin-bottom: 1.1rem;
+  }
+
+  .tl-frame__kicker {
+    font-size: 0.74rem;
+    font-weight: 700;
+    color: #0d9488;
+    letter-spacing: 0.03em;
+    margin-bottom: 0.2rem;
+  }
+
+  .tl-frame__title {
+    font-size: 1.12rem;
+    font-weight: 800;
+    color: var(--text);
+  }
+
+  .tl-list {
+    position: relative;
+    padding-left: 1.45rem;
+    border-left: 2px solid var(--border);
+    margin-left: 0.45rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.15rem;
+  }
+
+  .tl-item {
+    position: relative;
+  }
+
+  .tl-dot {
+    position: absolute;
+    left: -1.88rem;
+    top: 0.25rem;
+    width: 12px;
+    height: 12px;
+    border-radius: 999px;
+    background: #94a3b8;
+    border: 2px solid #ffffff;
+    box-shadow: 0 0 0 1px var(--border-strong);
+  }
+
+  .tl-item--hi .tl-dot {
+    background: var(--accent);
+    box-shadow: 0 0 0 2px var(--accent-border);
+  }
+
+  .tl-date {
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--text-muted);
+  }
+
+  .tl-item--hi .tl-date {
+    color: var(--accent-dark);
+  }
+
+  .tl-title {
+    font-size: 0.96rem;
+    font-weight: 700;
+    color: var(--text);
+    margin-top: 0.1rem;
+  }
+
+  .tl-note {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    line-height: 1.6;
+    margin-top: 0.15rem;
+  }
+</style>

@@ -1,0 +1,120 @@
+---
+interface ChatMessage {
+  sender: 'user' | 'ai';
+  label?: string;
+  text: string;
+  sourceTag?: string;
+}
+
+interface Props {
+  title?: string;
+  messages: ChatMessage[];
+}
+
+const { title = 'Бодит жишээ', messages } = Astro.props;
+---
+
+<figure class="chat-frame">
+  <figcaption class="chat-frame__head">
+    <span class="chat-dot" aria-hidden="true"></span>
+    <span>{title}</span>
+  </figcaption>
+
+  <div class="chat-list">
+    {messages.map((msg) => (
+      <div class={`chat-row chat-row--${msg.sender}`}>
+        <div class="chat-bubble">
+          <div class="chat-sender">
+            {msg.label ?? (msg.sender === 'user' ? 'Хэрэглэгч' : 'AI Туслах')}
+          </div>
+          <div class="chat-text">{msg.text}</div>
+          {msg.sourceTag && <div class="chat-source">{msg.sourceTag}</div>}
+        </div>
+      </div>
+    ))}
+  </div>
+</figure>
+
+<style>
+  .chat-frame {
+    margin: 1.85rem 0;
+    background: #ffffff;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-card);
+    overflow: hidden;
+  }
+
+  .chat-frame__head {
+    padding: 0.65rem 1.1rem;
+    background: var(--bg-subtle);
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: var(--text);
+  }
+
+  .chat-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 999px;
+    background: var(--accent);
+  }
+
+  .chat-list {
+    padding: 1rem 1.15rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .chat-row {
+    display: flex;
+  }
+
+  .chat-row--user {
+    justify-content: flex-end;
+  }
+
+  .chat-row--ai {
+    justify-content: flex-start;
+  }
+
+  .chat-bubble {
+    max-width: 86%;
+    padding: 0.75rem 0.95rem;
+    border-radius: 10px;
+    font-size: 0.88rem;
+    line-height: 1.65;
+  }
+
+  .chat-row--user .chat-bubble {
+    background: var(--slate-dark);
+    color: #ffffff;
+  }
+
+  .chat-row--ai .chat-bubble {
+    background: var(--accent-soft);
+    border: 1px solid var(--accent-border);
+    color: var(--text-body);
+  }
+
+  .chat-sender {
+    font-size: 0.72rem;
+    font-weight: 700;
+    opacity: 0.75;
+    margin-bottom: 0.2rem;
+  }
+
+  .chat-source {
+    margin-top: 0.45rem;
+    padding-top: 0.35rem;
+    border-top: 1px solid color-mix(in srgb, var(--accent-border) 70%, transparent);
+    font-size: 0.74rem;
+    font-weight: 600;
+    color: var(--accent-dark);
+  }
+</style>

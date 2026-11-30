@@ -1,0 +1,49 @@
+---
+interface Props {
+  quote: string;
+  author: string;
+  role?: string;
+}
+
+const { quote, author, role } = Astro.props;
+---
+
+<figure class="qcard">
+  <blockquote class="qcard__text">«{quote}»</blockquote>
+  <figcaption class="qcard__meta">
+    <strong>{author}</strong>
+    {role && <span> — {role}</span>}
+  </figcaption>
+</figure>
+
+<style>
+  .qcard {
+    margin: 1.75rem 0;
+    padding: 1.25rem 1.45rem;
+    background: #f8fafc;
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--slate-dark);
+    border-radius: 0 var(--radius) var(--radius) 0;
+  }
+
+  .qcard__text {
+    margin: 0 !important;
+    padding: 0 !important;
+    border: none !important;
+    background: transparent !important;
+    font-size: 1.04rem;
+    font-weight: 600;
+    line-height: 1.7;
+    color: var(--text);
+  }
+
+  .qcard__meta {
+    margin-top: 0.6rem;
+    font-size: 0.84rem;
+    color: var(--text-muted);
+  }
+
+  .qcard__meta strong {
+    color: var(--text);
+  }
+</style>

@@ -1,0 +1,146 @@
+---
+interface Side {
+  title: string;
+  points: string[];
+}
+
+interface Props {
+  kicker?: string;
+  title?: string;
+  before: Side;
+  after: Side;
+}
+
+const { kicker, title, before, after } = Astro.props;
+---
+
+<figure class="ba-frame">
+  {(kicker || title) && (
+    <figcaption class="ba-frame__head">
+      {kicker && <div class="ba-frame__kicker">{kicker}</div>}
+      {title && <div class="ba-frame__title">{title}</div>}
+    </figcaption>
+  )}
+
+  <div class="ba-grid">
+    <div class="ba-col ba-col--before">
+      <div class="ba-col__head">
+        <span class="ba-badge ba-badge--before">Өмнө</span>
+        <span>{before.title}</span>
+      </div>
+      <ul>
+        {before.points.map((pt) => (
+          <li>{pt}</li>
+        ))}
+      </ul>
+    </div>
+
+    <div class="ba-col ba-col--after">
+      <div class="ba-col__head">
+        <span class="ba-badge ba-badge--after">Шинэ</span>
+        <span>{after.title}</span>
+      </div>
+      <ul>
+        {after.points.map((pt) => (
+          <li>{pt}</li>
+        ))}
+      </ul>
+    </div>
+  </div>
+</figure>
+
+<style>
+  .ba-frame {
+    margin: 1.85rem 0;
+    padding: 1.45rem 1.5rem;
+    background: #ffffff;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-card);
+  }
+
+  .ba-frame__head {
+    margin-bottom: 1rem;
+  }
+
+  .ba-frame__kicker {
+    font-size: 0.74rem;
+    font-weight: 700;
+    color: #0d9488;
+    letter-spacing: 0.03em;
+    margin-bottom: 0.2rem;
+  }
+
+  .ba-frame__title {
+    font-size: 1.12rem;
+    font-weight: 800;
+    color: var(--text);
+    line-height: 1.35;
+  }
+
+  .ba-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.9rem;
+  }
+
+  .ba-col {
+    padding: 1rem 1.1rem;
+    border-radius: 6px;
+    border: 1px solid var(--border);
+  }
+
+  .ba-col--before {
+    background: #f8f9fa;
+  }
+
+  .ba-col--after {
+    background: var(--accent-soft);
+    border-color: var(--accent-border);
+  }
+
+  .ba-col__head {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-weight: 700;
+    font-size: 0.94rem;
+    color: var(--text);
+    margin-bottom: 0.65rem;
+  }
+
+  .ba-badge {
+    font-size: 0.72rem;
+    font-weight: 700;
+    padding: 0.14rem 0.48rem;
+    border-radius: 4px;
+  }
+
+  .ba-badge--before {
+    background: #e5e7eb;
+    color: #374151;
+  }
+
+  .ba-badge--after {
+    background: var(--accent);
+    color: #ffffff;
+  }
+
+  .ba-col ul {
+    margin: 0;
+    padding-left: 1.15rem;
+    font-size: 0.88rem;
+    line-height: 1.68;
+    color: var(--text-body);
+  }
+
+  .ba-col li + li {
+    margin-top: 0.35rem;
+  }
+
+  @media (max-width: 640px) {
+    .ba-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
