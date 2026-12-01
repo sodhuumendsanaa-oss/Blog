@@ -31,6 +31,8 @@ Use this skill to convert a raw English/technical announcement (either provided 
    Never recycle `## Оршил` → `## Энэ мэдээ хэнд хамаатай вэ?` → `## Гол 3 өөрчлөлт` back-to-back. Use natural, story-specific headings (`## Юу болсон бэ?`, `## Үнэхээр хэрэгтэй юу, эсвэл маркетинг уу?`, `## Хөшигний ард`, `## Бодит жишээн дээр`) or lead without an intro heading at all.
 4. **Strict Factual Accuracy:**
    Read the primary source via `search_web` before writing. Only state dates, prices, specs, and benchmark numbers directly observed in the retrieved source; never fabricate metrics.
+5. **Special Rule for `Баримт` (`/facts`) Category:**
+   When writing for `category: "Баримт"`, focus on **everyday-life hidden tech mysteries** that people use daily without realizing how they work (e.g., *"How does a smartphone touchscreen actually work?"*, *"Why does Airplane Mode exist?"*, *"How does GPS work without internet?"*). Keep titles curiosity-driven and relatable, use everyday analogies + concrete visual examples (`<FlowSteps />`, `<BeforeAfter />`, `<StatGrid />`), and craft a sharp `facebookHook` + `keyTakeaway` ready for a short vertical Reel video.
 
 ## Step-by-Step Execution
 
