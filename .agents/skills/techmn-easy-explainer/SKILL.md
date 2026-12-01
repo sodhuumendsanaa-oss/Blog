@@ -27,8 +27,12 @@ Use this skill to convert a raw English/technical announcement (either provided 
    - **Style 3 — Маргаан & Хоёр тал / Debate Breakdown (Medium-Long: 800–1,100 words):** Open with a provocative industry debate, weigh both sides deeply using `<BeforeAfter />` and `<QuoteCard />`, analyze winners/losers, and give an editorial verdict.
    - **Style 4 — Тоон баримтын түүх / Data Story (Medium-Long: 750–1,050 words):** Lead immediately with a surprising statistic or `<LineChart />`/`<BarChart />` right at the top, then unpack the economics, history, and future impact in depth.
    - **Style 5 — Хурдан мэдээ / Flash Briefing (Occasional Short: 400–550 words):** Use *only* occasionally for breaking policy alerts or single announcements that need a tight 2–3 minute read without fluff.
-3. **Fresh Openings & Headings:**
-   Never recycle `## Оршил` → `## Энэ мэдээ хэнд хамаатай вэ?` → `## Гол 3 өөрчлөлт` back-to-back. Use natural, story-specific headings (`## Юу болсон бэ?`, `## Үнэхээр хэрэгтэй юу, эсвэл маркетинг уу?`, `## Хөшигний ард`, `## Бодит жишээн дээр`) or lead without an intro heading at all.
+3. **Fresh Openings, Human Voice & Anti-AI-Slop Rules:**
+   Write like a sharp Mongolian tech journalist/engineer explaining something fascinating to a smart friend—**never** like a generic AI summary:
+   - **Banned AI Clichés:** Never open or close with robotic filler such as *"Өнөөгийн дижитал эрин зуунд..."*, *"Технологи хурдацтай хөгжиж буй энэ үед..."*, *"Эцэст нь дүгнэхэд..."*, *"Энэ нь маш чухал ач холбогдолтой юм"*, or *"Та бүхэндээ ... хүргэж байна"*.
+   - **Vary Sentence Rhythm & Structure:** Mix short 1-sentence reactions with deeper multi-paragraph explanations, real numbers, caveats/trade-offs, and natural transitions. Do **not** wrap every section in identical 3-bullet lists or force every post through `## Оршил` → `## Энэ мэдээ хэнд хамаатай вэ?`.
+   - **Specifics Over Fluff:** Prefer concrete dates, dollar figures, real user friction, and everyday examples over vague hype.
+   - **Default Length:** Aim for **1,000–1,500+ words** on deep news, `Сургалт`, and `Баримт` articles so readers walk away with real understanding.
 4. **Strict Factual Accuracy:**
    Read the primary source via `search_web` before writing. Only state dates, prices, specs, and benchmark numbers directly observed in the retrieved source; never fabricate metrics.
 5. **Special Rule for `Баримт` (`/facts`) Category:**
