@@ -55,4 +55,19 @@ const posts = await getNewsPosts();
     border-radius: var(--radius);
     box-shadow: var(--shadow-card);
   }
+
+  @media (max-width: 640px) {
+    .page-shell {
+      padding-top: 1.25rem;
+    }
+
+    .page-head {
+      flex-wrap: wrap;
+      gap: 0.4rem;
+    }
+
+    .page-head h1 {
+      font-size: 1.22rem;
+    }
+  }
 </style>

@@ -140,4 +140,21 @@ const maxValue = Math.max(...data.map((d) => d.value), 1);
     font-size: 0.76rem;
     color: var(--text-faint);
   }
+
+  @media (max-width: 640px) {
+    .chart-card {
+      margin: 1.35rem 0;
+      padding: 1.05rem 0.95rem;
+    }
+
+    .chart-card__title {
+      font-size: 1rem;
+    }
+
+    .bar-row__meta {
+      flex-wrap: wrap;
+      row-gap: 0.15rem;
+      font-size: 0.84rem;
+    }
+  }
 </style>

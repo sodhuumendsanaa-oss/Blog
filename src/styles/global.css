@@ -51,6 +51,7 @@ html {
   scroll-behavior: smooth;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
+  overflow-x: clip;
 }
 
 body {
@@ -62,6 +63,7 @@ body {
   font-size: 16px;
   background: var(--bg-canvas);
   color: var(--text-body);
+  overflow-x: clip;
 }
 
 a {
@@ -125,6 +127,8 @@ main {
   font-size: 16px;
   line-height: 1.9;
   color: var(--text-body);
+  overflow-wrap: break-word;
+  min-width: 0;
 }
 
 .prose > * + * {
@@ -273,4 +277,58 @@ main {
   border: none;
   border-top: 1px solid var(--border);
   margin: 2.5rem 0;
+}
+
+@media (max-width: 680px) {
+  .container,
+  .container-narrow {
+    padding: 0 0.95rem;
+  }
+
+  .prose {
+    font-size: 15.5px;
+    line-height: 1.8;
+  }
+
+  .prose a {
+    overflow-wrap: anywhere;
+  }
+
+  .prose h2 {
+    font-size: 1.26rem;
+    margin-top: 2.15rem;
+    margin-bottom: 0.85rem;
+  }
+
+  .prose h3 {
+    font-size: 1.08rem;
+    margin-top: 1.65rem;
+  }
+
+  .prose ul,
+  .prose ol {
+    padding-left: 1.25rem;
+  }
+
+  .prose pre {
+    font-size: 0.8rem;
+    padding: 0.9rem 1rem;
+    border-radius: 6px;
+    max-width: 100%;
+  }
+
+  .prose table {
+    display: block;
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    font-size: 0.84rem;
+    margin: 1.35rem 0;
+  }
+
+  .prose thead th,
+  .prose tbody td {
+    padding: 0.55rem 0.68rem;
+    min-width: 120px;
+  }
 }

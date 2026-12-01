@@ -117,4 +117,22 @@ const { title = 'Бодит жишээ', messages } = Astro.props;
     font-weight: 600;
     color: var(--accent-dark);
   }
+
+  @media (max-width: 640px) {
+    .chat-frame {
+      margin: 1.35rem 0;
+    }
+
+    .chat-list {
+      padding: 0.85rem 0.8rem;
+      gap: 0.65rem;
+    }
+
+    .chat-bubble {
+      max-width: 92%;
+      padding: 0.65rem 0.8rem;
+      font-size: 0.85rem;
+      overflow-wrap: anywhere;
+    }
+  }
 </style>

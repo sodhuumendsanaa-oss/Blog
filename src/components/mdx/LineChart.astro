@@ -185,13 +185,14 @@ const gradId = `line-grad-${Math.abs(
   .line-chart-wrap {
     width: 100%;
     overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
   }
 
   .line-chart-svg {
     width: 100%;
     height: auto;
     display: block;
-    min-width: 440px;
+    min-width: 400px;
   }
 
   .axis-text {
@@ -213,5 +214,16 @@ const gradId = `line-grad-${Math.abs(
     border-top: 1px solid var(--border);
     font-size: 0.76rem;
     color: var(--text-faint);
+  }
+
+  @media (max-width: 640px) {
+    .chart-card {
+      margin: 1.35rem 0;
+      padding: 1.05rem 0.95rem;
+    }
+
+    .chart-card__title {
+      font-size: 1rem;
+    }
   }
 </style>

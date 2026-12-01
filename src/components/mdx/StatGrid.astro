@@ -137,4 +137,30 @@ const { kicker, title, subtitle, footerNote, items } = Astro.props;
     font-size: 0.8rem;
     line-height: 1.5;
   }
+
+  @media (max-width: 640px) {
+    .slide-frame {
+      margin: 1.35rem 0;
+      padding: 1.05rem 0.95rem;
+    }
+
+    .slide-frame__title {
+      font-size: 1.05rem;
+    }
+
+    .stat-grid {
+      grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+      gap: 0.65rem;
+    }
+
+    .stat-card {
+      padding: 0.9rem 0.9rem;
+    }
+  }
+
+  @media (max-width: 400px) {
+    .stat-grid {
+      grid-template-columns: 1fr;
+    }
+  }
 </style>

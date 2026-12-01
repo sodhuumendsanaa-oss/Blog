@@ -46,4 +46,15 @@ const { quote, author, role } = Astro.props;
   .qcard__meta strong {
     color: var(--text);
   }
+
+  @media (max-width: 640px) {
+    .qcard {
+      margin: 1.35rem 0;
+      padding: 0.95rem 1rem;
+    }
+
+    .qcard__text {
+      font-size: 0.96rem;
+    }
+  }
 </style>

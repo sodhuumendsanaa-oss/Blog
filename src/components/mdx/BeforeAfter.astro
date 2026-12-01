@@ -139,8 +139,21 @@ const { kicker, title, before, after } = Astro.props;
   }
 
   @media (max-width: 640px) {
+    .ba-frame {
+      margin: 1.35rem 0;
+      padding: 1.05rem 0.95rem;
+    }
+
+    .ba-frame__title {
+      font-size: 1.02rem;
+    }
+
     .ba-grid {
       grid-template-columns: 1fr;
+    }
+
+    .ba-col {
+      padding: 0.9rem 0.95rem;
     }
   }
 </style>

@@ -99,4 +99,18 @@ const sortedTags = [...tagMap.entries()].sort((a, b) => b[1].count - a[1].count)
     font-size: 0.78rem;
     color: var(--text-faint);
   }
+
+  @media (max-width: 640px) {
+    .page-shell {
+      padding-top: 1.25rem;
+    }
+
+    .page-head h1 {
+      font-size: 1.22rem;
+    }
+
+    .tags-sheet {
+      grid-template-columns: 1fr;
+    }
+  }
 </style>

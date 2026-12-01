@@ -138,4 +138,20 @@ const dateISO = formatDateMN(pubDate).replace(/\./g, '-');
     flex-wrap: wrap;
     gap: 0.4rem;
   }
+
+  @media (max-width: 640px) {
+    .feed-item {
+      padding: 1.1rem 1rem;
+      gap: 0.45rem;
+    }
+
+    .feed-item__title {
+      font-size: 1.08rem;
+      line-height: 1.42;
+    }
+
+    .feed-item__desc {
+      font-size: 0.88rem;
+    }
+  }
 </style>

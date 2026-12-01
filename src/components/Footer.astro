@@ -83,4 +83,25 @@ const year = new Date().getFullYear();
     font-size: 0.78rem;
     color: var(--text-faint);
   }
+
+  @media (max-width: 640px) {
+    .site-footer {
+      margin-top: 2.25rem;
+    }
+
+    .footer-inner {
+      padding: 1.45rem 1rem 1.15rem;
+      gap: 1.1rem;
+    }
+
+    .footer-links {
+      gap: 0.75rem 1.15rem;
+    }
+
+    .footer-bottom {
+      padding: 0.85rem 1rem 1.25rem;
+      flex-direction: column;
+      gap: 0.35rem;
+    }
+  }
 </style>

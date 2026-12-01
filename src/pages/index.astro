@@ -295,4 +295,20 @@ const topTags = [...tagCounts.entries()]
       grid-template-columns: 1fr;
     }
   }
+
+  @media (max-width: 640px) {
+    .news-layout {
+      padding-top: 1.2rem;
+      gap: 1.15rem;
+    }
+
+    .feed-header {
+      flex-wrap: wrap;
+      gap: 0.4rem;
+    }
+
+    .side-card {
+      padding: 1rem 1rem;
+    }
+  }
 </style>
