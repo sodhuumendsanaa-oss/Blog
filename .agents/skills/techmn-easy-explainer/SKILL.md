@@ -19,13 +19,14 @@ Use this skill to convert a raw English/technical announcement (either provided 
 
 1. **Zero Unexplained Jargon:**
    Whenever a technical term appears (*tokens, latency, parameters, inference, benchmark, API, context window, orchestrator*), either replace it with everyday Mongolian or immediately translate it using a relatable comparison.
-2. **Rotate Format & Length Every Post (Anti-Boredom Rule):**
-   Before drafting, inspect the **last 2 posts** in `src/content/blog/` and deliberately pick a **different format, opening, visual block combo, and length** from this rotation:
-   - **Style 1 — Хурдан мэдээ / Flash Briefing (Short: 300–450 words):** No `## Оршил` header; jump straight into the punchline in 2 sentences, show 1 sharp `<BeforeAfter />` or `<StatGrid />`, and finish with a crisp *"Танд ямар хамаатай вэ?"* takeaway.
-   - **Style 2 — Урт гүн задлан / Deep Dive (Long: 950–1,400 words):** Full narrative with historical context (`<Timeline />`), mechanics (`<FlowSteps />`), verified data (`<BarChart />` / `<LineChart />`), trade-offs/risks, and `<QuoteCard />`.
-   - **Style 3 — Маргаан & Хоёр тал / Debate Breakdown (Medium: 550–750 words):** Open with a provocative industry debate, weigh both sides using `<BeforeAfter />` or `<QuoteCard />`, and deliver an editorial verdict.
-   - **Style 4 — Хэрхэн ажилладаг вэ? / Visual Anatomy (Medium-Long: 650–850 words):** Built around `<FlowSteps />` + `<ChatPreview />` (or runnable code snippet) + a plain-language translation table.
-   - **Style 5 — Тоон баримтын түүх / Data Story (Short-Medium: 450–650 words):** Lead immediately with a surprising statistic or `<LineChart />`/`<BarChart />` right at the top, then unpack *why* in 3 tight paragraphs.
+2. **Default to Longer, Thorough Explainers + Rotate Styles (Anti-Boredom Rule):**
+   Most concept news, AI/Big Tech breakdowns, and `Сургалт` articles should be **comprehensive and longer (~900–1,400+ words, 5–8 min read)** so readers truly understand *how* it works, *why* it matters, and real-world examples—not just a brief summary.
+   Before drafting, inspect the **last 2 posts** in `src/content/blog/` and deliberately pick a **different format, opening, visual block combo, and pacing** from this rotation:
+   - **Style 1 — Урт гүн задлан / Deep Dive (Default Long: 1,000–1,500 words):** Full narrative with historical context (`<Timeline />`), mechanics (`<FlowSteps />`), verified data (`<BarChart />` / `<LineChart />`), trade-offs/risks, and `<QuoteCard />`.
+   - **Style 2 — Хэрхэн ажилладаг вэ? / Visual Anatomy (Long: 850–1,200 words):** Built around `<FlowSteps />` + `<ChatPreview />` (or runnable code snippet) + a detailed plain-language translation table + real-world scenarios.
+   - **Style 3 — Маргаан & Хоёр тал / Debate Breakdown (Medium-Long: 800–1,100 words):** Open with a provocative industry debate, weigh both sides deeply using `<BeforeAfter />` and `<QuoteCard />`, analyze winners/losers, and give an editorial verdict.
+   - **Style 4 — Тоон баримтын түүх / Data Story (Medium-Long: 750–1,050 words):** Lead immediately with a surprising statistic or `<LineChart />`/`<BarChart />` right at the top, then unpack the economics, history, and future impact in depth.
+   - **Style 5 — Хурдан мэдээ / Flash Briefing (Occasional Short: 400–550 words):** Use *only* occasionally for breaking policy alerts or single announcements that need a tight 2–3 minute read without fluff.
 3. **Fresh Openings & Headings:**
    Never recycle `## Оршил` → `## Энэ мэдээ хэнд хамаатай вэ?` → `## Гол 3 өөрчлөлт` back-to-back. Use natural, story-specific headings (`## Юу болсон бэ?`, `## Үнэхээр хэрэгтэй юу, эсвэл маркетинг уу?`, `## Хөшигний ард`, `## Бодит жишээн дээр`) or lead without an intro heading at all.
 4. **Strict Factual Accuracy:**

@@ -73,7 +73,7 @@ Do **NOT** force every article into the exact same outline or length! Vary the s
 
 - **Vary Openings:** Start directly with a punchy lead paragraph, a surprising stat, a `<QuoteCard />`, or a question — do not repeat `## Оршил` on every single article.
 - **Vary Headings:** Write natural, story-specific Mongolian headings (`## Юу өөрчлөгдөв?`, `## Хэн хожиж, хэн хохирох вэ?`, `## Хөшигний ард`, `## Товчхондоо`) instead of reusing identical section titles.
-- **Vary Length:** Match length to the story's depth — quick **Flash Briefings** (~300–450 words, 2–3 min read), **Standard Explainers** (~550–800 words, 3–5 min read), or **Deep Dives** (~950–1,400 words, 6–8 min read).
+- **Prefer Deeper, Longer Concept News:** For most concept/explainer news and `Сургалт` articles, aim for **Long / Deep Explainers (~850–1,400+ words, 5–8 min read)** with rich analogies, background context, concrete real-world examples, and clear implications—reserving shorter **Flash Briefings** (~400–550 words) only occasionally for quick breaking alerts so length still varies naturally.
 - **Vary Visual Blocks:** Pick 1–3 complementary blocks (`StatGrid`, `BeforeAfter`, `FlowSteps`, `Timeline`, `QuoteCard`, `ChatPreview`, `BarChart`, `LineChart`, Markdown table) that best fit the story instead of dropping the same trio into every post.
 - Optional starter blueprint (only as a baseline when needed): [resources/post-template.mdx](./resources/post-template.mdx).
 - `sources` frontmatter always renders automatically as **Эх сурвалжууд** at the bottom.
