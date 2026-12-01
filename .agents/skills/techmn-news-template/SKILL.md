@@ -24,7 +24,7 @@ Every post lives at `src/content/blog/<ascii-kebab-slug>.mdx`. Follow [src/conte
 title: "Clear, curiosity-driven Mongolian headline"
 description: "140-160 character SEO summary in Mongolian."
 pubDate: YYYY-MM-DDTHH:MM:SS+09:00
-category: "Шинэ загвар & Мэдээ" # e.g. "Big Tech & AI", "Шинэ загвар & Мэдээ", "Сургалт" (shows in /learn)
+category: "Шинэ загвар & Мэдээ" # e.g. "Big Tech & AI", "Шинэ загвар & Мэдээ", "Сургалт" (/learn only), "Баримт" (/facts only)
 tags:
   - AI
   - BigTech

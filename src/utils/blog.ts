@@ -18,14 +18,24 @@ export function isLearnPost(post: BlogPost): boolean {
   return cat === 'сургалт' || cat === 'learn' || cat.startsWith('сургалт');
 }
 
+export function isFactsPost(post: BlogPost): boolean {
+  const cat = post.data.category.trim().toLowerCase();
+  return cat === 'баримт' || cat === 'facts' || cat.startsWith('баримт');
+}
+
 export async function getLearnPosts(): Promise<BlogPost[]> {
   const posts = await getPublishedPosts();
   return posts.filter(isLearnPost);
 }
 
+export async function getFactsPosts(): Promise<BlogPost[]> {
+  const posts = await getPublishedPosts();
+  return posts.filter(isFactsPost);
+}
+
 export async function getNewsPosts(): Promise<BlogPost[]> {
   const posts = await getPublishedPosts();
-  return posts.filter((post) => !isLearnPost(post));
+  return posts.filter((post) => !isLearnPost(post) && !isFactsPost(post));
 }
 
 /** Format a Date as Mongolian-friendly ISO date: 2026.11.30 */

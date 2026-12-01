@@ -2,11 +2,12 @@
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import PostCard from '@/components/PostCard.astro';
 import { SITE } from '@/site.config';
-import { getLearnPosts, getNewsPosts, getPublishedPosts, slugifyTag } from '@/utils/blog';
+import { getFactsPosts, getLearnPosts, getNewsPosts, getPublishedPosts, slugifyTag } from '@/utils/blog';
 
 const allPosts = await getPublishedPosts();
 const posts = await getNewsPosts();
 const learnPosts = await getLearnPosts();
+const factsPosts = await getFactsPosts();
 
 const tagCounts = new Map<string, number>();
 for (const post of allPosts) {
@@ -62,6 +63,25 @@ const topTags = [...tagCounts.entries()]
             {learnPosts.slice(0, 3).map((lp) => (
               <li>
                 <a href={`/blog/${lp.id}`}>{lp.data.title}</a>
+              </li>
+            ))}
+          </ul>
+        )}
+      </section>
+
+      <section class="side-card">
+        <div class="side-card__head">
+          <h2 class="side-card__title">Баримт & Харьцуулалт</h2>
+          <a href="/facts">Бүгд</a>
+        </div>
+        <p class="side-card__text">
+          Сонирхолтой тоглоом, технологийн дээд амжилт ба сонирхолтой тоон баримтууд.
+        </p>
+        {factsPosts.length > 0 && (
+          <ul class="learn-links">
+            {factsPosts.slice(0, 3).map((fp) => (
+              <li>
+                <a href={`/blog/${fp.id}`}>{fp.data.title}</a>
               </li>
             ))}
           </ul>
