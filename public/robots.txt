@@ -3,4 +3,4 @@ Allow: /
 Disallow: /admin
 
 # Update this domain once your .mn domain is connected in Cloudflare
-Sitemap: https://example.mn/sitemap-index.xml
+Sitemap: https://huvaaltsii.com/sitemap-index.xml

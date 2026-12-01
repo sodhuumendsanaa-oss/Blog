@@ -20,6 +20,7 @@ const {
   heroImage,
   heroImageAlt,
   readingTime,
+  contributorTrackingId,
   sources,
 } = post.data;
 
@@ -122,6 +123,18 @@ const updISO = updatedDate ? formatDateMN(updatedDate).replace(/\./g, '-') : und
       </footer>
     </article>
   </div>
+
+  {contributorTrackingId && (
+    <script is:inline define:vars={{ contributorTrackingId }}>
+      try {
+        var u = new URL(window.location.href);
+        if (!u.searchParams.has('wt.mc_id')) {
+          u.searchParams.set('wt.mc_id', contributorTrackingId);
+          window.history.replaceState(null, '', u.pathname + u.search + u.hash);
+        }
+      } catch (e) {}
+    </script>
+  )}
 </BaseLayout>
 
 <style>

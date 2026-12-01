@@ -5,7 +5,7 @@ export const SITE = {
   description:
     'Big Tech компаниуд, хиймэл оюун ухаан, системийн архитектур болон технологийн шинэ мэдээний задлан шинжилгээ — Монгол хэлээр.',
   /** Update this to your real .mn domain when ready */
-  url: 'https://example.mn',
+  url: 'https://huvaaltsii.com',
   locale: 'mn_MN',
   lang: 'mn',
   author: 'TechMN Редакц',

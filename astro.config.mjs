@@ -3,7 +3,7 @@ import mdx from '@astrojs/mdx';
 import sitemap from '@astrojs/sitemap';
 
 // Update `site` to your real .mn domain before connecting Cloudflare Pages
-const SITE_URL = process.env.SITE_URL || 'https://example.mn';
+const SITE_URL = process.env.SITE_URL || 'https://huvaaltsii.com';
 
 export default defineConfig({
   site: SITE_URL,

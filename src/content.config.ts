@@ -44,6 +44,8 @@ const blog = defineCollection({
       keyTakeaway: optText,
       /** Curiosity-driven Mongolian title/hook for your Facebook Reel promotion */
       facebookHook: optText,
+      /** Optional Microsoft Learn / ambassador tracking ID appended cleanly as ?wt.mc_id=... */
+      contributorTrackingId: optText,
       /** Primary sources & citations automatically rendered at the end of the article */
       sources: z
         .array(

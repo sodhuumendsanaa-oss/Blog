@@ -7,9 +7,12 @@ interface Props {
 }
 
 const { post } = Astro.props;
-const { title, description, pubDate, category, tags, readingTime, draft } = post.data;
+const { title, description, pubDate, category, tags, readingTime, draft, contributorTrackingId } = post.data;
 const readLabel = estimateReadingTime(post.body, readingTime);
 const dateISO = formatDateMN(pubDate).replace(/\./g, '-');
+const postHref = contributorTrackingId
+  ? `/blog/${post.id}/?wt.mc_id=${encodeURIComponent(contributorTrackingId)}`
+  : `/blog/${post.id}`;
 ---
 
 <article class="feed-item">
@@ -26,7 +29,7 @@ const dateISO = formatDateMN(pubDate).replace(/\./g, '-');
   </div>
 
   <h2 class="feed-item__title">
-    <a href={`/blog/${post.id}`}>{title}</a>
+    <a href={postHref}>{title}</a>
   </h2>
 
   <p class="feed-item__desc">{description}</p>

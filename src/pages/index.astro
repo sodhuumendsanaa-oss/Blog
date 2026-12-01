@@ -101,7 +101,15 @@ const topTags = [...tagCounts.entries()]
           <ul class="learn-links">
             {careerPosts.slice(0, 3).map((cp) => (
               <li>
-                <a href={`/blog/${cp.id}`}>{cp.data.title}</a>
+                <a
+                  href={
+                    cp.data.contributorTrackingId
+                      ? `/blog/${cp.id}/?wt.mc_id=${encodeURIComponent(cp.data.contributorTrackingId)}`
+                      : `/blog/${cp.id}`
+                  }
+                >
+                  {cp.data.title}
+                </a>
               </li>
             ))}
           </ul>
