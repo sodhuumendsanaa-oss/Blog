@@ -23,6 +23,17 @@ export function isFactsPost(post: BlogPost): boolean {
   return cat === 'баримт' || cat === 'facts' || cat.startsWith('баримт');
 }
 
+export function isCareerPost(post: BlogPost): boolean {
+  const cat = post.data.category.trim().toLowerCase();
+  return (
+    cat === 'карьер' ||
+    cat === 'career' ||
+    cat === 'career up' ||
+    cat.startsWith('карьер') ||
+    cat.startsWith('career')
+  );
+}
+
 export async function getLearnPosts(): Promise<BlogPost[]> {
   const posts = await getPublishedPosts();
   return posts.filter(isLearnPost);
@@ -33,9 +44,16 @@ export async function getFactsPosts(): Promise<BlogPost[]> {
   return posts.filter(isFactsPost);
 }
 
+export async function getCareerPosts(): Promise<BlogPost[]> {
+  const posts = await getPublishedPosts();
+  return posts.filter(isCareerPost);
+}
+
 export async function getNewsPosts(): Promise<BlogPost[]> {
   const posts = await getPublishedPosts();
-  return posts.filter((post) => !isLearnPost(post) && !isFactsPost(post));
+  return posts.filter(
+    (post) => !isLearnPost(post) && !isFactsPost(post) && !isCareerPost(post)
+  );
 }
 
 /** Format a Date as Mongolian-friendly ISO date: 2026.11.30 */

@@ -30,7 +30,7 @@ content:
         type: string
         required: true
       - name: category
-        label: Ангилал (Big Tech & AI | Шинэ загвар & Мэдээ | Сургалт | Баримт)
+        label: Ангилал (Big Tech & AI | Шинэ загвар & Мэдээ | Сургалт | Баримт | Карьер)
         type: string
         default: "Big Tech & AI"
       - name: draft

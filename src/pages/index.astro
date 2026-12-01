@@ -2,12 +2,13 @@
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import PostCard from '@/components/PostCard.astro';
 import { SITE } from '@/site.config';
-import { getFactsPosts, getLearnPosts, getNewsPosts, getPublishedPosts, slugifyTag } from '@/utils/blog';
+import { getCareerPosts, getFactsPosts, getLearnPosts, getNewsPosts, getPublishedPosts, slugifyTag } from '@/utils/blog';
 
 const allPosts = await getPublishedPosts();
 const posts = await getNewsPosts();
 const learnPosts = await getLearnPosts();
 const factsPosts = await getFactsPosts();
+const careerPosts = await getCareerPosts();
 
 const tagCounts = new Map<string, number>();
 for (const post of allPosts) {
@@ -82,6 +83,25 @@ const topTags = [...tagCounts.entries()]
             {factsPosts.slice(0, 3).map((fp) => (
               <li>
                 <a href={`/blog/${fp.id}`}>{fp.data.title}</a>
+              </li>
+            ))}
+          </ul>
+        )}
+      </section>
+
+      <section class="side-card">
+        <div class="side-card__head">
+          <h2 class="side-card__title">Карьер өсөлт (Career Up)</h2>
+          <a href="/career">Бүгд</a>
+        </div>
+        <p class="side-card__text">
+          CV, техникийн ярилцлага, портфолио болон IT/AI салбарт өсөх бодит зөвлөмжүүд.
+        </p>
+        {careerPosts.length > 0 && (
+          <ul class="learn-links">
+            {careerPosts.slice(0, 3).map((cp) => (
+              <li>
+                <a href={`/blog/${cp.id}`}>{cp.data.title}</a>
               </li>
             ))}
           </ul>
