@@ -25,6 +25,9 @@ title: "Clear, curiosity-driven Mongolian headline"
 description: "140-160 character SEO summary in Mongolian."
 pubDate: YYYY-MM-DDTHH:MM:SS+09:00
 category: "Шинэ загвар & Мэдээ" # e.g. "Big Tech & AI", "Шинэ загвар & Мэдээ", "Сургалт" (/learn only), "Баримт" (/facts only), "Карьер" (/career only)
+heroImage: ../../assets/posts/<topic-photo>.jpg
+heroImageAlt: "Clear Mongolian photo caption"
+heroImageCredit: "Wikimedia Commons / Unsplash / Official Press"
 tags:
   - AI
   - BigTech

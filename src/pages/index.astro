@@ -1,14 +1,35 @@
 ---
+import { Image } from 'astro:assets';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import PostCard from '@/components/PostCard.astro';
 import { SITE } from '@/site.config';
-import { getCareerPosts, getFactsPosts, getLearnPosts, getNewsPosts, getPublishedPosts, slugifyTag } from '@/utils/blog';
+import {
+  estimateReadingTime,
+  formatDateMN,
+  getCareerPosts,
+  getFactsPosts,
+  getLearnPosts,
+  getNewsPosts,
+  getPublishedPosts,
+  slugifyTag,
+  type BlogPost,
+} from '@/utils/blog';
 
 const allPosts = await getPublishedPosts();
 const posts = await getNewsPosts();
 const learnPosts = await getLearnPosts();
 const factsPosts = await getFactsPosts();
 const careerPosts = await getCareerPosts();
+
+const leadPost = posts[0];
+const topThreePosts = posts.slice(1, 4);
+const remainingNews = posts.slice(4);
+const spotlightFact = factsPosts.find((p) => p.data.heroImage) ?? factsPosts[0];
+
+function postHref(post: BlogPost): string {
+  const id = post.data.contributorTrackingId;
+  return id ? `/blog/${post.id}/?wt.mc_id=${encodeURIComponent(id)}` : `/blog/${post.id}`;
+}
 
 const tagCounts = new Map<string, number>();
 for (const post of allPosts) {
@@ -22,22 +43,99 @@ const topTags = [...tagCounts.entries()]
 ---
 
 <BaseLayout>
+  <!-- Editorial Lead Story Grid -->
+  {leadPost && (
+    <section class="container lead-band">
+      <div class="lead-grid">
+        <article class="lead-story">
+          {leadPost.data.heroImage && (
+            <a href={postHref(leadPost)} class="lead-photo-link" aria-label={leadPost.data.title}>
+              <Image
+                src={leadPost.data.heroImage}
+                alt={leadPost.data.heroImageAlt ?? leadPost.data.title}
+                widths={[640, 1000]}
+                sizes="(max-width: 860px) 100vw, 620px"
+                loading="eager"
+                class="lead-photo"
+              />
+            </a>
+          )}
+          <div class="lead-meta">
+            <span class="lead-kicker">{leadPost.data.category}</span>
+            <span class="meta-sep">·</span>
+            <time datetime={leadPost.data.pubDate.toISOString()}>
+              {formatDateMN(leadPost.data.pubDate)}
+            </time>
+            <span class="meta-sep">·</span>
+            <span>{estimateReadingTime(leadPost.body, leadPost.data.readingTime)}</span>
+          </div>
+          <h1 class="lead-title">
+            <a href={postHref(leadPost)}>{leadPost.data.title}</a>
+          </h1>
+          <p class="lead-desc">{leadPost.data.description}</p>
+          {leadPost.data.heroImageCredit && (
+            <div class="lead-credit">Зураг: {leadPost.data.heroImageCredit}</div>
+          )}
+        </article>
+
+        <aside class="top-rail" aria-label="Сүүлийн чухал мэдээ">
+          <div class="top-rail__head">Сүүлийн чухал мэдээ</div>
+          <div class="top-rail__list">
+            {topThreePosts.map((tp, idx) => (
+              <article class="top-rail__item">
+                <span class={`top-rail__num ${idx === 0 ? 'top-rail__num--hi' : ''}`}>
+                  {String(idx + 1).padStart(2, '0')}
+                </span>
+                <div class="top-rail__body">
+                  <div class="top-rail__meta">
+                    <span>{tp.data.category}</span>
+                    <span>·</span>
+                    <time datetime={tp.data.pubDate.toISOString()}>
+                      {formatDateMN(tp.data.pubDate)}
+                    </time>
+                  </div>
+                  <h2 class="top-rail__title">
+                    <a href={postHref(tp)}>{tp.data.title}</a>
+                  </h2>
+                  <p class="top-rail__desc">{tp.data.description}</p>
+                </div>
+                {tp.data.heroImage && (
+                  <a href={postHref(tp)} class="top-rail__thumb" aria-label={tp.data.title}>
+                    <Image
+                      src={tp.data.heroImage}
+                      alt={tp.data.heroImageAlt ?? tp.data.title}
+                      widths={[240, 420]}
+                      sizes="92px"
+                      loading="eager"
+                      class="top-rail__img"
+                    />
+                  </a>
+                )}
+              </article>
+            ))}
+          </div>
+        </aside>
+      </div>
+    </section>
+  )}
+
+  <!-- News Archive Stream + Sidebar -->
   <div class="container news-layout">
     <div class="news-main">
       <div class="feed-header">
-        <h1>Шинэ мэдээ ба технологийн задлан</h1>
-        <a href="/blog" class="feed-all">Бүх нийтлэл ({posts.length}) →</a>
+        <h2>Бүх мэдээ ба задлан шинжилгээ</h2>
+        <a href="/blog" class="feed-all">Бүх мэдээ ({posts.length}) →</a>
       </div>
 
-      {posts.length > 0 ? (
+      {remainingNews.length > 0 ? (
         <div class="feed-sheet">
-          {posts.map((post) => (
+          {remainingNews.map((post) => (
             <PostCard post={post} />
           ))}
         </div>
       ) : (
         <div class="empty-sheet">
-          Одоогоор нийтлэгдсэн мэдээ алга байна. <code>npm run new-post -- my-story</code> командаар анхны мэдээгээ үүсгээрэй.
+          Одоогоор нэмэлт мэдээ алга байна.
         </div>
       )}
     </div>
@@ -54,35 +152,16 @@ const topTags = [...tagCounts.entries()]
       <section class="side-card">
         <div class="side-card__head">
           <h2 class="side-card__title">Сургалт (Learn)</h2>
-          <a href="/learn">Бүгд</a>
+          <a href="/learn">Бүгд →</a>
         </div>
         <p class="side-card__text">
-          Python, AI, API зэрэг технологийн суурь ойлголтыг анхан шатнаас энгийнээр суралцаарай.
+          Git, API, Python, Java зэрэг суурь ойлголтыг анхан шатнаас энгийнээр суралцаарай.
         </p>
         {learnPosts.length > 0 && (
           <ul class="learn-links">
             {learnPosts.slice(0, 3).map((lp) => (
               <li>
-                <a href={`/blog/${lp.id}`}>{lp.data.title}</a>
-              </li>
-            ))}
-          </ul>
-        )}
-      </section>
-
-      <section class="side-card">
-        <div class="side-card__head">
-          <h2 class="side-card__title">Өдөр тутмын баримтууд</h2>
-          <a href="/facts">Бүгд</a>
-        </div>
-        <p class="side-card__text">
-          Утасны дэлгэц, Bluetooth, Wi-Fi зэрэг өдөр тутам хэрэглэдэг технологи яаж ажилладаг нууцууд.
-        </p>
-        {factsPosts.length > 0 && (
-          <ul class="learn-links">
-            {factsPosts.slice(0, 3).map((fp) => (
-              <li>
-                <a href={`/blog/${fp.id}`}>{fp.data.title}</a>
+                <a href={postHref(lp)}>{lp.data.title}</a>
               </li>
             ))}
           </ul>
@@ -92,24 +171,16 @@ const topTags = [...tagCounts.entries()]
       <section class="side-card">
         <div class="side-card__head">
           <h2 class="side-card__title">Карьер өсөлт (Career Up)</h2>
-          <a href="/career">Бүгд</a>
+          <a href="/career">Бүгд →</a>
         </div>
         <p class="side-card__text">
-          CV, техникийн ярилцлага, портфолио болон IT/AI салбарт өсөх бодит зөвлөмжүүд.
+          IT сертификат, алгоритм болон Cloud инженерчлэлийн замналын бодит зөвлөмжүүд.
         </p>
         {careerPosts.length > 0 && (
           <ul class="learn-links">
             {careerPosts.slice(0, 3).map((cp) => (
               <li>
-                <a
-                  href={
-                    cp.data.contributorTrackingId
-                      ? `/blog/${cp.id}/?wt.mc_id=${encodeURIComponent(cp.data.contributorTrackingId)}`
-                      : `/blog/${cp.id}`
-                  }
-                >
-                  {cp.data.title}
-                </a>
+                <a href={postHref(cp)}>{cp.data.title}</a>
               </li>
             ))}
           </ul>
@@ -120,7 +191,7 @@ const topTags = [...tagCounts.entries()]
         <section class="side-card">
           <div class="side-card__head">
             <h2 class="side-card__title">Сэдвүүд</h2>
-            <a href="/tags">Бүгд</a>
+            <a href="/tags">Бүгд →</a>
           </div>
           <div class="side-tags">
             {topTags.map(([tag, count]) => (
@@ -148,14 +219,249 @@ const topTags = [...tagCounts.entries()]
       </section>
     </aside>
   </div>
+
+  <!-- Matte Ink Band for Everyday Tech Facts -->
+  {spotlightFact && (
+    <section class="facts-showcase">
+      <div class="container">
+        <div class="facts-showcase__head">
+          <span>БАРИМТ · ӨДӨР ТУТМЫН ТЕХНОЛОГИЙН НУУЦ</span>
+          <a href="/facts">Бүх баримтууд ({factsPosts.length}) →</a>
+        </div>
+
+        <div class="facts-showcase__grid">
+          {spotlightFact.data.heroImage && (
+            <a
+              href={postHref(spotlightFact)}
+              class="facts-showcase__photo-wrap"
+              aria-label={spotlightFact.data.title}
+            >
+              <Image
+                src={spotlightFact.data.heroImage}
+                alt={spotlightFact.data.heroImageAlt ?? spotlightFact.data.title}
+                widths={[560, 960]}
+                sizes="(max-width: 820px) 100vw, 480px"
+                loading="lazy"
+                class="facts-showcase__photo"
+              />
+            </a>
+          )}
+          <div class="facts-showcase__body">
+            <div class="facts-showcase__meta">
+              {spotlightFact.data.tags.slice(0, 2).join(' · ')} · {formatDateMN(spotlightFact.data.pubDate)}
+            </div>
+            <h2 class="facts-showcase__title">
+              <a href={postHref(spotlightFact)}>{spotlightFact.data.title}</a>
+            </h2>
+            <p class="facts-showcase__desc">{spotlightFact.data.description}</p>
+            {factsPosts.length > 1 && (
+              <div class="facts-showcase__more">
+                {factsPosts.slice(1, 3).map((fp) => (
+                  <a href={postHref(fp)}>{fp.data.title} →</a>
+                ))}
+              </div>
+            )}
+          </div>
+        </div>
+      </div>
+    </section>
+  )}
 </BaseLayout>
 
 <style>
-  .news-layout {
+  .lead-band {
     padding-top: 1.75rem;
+    padding-bottom: 2rem;
+    border-bottom: 2px solid #18181b;
+  }
+
+  .lead-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    gap: 2rem;
+    align-items: start;
+  }
+
+  .lead-story {
+    padding-right: 2rem;
+    border-right: 1px solid var(--border);
+  }
+
+  .lead-photo-link {
+    display: block;
+    margin-bottom: 0.9rem;
+    background: #141619;
+    border: 1px solid var(--border);
+    overflow: hidden;
+  }
+
+  .lead-photo {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+    object-position: center 20%;
+    display: block;
+    border-radius: 0;
+  }
+
+  .lead-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.45rem;
+    font-size: 0.78rem;
+    color: var(--text-muted);
+    margin-bottom: 0.45rem;
+  }
+
+  .lead-kicker {
+    color: var(--accent-dark);
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    font-size: 0.74rem;
+  }
+
+  .lead-title {
+    margin: 0 0 0.65rem;
+    font-size: clamp(1.38rem, 2.5vw, 1.78rem);
+    font-weight: 900;
+    line-height: 1.28;
+    letter-spacing: -0.02em;
+  }
+
+  .lead-title a {
+    color: var(--text);
+    text-decoration: none;
+  }
+
+  .lead-title a:hover {
+    color: var(--accent-dark);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+
+  .lead-desc {
+    margin: 0;
+    font-size: 0.95rem;
+    line-height: 1.65;
+    color: var(--text-muted);
+  }
+
+  .lead-credit {
+    margin-top: 0.55rem;
+    font-size: 0.75rem;
+    color: var(--text-faint);
+  }
+
+  .top-rail__head {
+    font-size: 0.74rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--text);
+    padding-bottom: 0.55rem;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .top-rail__list {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .top-rail__item {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.85rem;
+    padding: 0.95rem 0;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .top-rail__item:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+  }
+
+  .top-rail__num {
+    font-family: var(--font-mono);
+    font-size: 1rem;
+    font-weight: 800;
+    color: var(--text-faint);
+    line-height: 1.1;
+    padding-top: 0.15rem;
+    flex-shrink: 0;
+  }
+
+  .top-rail__num--hi {
+    color: var(--accent-dark);
+  }
+
+  .top-rail__body {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .top-rail__meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    color: var(--text-faint);
+    margin-bottom: 0.25rem;
+  }
+
+  .top-rail__title {
+    margin: 0 0 0.25rem;
+    font-size: 0.95rem;
+    font-weight: 800;
+    line-height: 1.38;
+  }
+
+  .top-rail__title a {
+    color: var(--text);
+    text-decoration: none;
+  }
+
+  .top-rail__title a:hover {
+    color: var(--accent-dark);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .top-rail__desc {
+    margin: 0;
+    font-size: 0.8rem;
+    line-height: 1.5;
+    color: var(--text-muted);
+  }
+
+  .top-rail__thumb {
+    display: block;
+    width: 92px;
+    flex-shrink: 0;
+    border: 1px solid var(--border);
+    overflow: hidden;
+    background: #141619;
+  }
+
+  .top-rail__img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    display: block;
+    border-radius: 0;
+  }
+
+  .news-layout {
+    padding-top: 2rem;
     display: grid;
     grid-template-columns: minmax(0, 1fr) 300px;
-    gap: 1.5rem;
+    gap: 1.75rem;
     align-items: start;
   }
 
@@ -167,9 +473,9 @@ const topTags = [...tagCounts.entries()]
     margin-bottom: 0.85rem;
   }
 
-  .feed-header h1 {
+  .feed-header h2 {
     margin: 0;
-    font-size: 1.15rem;
+    font-size: 1.05rem;
     font-weight: 800;
     color: var(--text);
     letter-spacing: -0.01em;
@@ -177,8 +483,8 @@ const topTags = [...tagCounts.entries()]
 
   .feed-all {
     font-size: 0.82rem;
-    font-weight: 600;
-    color: var(--text-muted);
+    font-weight: 700;
+    color: var(--accent-dark);
   }
 
   .feed-sheet {
@@ -220,7 +526,7 @@ const topTags = [...tagCounts.entries()]
     display: flex;
     justify-content: space-between;
     align-items: baseline;
-    margin-bottom: 0.75rem;
+    margin-bottom: 0.65rem;
   }
 
   .side-card__head .side-card__title {
@@ -229,19 +535,20 @@ const topTags = [...tagCounts.entries()]
 
   .side-card__head a {
     font-size: 0.78rem;
+    font-weight: 600;
   }
 
   .side-card__title {
-    margin: 0 0 0.55rem;
+    margin: 0 0 0.5rem;
     font-size: 0.9rem;
-    font-weight: 700;
+    font-weight: 800;
     color: var(--text);
   }
 
   .side-card__text {
     margin: 0;
-    font-size: 0.84rem;
-    line-height: 1.65;
+    font-size: 0.83rem;
+    line-height: 1.62;
     color: var(--text-muted);
   }
 
@@ -284,8 +591,8 @@ const topTags = [...tagCounts.entries()]
   .side-btn {
     display: inline-block;
     margin-top: 0.8rem;
-    padding: 0.42rem 0.85rem;
-    border-radius: 6px;
+    padding: 0.45rem 0.9rem;
+    border-radius: 5px;
     background: var(--accent);
     color: #ffffff;
     font-size: 0.82rem;
@@ -298,15 +605,137 @@ const topTags = [...tagCounts.entries()]
     text-decoration: none;
   }
 
+  .facts-showcase {
+    margin-top: 3rem;
+    background: #141619;
+    color: #f4f4f5;
+    padding: 2.5rem 0;
+  }
+
+  .facts-showcase__head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 0.75rem;
+    padding-bottom: 0.75rem;
+    margin-bottom: 1.5rem;
+    border-bottom: 1px solid #27272a;
+    font-size: 0.75rem;
+    font-weight: 800;
+    letter-spacing: 0.07em;
+    color: #e4e4e7;
+  }
+
+  .facts-showcase__head a {
+    color: #6ee7b7;
+    font-weight: 600;
+    letter-spacing: normal;
+  }
+
+  .facts-showcase__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+    gap: 2rem;
+    align-items: center;
+  }
+
+  .facts-showcase__photo-wrap {
+    display: block;
+    border: 1px solid #27272a;
+    overflow: hidden;
+  }
+
+  .facts-showcase__photo {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+    display: block;
+    border-radius: 0;
+  }
+
+  .facts-showcase__meta {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    color: #6ee7b7;
+    margin-bottom: 0.5rem;
+  }
+
+  .facts-showcase__title {
+    margin: 0 0 0.65rem;
+    font-size: clamp(1.25rem, 2.2vw, 1.6rem);
+    font-weight: 800;
+    line-height: 1.32;
+  }
+
+  .facts-showcase__title a {
+    color: #ffffff;
+    text-decoration: none;
+  }
+
+  .facts-showcase__title a:hover {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+
+  .facts-showcase__desc {
+    margin: 0;
+    font-size: 0.92rem;
+    line-height: 1.68;
+    color: #a1a1aa;
+  }
+
+  .facts-showcase__more {
+    margin-top: 1.1rem;
+    padding-top: 0.85rem;
+    border-top: 1px solid #27272a;
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    font-size: 0.84rem;
+  }
+
+  .facts-showcase__more a {
+    color: #d4d4d8;
+    font-weight: 600;
+  }
+
+  .facts-showcase__more a:hover {
+    color: #6ee7b7;
+  }
+
   @media (max-width: 860px) {
+    .lead-grid {
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+    }
+
+    .lead-story {
+      padding-right: 0;
+      border-right: none;
+      padding-bottom: 1.25rem;
+      border-bottom: 1px solid var(--border);
+    }
+
     .news-layout {
       grid-template-columns: 1fr;
+    }
+
+    .facts-showcase__grid {
+      grid-template-columns: 1fr;
+      gap: 1.25rem;
     }
   }
 
   @media (max-width: 640px) {
+    .lead-band {
+      padding-top: 1.15rem;
+      padding-bottom: 1.35rem;
+    }
+
     .news-layout {
-      padding-top: 1.2rem;
+      padding-top: 1.25rem;
       gap: 1.15rem;
     }
 
@@ -316,7 +745,12 @@ const topTags = [...tagCounts.entries()]
     }
 
     .side-card {
-      padding: 1rem 1rem;
+      padding: 1rem;
+    }
+
+    .facts-showcase {
+      margin-top: 2rem;
+      padding: 1.75rem 0;
     }
   }
 </style>

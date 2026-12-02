@@ -51,6 +51,7 @@ Use this skill to convert a raw English/technical announcement (either provided 
 2. **Sync With GitHub Before Writing:**
    Run `git fetch origin` (and merge `origin/main` if ahead) so any recent edits made via Pages CMS are never overwritten.
 3. **Draft the `.mdx` Article:**
+   - **Real Photography (No AI-Slop Art):** Download 1 genuine, copyright-safe real photograph from Wikimedia Commons, NASA/U.S. Gov public domain, Official Company Press Rooms, or non-AI Unsplash into `src/assets/posts/<slug>.jpg` (~900–1200px wide), inspect it with `read_file` to verify quality, and wire `heroImage`, `heroImageAlt`, and `heroImageCredit` in frontmatter.
    - Choose a clean ASCII slug (`src/content/blog/<company-or-topic-slug>.mdx`).
    - Set `pubDate` to the current timestamp (`YYYY-MM-DDTHH:MM:SS+09:00`) and `draft: false`.
    - Do **not** include `import` lines in the `.mdx` body (components are global).

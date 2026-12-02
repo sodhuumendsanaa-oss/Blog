@@ -1,36 +1,36 @@
 :root {
-  /* Pure light editorial & news palette (Qiita / Nikkei inspired) */
-  --bg-canvas: #f5f6f6;
+  /* Warm editorial paper & crisp ink palette (Nikkei / Monocle inspired) */
+  --bg-canvas: #faf8f4;
   --bg: #ffffff;
-  --bg-subtle: #f6f8fa;
-  --bg-card-inner: #f3f5f7;
-  --text: #171923;
+  --bg-subtle: #f5f2eb;
+  --bg-card-inner: #f5f2eb;
+  --text: #111315;
   --text-body: #24292f;
-  --text-muted: #57606a;
+  --text-muted: #525866;
   --text-faint: #6e7781;
-  --border: #e5e7eb;
-  --border-strong: #d0d7de;
+  --border: #e2ded5;
+  --border-strong: #c8c2b6;
 
-  /* Editorial green accent (matches reference callouts & links) */
-  --accent: #2da44e;
-  --accent-dark: #1a7f37;
-  --accent-soft: #eaf6df;
-  --accent-border: #c5e3ac;
+  /* Signature editorial forest emerald */
+  --accent: #0f764a;
+  --accent-dark: #095836;
+  --accent-soft: #eaf5ef;
+  --accent-border: #b7dec9;
 
   /* Tag chip colors */
-  --tag-bg: #edeeee;
-  --tag-bg-hover: #e2e4e5;
-  --tag-text: #4a5568;
+  --tag-bg: #efeae0;
+  --tag-bg-hover: #e4ded0;
+  --tag-text: #454b54;
 
   /* Code & table header */
-  --slate-dark: #1e293b;
-  --code-bg: #1e293b;
+  --slate-dark: #141619;
+  --code-bg: #181a1f;
   --code-text: #f8fafc;
 
-  --radius-sm: 4px;
-  --radius: 8px;
-  --radius-lg: 10px;
-  --shadow-card: 0 1px 3px rgba(16, 24, 40, 0.05);
+  --radius-sm: 3px;
+  --radius: 6px;
+  --radius-lg: 8px;
+  --shadow-card: 0 1px 2px rgba(17, 19, 21, 0.04);
 
   --article-width: 780px;
   --site-width: 1080px;

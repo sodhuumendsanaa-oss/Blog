@@ -35,6 +35,7 @@ const blog = defineCollection({
         .transform((v) => (v ?? []).map((t) => t.trim()).filter(Boolean)),
       heroImage: image().optional(),
       heroImageAlt: optText,
+      heroImageCredit: optText,
       readingTime: optText,
       draft: z
         .boolean()
