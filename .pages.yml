@@ -37,6 +37,18 @@ content:
         label: Ноорог (Draft — нуух бол чагтална)
         type: boolean
         default: false
+      - name: contributorTrackingId
+        label: Contributor Tracking ID (wt.mc_id)
+        type: string
+      - name: heroImage
+        label: Нүүр зураг (Hero Image path)
+        type: string
+      - name: heroImageAlt
+        label: Зургийн тайлбар (Hero Image Alt)
+        type: string
+      - name: heroImageCredit
+        label: Зургийн эх сурвалж (Hero Image Credit)
+        type: string
       - name: tags
         label: Сэдвүүд (Tags)
         type: string
