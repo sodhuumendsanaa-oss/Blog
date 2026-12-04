@@ -29,7 +29,11 @@ const {
 const readLabel = estimateReadingTime(post.body, readingTime);
 const pubISO = formatDateMN(pubDate).replace(/\./g, '-');
 const updISO = updatedDate ? formatDateMN(updatedDate).replace(/\./g, '-') : undefined;
-const canonicalUrl = new URL(Astro.url.pathname, Astro.site ?? 'https://huvaaltsii.com').href;
+const shareUrlObj = new URL(Astro.url.pathname, Astro.site ?? 'https://huvaaltsii.com');
+if (contributorTrackingId) {
+  shareUrlObj.searchParams.set('wt.mc_id', contributorTrackingId);
+}
+const canonicalUrl = shareUrlObj.href;
 ---
 
 <BaseLayout
