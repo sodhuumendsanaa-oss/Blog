@@ -2,6 +2,7 @@
 import { Image } from 'astro:assets';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import SourcesList from '@/components/mdx/SourcesList.astro';
+import ShareButtons from '@/components/ShareButtons.astro';
 import { SITE } from '@/site.config';
 import { estimateReadingTime, formatDateMN, slugifyTag, type BlogPost } from '@/utils/blog';
 
@@ -28,6 +29,7 @@ const {
 const readLabel = estimateReadingTime(post.body, readingTime);
 const pubISO = formatDateMN(pubDate).replace(/\./g, '-');
 const updISO = updatedDate ? formatDateMN(updatedDate).replace(/\./g, '-') : undefined;
+const canonicalUrl = new URL(Astro.url.pathname, Astro.site ?? 'https://huvaaltsii.com').href;
 ---
 
 <BaseLayout
@@ -111,6 +113,8 @@ const updISO = updatedDate ? formatDateMN(updatedDate).replace(/\./g, '-') : und
       </div>
 
       {sources.length > 0 && <SourcesList items={sources} />}
+
+      <ShareButtons title={title} url={canonicalUrl} />
 
       <footer class="article-footer">
         <div class="article-footer__left">
