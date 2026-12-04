@@ -1,0 +1,22 @@
+---
+import SectionFeedPage from '@/components/SectionFeedPage.astro';
+import { getExtraPagePaths, getNewsPosts } from '@/utils/blog';
+
+export async function getStaticPaths() {
+  const posts = await getNewsPosts();
+  return getExtraPagePaths(posts);
+}
+
+const page = Number(Astro.params.page) || 2;
+const posts = await getNewsPosts();
+---
+
+<SectionFeedPage
+  posts={posts}
+  page={page}
+  basePath="/blog"
+  seoTitle="Мэдээ & Нийтлэл"
+  seoDescription="Big Tech, системийн архитектур, AI болон технологийн мэдээний архив."
+  heading="Мэдээ & Нийтлэлүүд"
+  countSuffix="нийтлэл"
+/>

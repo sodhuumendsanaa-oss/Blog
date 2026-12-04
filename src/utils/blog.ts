@@ -77,6 +77,29 @@ export function estimateReadingTime(body: string | undefined, explicit?: string)
   return `${minutes} мин унших`;
 }
 
+export const POSTS_PER_PAGE = 7;
+
+export function paginatePosts(posts: BlogPost[], page: number, pageSize = POSTS_PER_PAGE) {
+  const totalPages = Math.max(1, Math.ceil(posts.length / pageSize));
+  const currentPage = Math.min(Math.max(1, page), totalPages);
+  const start = (currentPage - 1) * pageSize;
+  return {
+    items: posts.slice(start, start + pageSize),
+    currentPage,
+    totalPages,
+    totalCount: posts.length,
+  };
+}
+
+export function getExtraPagePaths(posts: BlogPost[], pageSize = POSTS_PER_PAGE) {
+  const totalPages = Math.ceil(posts.length / pageSize);
+  const paths: { params: { page: string } }[] = [];
+  for (let page = 2; page <= totalPages; page++) {
+    paths.push({ params: { page: String(page) } });
+  }
+  return paths;
+}
+
 /** Normalize a tag for clean ASCII/UTF-8 URLs */
 export function slugifyTag(tag: string): string {
   return tag

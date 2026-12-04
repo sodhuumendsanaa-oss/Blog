@@ -1,0 +1,32 @@
+---
+import SectionFeedPage from '@/components/SectionFeedPage.astro';
+import { getExtraPagePaths, getFactsPosts } from '@/utils/blog';
+
+export async function getStaticPaths() {
+  const factsPosts = await getFactsPosts();
+  return getExtraPagePaths(factsPosts);
+}
+
+const page = Number(Astro.params.page) || 2;
+const factsPosts = await getFactsPosts();
+---
+
+<SectionFeedPage
+  posts={factsPosts}
+  page={page}
+  basePath="/facts"
+  seoTitle="Баримт — Өдөр Тутмын Технологийн Нууцууд"
+  seoDescription="Утасны дэлгэц, Wi-Fi, Bluetooth, GPS зэрэг өдөр бүр хэрэглэдэг хэр нь бидний анзаардаггүй технологиуд яг яаж ажилладаг нууцыг энгийнээр тайлбарлана."
+  heading="Бүх баримтууд"
+  countSuffix="нийтлэл"
+  emptyHtml="Одоогоор баримтын нийтлэл алга байна. Нийтлэлийн <code>category</code> хэсгийг <code>Баримт</code> болгож нэмээрэй."
+  banner={{
+    kicker: 'TECHMN БАРИМТ (FACTS)',
+    title: 'Өдөр Бүр Хэрэглэдэг Ч Мэддэггүй Технологийн Нууцууд',
+    description:
+      'Гар утасны дэлгэц хурууг яаж мэдэрдэг вэ? Онгоцны горим яагаад байдаг вэ? Bluetooth бусдын чихэвчтэй яагаад холилддоггүй вэ? Өдөр тутмын амьдрал дахь технологийн сонирхолтой баримтуудыг энгийн жишээ, схемээр тайлбарлах булан.',
+    accentColor: 'var(--slate-dark)',
+    kickerColor: 'var(--text-muted)',
+    listTitle: 'Бүх баримтууд',
+  }}
+/>

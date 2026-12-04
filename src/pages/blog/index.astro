@@ -1,73 +1,16 @@
 ---
-import BaseLayout from '@/layouts/BaseLayout.astro';
-import PostCard from '@/components/PostCard.astro';
+import SectionFeedPage from '@/components/SectionFeedPage.astro';
 import { getNewsPosts } from '@/utils/blog';
 
 const posts = await getNewsPosts();
 ---
 
-<BaseLayout
-  title="Мэдээ & Нийтлэл"
-  description="Big Tech, системийн архитектур, AI болон технологийн мэдээний архив."
->
-  <section class="container-narrow page-shell">
-    <header class="page-head">
-      <h1>Мэдээ & Нийтлэлүүд</h1>
-      <p>Нийт {posts.length} нийтлэл</p>
-    </header>
-
-    <div class="feed-sheet">
-      {posts.map((post) => (
-        <PostCard post={post} />
-      ))}
-    </div>
-  </section>
-</BaseLayout>
-
-<style>
-  .page-shell {
-    padding-top: 2rem;
-  }
-
-  .page-head {
-    display: flex;
-    align-items: baseline;
-    justify-content: space-between;
-    margin-bottom: 1rem;
-  }
-
-  .page-head h1 {
-    margin: 0;
-    font-size: 1.45rem;
-    font-weight: 800;
-    color: var(--text);
-  }
-
-  .page-head p {
-    margin: 0;
-    font-size: 0.85rem;
-    color: var(--text-muted);
-  }
-
-  .feed-sheet {
-    background: #ffffff;
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    box-shadow: var(--shadow-card);
-  }
-
-  @media (max-width: 640px) {
-    .page-shell {
-      padding-top: 1.25rem;
-    }
-
-    .page-head {
-      flex-wrap: wrap;
-      gap: 0.4rem;
-    }
-
-    .page-head h1 {
-      font-size: 1.22rem;
-    }
-  }
-</style>
+<SectionFeedPage
+  posts={posts}
+  page={1}
+  basePath="/blog"
+  seoTitle="Мэдээ & Нийтлэл"
+  seoDescription="Big Tech, системийн архитектур, AI болон технологийн мэдээний архив."
+  heading="Мэдээ & Нийтлэлүүд"
+  countSuffix="нийтлэл"
+/>

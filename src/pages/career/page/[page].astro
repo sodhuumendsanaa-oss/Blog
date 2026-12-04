@@ -1,0 +1,32 @@
+---
+import SectionFeedPage from '@/components/SectionFeedPage.astro';
+import { getCareerPosts, getExtraPagePaths } from '@/utils/blog';
+
+export async function getStaticPaths() {
+  const careerPosts = await getCareerPosts();
+  return getExtraPagePaths(careerPosts);
+}
+
+const page = Number(Astro.params.page) || 2;
+const careerPosts = await getCareerPosts();
+---
+
+<SectionFeedPage
+  posts={careerPosts}
+  page={page}
+  basePath="/career"
+  seoTitle="Карьер — IT ба AI Салбарт Өсөх Гарын Авлага"
+  seoDescription="CV ба портфолио бэлтгэл, техникийн ярилцлага, Cloud/AI ур чадвар болон олон улсын технологийн компанид орох карьер өсөлтийн бодит зөвлөмжүүд."
+  heading="Бүх карьер нийтлэлүүд"
+  countSuffix="нийтлэл"
+  emptyHtml="Одоогоор карьерын нийтлэл алга байна. Нийтлэлийн <code>category</code> хэсгийг <code>Карьер</code> болгож нэмээрэй."
+  banner={{
+    kicker: 'TECHMN КАРЬЕР (CAREER UP)',
+    title: 'IT ба AI Салбарт Карьераа Шат Ахиулах Бодит Стратеги',
+    description:
+      'Техникийн ярилцлагад яаж бэлдэх вэ? Ямар төсөл портфолиод хамгийн их жин дардаг вэ? CV, LinkedIn, инженерийн өсөлт болон дэлхийн технологийн компанид өрсөлдөх практик гарын авлага.',
+    accentColor: 'var(--accent-dark)',
+    kickerColor: 'var(--accent-dark)',
+    listTitle: 'Бүх карьер нийтлэлүүд',
+  }}
+/>

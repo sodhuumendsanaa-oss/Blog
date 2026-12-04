@@ -1,128 +1,26 @@
 ---
-import BaseLayout from '@/layouts/BaseLayout.astro';
-import PostCard from '@/components/PostCard.astro';
+import SectionFeedPage from '@/components/SectionFeedPage.astro';
 import { getLearnPosts } from '@/utils/blog';
 
 const learnPosts = await getLearnPosts();
 ---
 
-<BaseLayout
-  title="Сургалт — Технологи ба Програмчлалын Суурь Ойлголт"
-  description="Python, AI, API, Cloud зэрэг технологийн суурь ойлголтуудыг эхнээс нь энгийн Монгол хэлээр суралцах булан."
->
-  <section class="container-narrow page-shell">
-    <header class="learn-banner">
-      <div class="learn-banner__kicker">TECHMN СУРГАЛТ (LEARN)</div>
-      <h1>Технологи ба Програмчлалыг Эхнээс нь Ойлгоё</h1>
-      <p>
-        Програмчлалын хэл, AI загвар, вэб хөгжүүлэлт болон орчин үеийн технологийн суурь ойлголтуудыг хүнд хэллэггүй, энгийн жишээ ба кодын хамт тайлбарлах сургалтын булан.
-      </p>
-    </header>
-
-    <div class="list-head">
-      <h2>Бүх хичээл ба гарын авлага</h2>
-      <span>Нийт {learnPosts.length} хичээл</span>
-    </div>
-
-    {learnPosts.length > 0 ? (
-      <div class="feed-sheet">
-        {learnPosts.map((post) => (
-          <PostCard post={post} />
-        ))}
-      </div>
-    ) : (
-      <div class="empty-sheet">
-        Одоогоор сургалтын нийтлэл алга байна. Нийтлэлийн <code>category</code> хэсгийг <code>Сургалт</code> болгож нэмээрэй.
-      </div>
-    )}
-  </section>
-</BaseLayout>
-
-<style>
-  .page-shell {
-    padding-top: 2rem;
-  }
-
-  .learn-banner {
-    background: #ffffff;
-    border: 1px solid var(--border);
-    border-left: 4px solid var(--accent);
-    border-radius: var(--radius);
-    padding: 1.5rem 1.75rem;
-    margin-bottom: 1.5rem;
-    box-shadow: var(--shadow-card);
-  }
-
-  .learn-banner__kicker {
-    font-size: 0.74rem;
-    font-weight: 700;
-    letter-spacing: 0.04em;
-    color: var(--accent-dark);
-    margin-bottom: 0.3rem;
-  }
-
-  .learn-banner h1 {
-    margin: 0;
-    font-size: 1.45rem;
-    font-weight: 800;
-    color: var(--text);
-    line-height: 1.35;
-  }
-
-  .learn-banner p {
-    margin: 0.55rem 0 0;
-    font-size: 0.92rem;
-    color: var(--text-muted);
-    line-height: 1.7;
-  }
-
-  .list-head {
-    display: flex;
-    align-items: baseline;
-    justify-content: space-between;
-    margin-bottom: 0.85rem;
-  }
-
-  .list-head h2 {
-    margin: 0;
-    font-size: 1.05rem;
-    font-weight: 700;
-    color: var(--text);
-  }
-
-  .list-head span {
-    font-size: 0.82rem;
-    color: var(--text-muted);
-  }
-
-  .feed-sheet {
-    background: #ffffff;
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    box-shadow: var(--shadow-card);
-  }
-
-  .empty-sheet {
-    background: #ffffff;
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    padding: 2rem;
-    text-align: center;
-    color: var(--text-muted);
-  }
-
-  @media (max-width: 640px) {
-    .page-shell {
-      padding-top: 1.25rem;
-    }
-
-    .learn-banner {
-      padding: 1.15rem 1.05rem;
-      margin-bottom: 1.15rem;
-    }
-
-    .learn-banner h1 {
-      font-size: 1.2rem;
-    }
-  }
-</style>
+<SectionFeedPage
+  posts={learnPosts}
+  page={1}
+  basePath="/learn"
+  seoTitle="Сургалт — Технологи ба Програмчлалын Суурь Ойлголт"
+  seoDescription="Python, AI, API, Cloud зэрэг технологийн суурь ойлголтуудыг эхнээс нь энгийн Монгол хэлээр суралцах булан."
+  heading="Бүх хичээл ба гарын авлага"
+  countSuffix="хичээл"
+  emptyHtml="Одоогоор сургалтын нийтлэл алга байна. Нийтлэлийн <code>category</code> хэсгийг <code>Сургалт</code> болгож нэмээрэй."
+  banner={{
+    kicker: 'TECHMN СУРГАЛТ (LEARN)',
+    title: 'Технологи ба Програмчлалыг Эхнээс нь Ойлгоё',
+    description:
+      'Програмчлалын хэл, AI загвар, вэб хөгжүүлэлт болон орчин үеийн технологийн суурь ойлголтуудыг хүнд хэллэггүй, энгийн жишээ ба кодын хамт тайлбарлах сургалтын булан.',
+    accentColor: 'var(--accent)',
+    kickerColor: 'var(--accent-dark)',
+    listTitle: 'Бүх хичээл ба гарын авлага',
+  }}
+/>

@@ -1,31 +1,37 @@
 ---
 name: techmn-daily-publisher
 description: >-
-  End-to-end daily publishing autopilot for TechMN. When the user says "add
-  today news" (or asks for today's daily bundle), it researches and publishes 2
-  top hot Tech News posts, 1 Learn (/learn) tutorial, and 1 everyday-tech Facts
-  (/facts) article—each long, natural-sounding (non-AI tone), distinct in
-  format, verified with npm run build, and pushed to GitHub.
+  Interactive daily publishing workflow for TechMN. When the user says "add
+  today news" (or asks for today's daily bundle), it audits existing posts,
+  pitches Top 5 hot Tech News titles, Top 5 Learn (/learn) guides, and Top 5
+  everyday-tech Facts (/facts) topics for the user to pick from—then writes,
+  verifies with npm run build, and pushes the selected articles to GitHub.
 ---
 
-# TechMN Daily Publisher (2 News + 1 Learn + 1 Facts)
+# TechMN Daily Publisher (Interactive Top-5 Picker → Publish)
 
 Activate this skill whenever the user says **"add today news"**, **"publish today's news"**, **"өнөөдрийн мэдээ нэм"**, or asks for the daily content bundle.
 
-## Daily Batch Quota (4 Distinct Articles Per Run)
+## Phase 1: Pitch Top 5 Options & Let the User Pick
 
-Every daily run produces **4 separate `.mdx` files** in `src/content/blog/`, ensuring zero topic overlap with existing files in `src/content/blog/`:
+Unless the user explicitly asks you to auto-pick everything without asking, **ALWAYS start by pitching 5 choices per category** (zero topic overlap with `src/content/blog/`) and wait for the user's selection:
 
-1. **Tech News #1 (`category: "Big Tech & AI"` or `"Шинэ загвар & Мэдээ"`):**
-   - Ranked **#1 hottest breaking story** of today via [`techmn-hot-news-scout`](../techmn-hot-news-scout/SKILL.md).
-2. **Tech News #2 (`category: "Big Tech & AI"` or `"Шинэ загвар & Мэдээ"`):**
-   - Ranked **#2 hottest breaking story** of today (different company/angle from #1).
-3. **Learn Guide (`category: "Сургалт"` — appears ONLY in `/learn`):**
-   - Pick an essential foundational topic not yet covered in `src/content/blog/` (e.g., *JavaScript, Git & GitHub, API, SQL/Databases, Linux, Docker, HTTP/HTTPS, Cloud, TypeScript, Cybersecurity Basics*).
-   - Research official docs (`search_web`) and write a practical, beginner-friendly deep guide with real code/examples.
-4. **Everyday Tech Facts (`category: "Баримт"` — appears ONLY in `/facts`):**
-   - Pick an everyday-life technology people use daily without knowing how it works (not yet in `src/content/blog/` — e.g., *Airplane Mode, Bluetooth, GPS without internet, QR Codes, Wi-Fi vs 5G, Dark Mode battery truth, Noise-Cancelling Headphones, NFC Tap-to-Pay*).
-   - Research real engineering/physics facts (`search_web`) and explain with relatable examples.
+1. **Audit Existing Posts & Sync GitHub:**
+   - List `src/content/blog/` so zero topics are repeated.
+   - Run `git fetch origin` (and merge `origin/main` if ahead) to preserve any Pages CMS edits.
+2. **Present 3 Numbered Menus (5 Candidates Each):**
+   - **Top 5 Tech News (`/blog` — `Big Tech & AI` or `Шинэ загвар & Мэдээ`):**
+     Find today's top 5 breaking Big Tech, AI, chip/cloud, and engineering stories via [`techmn-hot-news-scout`](../techmn-hot-news-scout/SKILL.md) (with primary source + date + 1-line summary).
+   - **Top 5 Everyday Tech Facts (`/facts` — `Баримт`):**
+     Propose 5 relatable everyday-life tech mysteries not yet in `src/content/blog/` (e.g., *Dark Mode OLED vs LCD, Bluetooth Frequency Hopping, Face ID 3D dots, Fiber Optic Total Internal Reflection, Find My offline BLE*).
+   - **Top 5 Learn Guides (`/learn` — `Сургалт`):**
+     Propose 5 essential foundational tutorials not yet in `src/content/blog/` (e.g., *JavaScript & TypeScript, Linux & Terminal, Cloud Computing, Cybersecurity Basics, Prompt Engineering & RAG*).
+3. **Wait for User Selection:**
+   - Ask the user to reply with their picks (e.g. `News 1, 3 | Facts 2 | Learn 1`).
+
+## Phase 2: Write, Verify & Publish Selected Articles
+
+Once the user selects their topics, produce one `.mdx` file in `src/content/blog/` for each selected item.
 
 ## Mandatory Quality & Anti-Repetition Rules
 
@@ -36,19 +42,16 @@ Follow [`techmn-easy-explainer`](../techmn-easy-explainer/SKILL.md) and [`techmn
 - **No Imports in `.mdx`:** All 9 MDX components are global; keep `.mdx` clean for Pages CMS.
 - **Strict Anonymity:** Only `TechMN Редакц` (`@techmn`), zero personal names.
 
-## Execution Workflow
+## Execution Workflow (Phase 2)
 
-1. **Audit Existing Posts & Sync GitHub:**
-   - List `src/content/blog/` so zero topics are repeated.
-   - Run `git fetch origin` (and merge `origin/main` if ahead) to preserve any Pages CMS edits.
-2. **Research All 4 Topics (`search_web`):**
-   - Gather verified dates, numbers, quotes, and canonical primary URLs for News #1, News #2, Learn, and Facts.
-3. **Write All 4 `.mdx` Files:**
+1. **Research Selected Topics (`search_web`):**
+   - Gather verified dates, numbers, quotes, and canonical primary URLs for each user-selected News, Learn, and Facts topic, plus download verified real photos into `src/assets/posts/`.
+2. **Write Selected `.mdx` Files:**
    - Assign sequential `pubDate` timestamps (`YYYY-MM-DDTHH:MM:SS+09:00`) so they stack cleanly.
    - Set `draft: false` and write strong `facebookHook` + `keyTakeaway` fields for each post.
-4. **Verify & Publish:**
+3. **Verify & Publish:**
    - Run `$env:ASTRO_TELEMETRY_DISABLED='1'; npm run build` and verify zero errors.
    - Verify `dist/` contains 0 personal names and that `/blog` excludes `Сургалт` and `Баримт` posts.
    - Stage, commit, and push to `origin/main`.
-5. **Deliver Daily Summary:**
-   - List all 4 live URLs (`/blog/<slug>`), which category each went into (`/blog`, `/learn`, `/facts`), a 1-sentence plain summary of each, and ready-to-copy Facebook Reel hooks.
+4. **Deliver Daily Summary:**
+   - List all published live URLs (`/blog/<slug>`), which category each went into (`/blog`, `/learn`, `/facts`), a 1-sentence plain summary of each, and ready-to-copy Facebook Reel hooks.

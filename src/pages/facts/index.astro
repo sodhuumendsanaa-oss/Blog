@@ -1,128 +1,26 @@
 ---
-import BaseLayout from '@/layouts/BaseLayout.astro';
-import PostCard from '@/components/PostCard.astro';
+import SectionFeedPage from '@/components/SectionFeedPage.astro';
 import { getFactsPosts } from '@/utils/blog';
 
 const factsPosts = await getFactsPosts();
 ---
 
-<BaseLayout
-  title="Баримт — Өдөр Тутмын Технологийн Нууцууд"
-  description="Утасны дэлгэц, Wi-Fi, Bluetooth, GPS зэрэг өдөр бүр хэрэглэдэг хэр нь бидний анзаардаггүй технологиуд яг яаж ажилладаг нууцыг энгийнээр тайлбарлана."
->
-  <section class="container-narrow page-shell">
-    <header class="facts-banner">
-      <div class="facts-banner__kicker">TECHMN БАРИМТ (FACTS)</div>
-      <h1>Өдөр Бүр Хэрэглэдэг Ч Мэддэггүй Технологийн Нууцууд</h1>
-      <p>
-        Гар утасны дэлгэц хурууг яаж мэдэрдэг вэ? Онгоцны горим яагаад байдаг вэ? Bluetooth бусдын чихэвчтэй яагаад холилддоггүй вэ? Өдөр тутмын амьдрал дахь технологийн сонирхолтой баримтуудыг энгийн жишээ, схемээр тайлбарлах булан.
-      </p>
-    </header>
-
-    <div class="list-head">
-      <h2>Бүх баримтууд</h2>
-      <span>Нийт {factsPosts.length} нийтлэл</span>
-    </div>
-
-    {factsPosts.length > 0 ? (
-      <div class="feed-sheet">
-        {factsPosts.map((post) => (
-          <PostCard post={post} />
-        ))}
-      </div>
-    ) : (
-      <div class="empty-sheet">
-        Одоогоор баримтын нийтлэл алга байна. Нийтлэлийн <code>category</code> хэсгийг <code>Баримт</code> болгож нэмээрэй.
-      </div>
-    )}
-  </section>
-</BaseLayout>
-
-<style>
-  .page-shell {
-    padding-top: 2rem;
-  }
-
-  .facts-banner {
-    background: #ffffff;
-    border: 1px solid var(--border);
-    border-left: 4px solid var(--slate-dark);
-    border-radius: var(--radius);
-    padding: 1.5rem 1.75rem;
-    margin-bottom: 1.5rem;
-    box-shadow: var(--shadow-card);
-  }
-
-  .facts-banner__kicker {
-    font-size: 0.74rem;
-    font-weight: 700;
-    letter-spacing: 0.04em;
-    color: var(--text-muted);
-    margin-bottom: 0.3rem;
-  }
-
-  .facts-banner h1 {
-    margin: 0;
-    font-size: 1.45rem;
-    font-weight: 800;
-    color: var(--text);
-    line-height: 1.35;
-  }
-
-  .facts-banner p {
-    margin: 0.55rem 0 0;
-    font-size: 0.92rem;
-    color: var(--text-muted);
-    line-height: 1.7;
-  }
-
-  .list-head {
-    display: flex;
-    align-items: baseline;
-    justify-content: space-between;
-    margin-bottom: 0.85rem;
-  }
-
-  .list-head h2 {
-    margin: 0;
-    font-size: 1.05rem;
-    font-weight: 700;
-    color: var(--text);
-  }
-
-  .list-head span {
-    font-size: 0.82rem;
-    color: var(--text-muted);
-  }
-
-  .feed-sheet {
-    background: #ffffff;
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    box-shadow: var(--shadow-card);
-  }
-
-  .empty-sheet {
-    background: #ffffff;
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    padding: 2rem;
-    text-align: center;
-    color: var(--text-muted);
-  }
-
-  @media (max-width: 640px) {
-    .page-shell {
-      padding-top: 1.25rem;
-    }
-
-    .facts-banner {
-      padding: 1.15rem 1.05rem;
-      margin-bottom: 1.15rem;
-    }
-
-    .facts-banner h1 {
-      font-size: 1.2rem;
-    }
-  }
-</style>
+<SectionFeedPage
+  posts={factsPosts}
+  page={1}
+  basePath="/facts"
+  seoTitle="Баримт — Өдөр Тутмын Технологийн Нууцууд"
+  seoDescription="Утасны дэлгэц, Wi-Fi, Bluetooth, GPS зэрэг өдөр бүр хэрэглэдэг хэр нь бидний анзаардаггүй технологиуд яг яаж ажилладаг нууцыг энгийнээр тайлбарлана."
+  heading="Бүх баримтууд"
+  countSuffix="нийтлэл"
+  emptyHtml="Одоогоор баримтын нийтлэл алга байна. Нийтлэлийн <code>category</code> хэсгийг <code>Баримт</code> болгож нэмээрэй."
+  banner={{
+    kicker: 'TECHMN БАРИМТ (FACTS)',
+    title: 'Өдөр Бүр Хэрэглэдэг Ч Мэддэггүй Технологийн Нууцууд',
+    description:
+      'Гар утасны дэлгэц хурууг яаж мэдэрдэг вэ? Онгоцны горим яагаад байдаг вэ? Bluetooth бусдын чихэвчтэй яагаад холилддоггүй вэ? Өдөр тутмын амьдрал дахь технологийн сонирхолтой баримтуудыг энгийн жишээ, схемээр тайлбарлах булан.',
+    accentColor: 'var(--slate-dark)',
+    kickerColor: 'var(--text-muted)',
+    listTitle: 'Бүх баримтууд',
+  }}
+/>

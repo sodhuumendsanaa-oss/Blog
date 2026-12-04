@@ -1,0 +1,32 @@
+---
+import SectionFeedPage from '@/components/SectionFeedPage.astro';
+import { getExtraPagePaths, getLearnPosts } from '@/utils/blog';
+
+export async function getStaticPaths() {
+  const learnPosts = await getLearnPosts();
+  return getExtraPagePaths(learnPosts);
+}
+
+const page = Number(Astro.params.page) || 2;
+const learnPosts = await getLearnPosts();
+---
+
+<SectionFeedPage
+  posts={learnPosts}
+  page={page}
+  basePath="/learn"
+  seoTitle="Сургалт — Технологи ба Програмчлалын Суурь Ойлголт"
+  seoDescription="Python, AI, API, Cloud зэрэг технологийн суурь ойлголтуудыг эхнээс нь энгийн Монгол хэлээр суралцах булан."
+  heading="Бүх хичээл ба гарын авлага"
+  countSuffix="хичээл"
+  emptyHtml="Одоогоор сургалтын нийтлэл алга байна. Нийтлэлийн <code>category</code> хэсгийг <code>Сургалт</code> болгож нэмээрэй."
+  banner={{
+    kicker: 'TECHMN СУРГАЛТ (LEARN)',
+    title: 'Технологи ба Програмчлалыг Эхнээс нь Ойлгоё',
+    description:
+      'Програмчлалын хэл, AI загвар, вэб хөгжүүлэлт болон орчин үеийн технологийн суурь ойлголтуудыг хүнд хэллэггүй, энгийн жишээ ба кодын хамт тайлбарлах сургалтын булан.',
+    accentColor: 'var(--accent)',
+    kickerColor: 'var(--accent-dark)',
+    listTitle: 'Бүх хичээл ба гарын авлага',
+  }}
+/>
