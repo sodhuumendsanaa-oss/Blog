@@ -36,7 +36,10 @@ Once the user selects their topics, produce one `.mdx` file in `src/content/blog
 ## Mandatory Quality & Anti-Repetition Rules
 
 Follow [`techmn-easy-explainer`](../techmn-easy-explainer/SKILL.md), [`techmn-facts-explainer`](../techmn-facts-explainer/SKILL.md) (mandatory for all `Баримт` / `/facts` posts — ultra-simple spoken Mongolian, zero hard academic/foreign jargon), and [`techmn-news-template`](../techmn-news-template/SKILL.md) strictly:
-- **Longer Depth:** Write thorough, engaging articles (**~1,000–1,400 words** each on average) with real background context, trade-offs, and everyday examples—no thin 300-word summaries.
+- **Hard Minimum Word-Count Gate (NO Short 500–600 Word Posts!):**
+  - Every **News** (`Big Tech & AI` / `Шинэ загвар & Мэдээ`), **Learn** (`Сургалт`), and **Career** (`Карьер`) article MUST be **>= 1,100 words** (target **1,100–1,500 words** excluding YAML frontmatter) with rich historical context, real-world examples, numbers, trade-offs, and practical takeaways.
+  - Every **Facts** (`Баримт`) article MUST be **>= 950 words** (still in ultra-simple spoken Mongolian with zero hard jargon — expand via relatable Mongolian daily-life scenarios, myths vs reality, and actionable tips).
+  - **NEVER write all 4 `.mdx` files in a single parallel tool turn** (doing 4 at once compresses articles to ~550 words). Draft **1–2 `.mdx` files per turn** so every post receives full depth.
 - **No Two Posts Look Alike:** Assign **4 different formats** across the 4 posts in the batch (e.g., Post 1: `Deep Dive` + `<Timeline />`; Post 2: `Debate Breakdown` + `<QuoteCard />` + `<BeforeAfter />`; Post 3: `Visual Anatomy` + `<FlowSteps />` + code; Post 4: `Data/Physics Story` + `<StatGrid />` + `<ChatPreview />` or `<BarChart />`).
 - **Human Editorial Tone (Zero AI Clichés):** No *"Өнөөгийн дижитал эрин зуунд..."* or *"Эцэст нь дүгнэхэд..."*. Vary openings, headings, and sentence lengths so it reads like a human Mongolian tech writer.
 - **No Imports in `.mdx`:** All 9 MDX components are global; keep `.mdx` clean for Pages CMS.
@@ -46,12 +49,19 @@ Follow [`techmn-easy-explainer`](../techmn-easy-explainer/SKILL.md), [`techmn-fa
 
 1. **Research Selected Topics (`search_web`):**
    - Gather verified dates, numbers, quotes, and canonical primary URLs for each user-selected News, Learn, and Facts topic, plus download verified real photos into `src/assets/posts/`.
-2. **Write Selected `.mdx` Files:**
+2. **Write Selected `.mdx` Files (Max 2 Per Turn):**
+   - Draft at most 2 `.mdx` files per turn so each hits the full 1,100–1,500 word depth.
    - Assign sequential `pubDate` timestamps (`YYYY-MM-DDTHH:MM:SS+09:00`) so they stack cleanly.
    - Set `draft: false` and write strong `facebookHook` + `keyTakeaway` fields for each post.
-3. **Verify & Publish:**
+3. **Mandatory Word-Count Check + Build & Publish:**
+   - **Before building or pushing**, run a PowerShell word-count check on the newly written `.mdx` bodies (stripping `---...---` frontmatter):
+     ```powershell
+     $text = (Get-Content src/content/blog/<slug>.mdx -Raw) -replace '(?s)^---.*?---', ''
+     ($text -split '\s+' | Where-Object { $_ -ne '' }).Count
+     ```
+   - **If any News/Learn/Career post is `< 1,100` words (or Facts `< 950` words), DO NOT PUSH** — expand it with deeper real-world examples, mechanics, and analysis first until every post passes the threshold!
    - Run `$env:ASTRO_TELEMETRY_DISABLED='1'; npm run build` and verify zero errors.
    - Verify `dist/` contains 0 personal names and that `/blog` excludes `Сургалт` and `Баримт` posts.
    - Stage, commit, and push to `origin/main`.
 4. **Deliver Daily Summary:**
-   - List all published live URLs (`/blog/<slug>`), which category each went into (`/blog`, `/learn`, `/facts`), a 1-sentence plain summary of each, and ready-to-copy Facebook Reel hooks.
+   - List all published live URLs (`/blog/<slug>`), word counts, which category each went into (`/blog`, `/learn`, `/facts`), a 1-sentence plain summary of each, and ready-to-copy Facebook Reel hooks.

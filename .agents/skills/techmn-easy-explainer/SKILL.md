@@ -34,7 +34,7 @@ Use this skill to convert a raw English/technical announcement (either provided 
    - **Banned AI Clichés:** Never open or close with robotic filler such as *"Өнөөгийн дижитал эрин зуунд..."*, *"Технологи хурдацтай хөгжиж буй энэ үед..."*, *"Эцэст нь дүгнэхэд..."*, *"Энэ нь маш чухал ач холбогдолтой юм"*, or *"Та бүхэндээ ... хүргэж байна"*.
    - **Vary Sentence Rhythm & Structure:** Mix short 1-sentence reactions with deeper multi-paragraph explanations, real numbers, caveats/trade-offs, and natural transitions. Do **not** wrap every section in identical 3-bullet lists or force every post through `## Оршил` → `## Энэ мэдээ хэнд хамаатай вэ?`.
    - **Specifics Over Fluff:** Prefer concrete dates, dollar figures, real user friction, and everyday examples over vague hype.
-   - **Default Length:** Aim for **1,000–1,500+ words** on deep news, `Сургалт`, and `Баримт` articles so readers walk away with real understanding.
+   - **Hard Minimum Length Gate:** Every News, `Сургалт`, and `Карьер` article MUST be **>= 1,100 words** (excluding frontmatter; aim for **1,100–1,500+ words**), and `Баримт` articles **>= 950 words**. Always verify body word count via PowerShell before `git push` — never publish 500–650 word summaries unless the user explicitly requests a short Flash Briefing. Draft at most 2 `.mdx` files per turn so depth never drops.
 4. **Strict Factual Accuracy:**
    Read the primary source via `search_web` before writing. Only state dates, prices, specs, and benchmark numbers directly observed in the retrieved source; never fabricate metrics.
 5. **Special Rule for `Баримт` (`/facts`) Category:**
