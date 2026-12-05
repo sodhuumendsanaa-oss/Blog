@@ -35,7 +35,7 @@ Once the user selects their topics, produce one `.mdx` file in `src/content/blog
 
 ## Mandatory Quality & Anti-Repetition Rules
 
-Follow [`techmn-easy-explainer`](../techmn-easy-explainer/SKILL.md) and [`techmn-news-template`](../techmn-news-template/SKILL.md) strictly:
+Follow [`techmn-easy-explainer`](../techmn-easy-explainer/SKILL.md), [`techmn-facts-explainer`](../techmn-facts-explainer/SKILL.md) (mandatory for all `Баримт` / `/facts` posts — ultra-simple spoken Mongolian, zero hard academic/foreign jargon), and [`techmn-news-template`](../techmn-news-template/SKILL.md) strictly:
 - **Longer Depth:** Write thorough, engaging articles (**~1,000–1,400 words** each on average) with real background context, trade-offs, and everyday examples—no thin 300-word summaries.
 - **No Two Posts Look Alike:** Assign **4 different formats** across the 4 posts in the batch (e.g., Post 1: `Deep Dive` + `<Timeline />`; Post 2: `Debate Breakdown` + `<QuoteCard />` + `<BeforeAfter />`; Post 3: `Visual Anatomy` + `<FlowSteps />` + code; Post 4: `Data/Physics Story` + `<StatGrid />` + `<ChatPreview />` or `<BarChart />`).
 - **Human Editorial Tone (Zero AI Clichés):** No *"Өнөөгийн дижитал эрин зуунд..."* or *"Эцэст нь дүгнэхэд..."*. Vary openings, headings, and sentence lengths so it reads like a human Mongolian tech writer.

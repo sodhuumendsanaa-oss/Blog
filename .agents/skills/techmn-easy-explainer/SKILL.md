@@ -38,7 +38,7 @@ Use this skill to convert a raw English/technical announcement (either provided 
 4. **Strict Factual Accuracy:**
    Read the primary source via `search_web` before writing. Only state dates, prices, specs, and benchmark numbers directly observed in the retrieved source; never fabricate metrics.
 5. **Special Rule for `Баримт` (`/facts`) Category:**
-   When writing for `category: "Баримт"`, focus on **everyday-life hidden tech mysteries** that people use daily without realizing how they work (e.g., *"How does a smartphone touchscreen actually work?"*, *"Why does Airplane Mode exist?"*, *"How does GPS work without internet?"*). Keep titles curiosity-driven and relatable, use everyday analogies + concrete visual examples (`<FlowSteps />`, `<BeforeAfter />`, `<StatGrid />`), and craft a sharp `facebookHook` + `keyTakeaway` ready for a short vertical Reel video.
+   Always follow [`techmn-facts-explainer`](../techmn-facts-explainer/SKILL.md) for `category: "Баримт"`: focus on **everyday-life hidden tech mysteries**, write in **ultra-simple spoken Mongolian with zero hard academic or foreign jargon**, use relatable everyday analogies, short phone-friendly paragraphs, and craft a sharp `facebookHook` + `keyTakeaway` ready for a short vertical Reel video.
 6. **Special Rule for `Карьер` (`/career`) Category:**
    When writing Career Up articles, set `category: "Карьер"` (stays **ONLY** in `/career`, excluded from `/blog` news). Focus on practical engineering/AI career growth: CV & GitHub portfolio impact, technical interviews, system design, cloud/AI skill roadmaps, networking, and career strategy for developers and students—grounded in concrete action steps rather than generic motivational quotes.
 
