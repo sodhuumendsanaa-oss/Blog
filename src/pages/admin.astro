@@ -76,7 +76,7 @@ import { SITE } from '@/site.config';
         <form id="auth-form" class="adm-option-box">
           <div class="adm-option-box__title">Арга 2: Дотоод Шууд Засварлагч (/admin)</div>
           <p>
-            GitHub мэдээлэл зөвхөн таны хөтчийн <code>localStorage</code>-д хадгалагдах тул гаднын хүнд таны нэр болон репозитори харагдахгүй.
+            GitHub токен зөвхөн энэ хөтчийн табын <code>sessionStorage</code>-д түр хадгалагдах (таб хаахад автоматаар устна) тул гаднын хүнд таны нэр болон репозитори харагдахгүй.
           </p>
 
           <label class="adm-field">
@@ -255,8 +255,11 @@ import { SITE } from '@/site.config';
       const LS_REPO = 'techmn_cms_repo';
       const LS_TOKEN = 'techmn_cms_token';
 
+      // Clear any legacy token stored in persistent localStorage
+      localStorage.removeItem(LS_TOKEN);
+
       let ghRepo = localStorage.getItem(LS_REPO) || '';
-      let ghToken = localStorage.getItem(LS_TOKEN) || '';
+      let ghToken = sessionStorage.getItem(LS_TOKEN) || '';
       let currentSha: string | null = null;
       let currentPath = '';
       let extraFrontmatter: Record<string, unknown> = {};
@@ -438,6 +441,14 @@ import { SITE } from '@/site.config';
         return escapeHtml(s).replace(/"/g, '&quot;');
       }
 
+      function safeHref(rawUrl: string): string {
+        const trimmed = rawUrl.trim();
+        if (/^(https?:\/\/|\/(?!\/))/i.test(trimmed)) {
+          return escapeAttr(trimmed);
+        }
+        return '#';
+      }
+
       // Lightweight preview renderer for Markdown + MDX blocks
       function renderLivePreview() {
         pCat.textContent = fCategory.value.trim() || 'Big Tech';
@@ -453,12 +464,12 @@ import { SITE } from '@/site.config';
 
         // Visual placeholders for custom MDX blocks so writer sees them clearly
         md = md.replace(/<Callout[^>]*>([\s\S]*?)<\/Callout>/g, (_m, inner) => {
-          return `\n<div class="prev-callout">✓ ${inner.trim()}</div>\n`;
+          return `\n<div class="prev-callout">✓ ${escapeHtml(inner.trim())}</div>\n`;
         });
         md = md.replace(/<(StatGrid|BarChart|LineChart)\s+([\s\S]*?)\/>/g, (_m, comp, attrs) => {
           const titleMatch = attrs.match(/title="([^"]+)"/);
           const label = titleMatch ? titleMatch[1] : comp;
-          return `\n<div class="prev-widget">📊 [${comp}] ${escapeHtml(label)}</div>\n`;
+          return `\n<div class="prev-widget">📊 [${escapeHtml(comp)}] ${escapeHtml(label)}</div>\n`;
         });
 
         // Basic Markdown rendering (headings, bold, code, tables, lists, paragraphs)
@@ -472,7 +483,11 @@ import { SITE } from '@/site.config';
             .replace(/`([^`]+)`/g, '<code>$1</code>')
             .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
             .replace(/\*([^*]+)\*/g, '<em>$1</em>')
-            .replace(/\[([^\]]+)\]\(([^)]+)\)/g, '<a href="$2" target="_blank">$1</a>');
+            .replace(
+              /\[([^\]]+)\]\(([^)]+)\)/g,
+              (_m, label, url) =>
+                `<a href="${safeHref(url)}" target="_blank" rel="noopener noreferrer">${label}</a>`
+            );
 
         for (let i = 0; i < lines.length; i++) {
           const line = lines[i];
@@ -542,7 +557,11 @@ import { SITE } from '@/site.config';
 
       function tmpAllowLinks(s: string): string {
         return escapeHtml(s)
-          .replace(/&lt;a href=&quot;([^&]+)&quot;[^&]*&gt;([\s\S]*?)&lt;\/a&gt;/g, '<a href="$1">$2</a>')
+          .replace(
+            /&lt;a href=&quot;([^&]+)&quot;[^&]*&gt;([\s\S]*?)&lt;\/a&gt;/g,
+            (_m, url, text) =>
+              `<a href="${safeHref(url)}" target="_blank" rel="noopener noreferrer">${text}</a>`
+          )
           .replace(/&lt;strong&gt;([\s\S]*?)&lt;\/strong&gt;/g, '<strong>$1</strong>');
       }
 
@@ -687,10 +706,17 @@ import { SITE } from '@/site.config';
 
       async function connectStudio() {
         authErr.hidden = true;
+        if (!/^[a-zA-Z0-9_.-]+\/[a-zA-Z0-9_.-]+$/.test(ghRepo)) {
+          authScreen.hidden = false;
+          studioScreen.hidden = true;
+          authErr.hidden = false;
+          authErr.textContent = 'Репозиторийн формат буруу байна (жишээ: owner/repo).';
+          return;
+        }
         try {
           await ghFetch(`/repos/${ghRepo}`);
           localStorage.setItem(LS_REPO, ghRepo);
-          localStorage.setItem(LS_TOKEN, ghToken);
+          sessionStorage.setItem(LS_TOKEN, ghToken);
 
           authScreen.hidden = true;
           studioScreen.hidden = false;
@@ -718,6 +744,7 @@ import { SITE } from '@/site.config';
       btnDisconnect.addEventListener('click', () => {
         localStorage.removeItem(LS_REPO);
         localStorage.removeItem(LS_TOKEN);
+        sessionStorage.removeItem(LS_TOKEN);
         ghRepo = '';
         ghToken = '';
         currentPath = '';
@@ -764,9 +791,11 @@ import { SITE } from '@/site.config';
         });
       });
 
-      // Auto-connect if already saved in localStorage
-      if (ghRepo && ghToken) {
+      // Auto-connect if already saved in current browser session
+      if (ghRepo) {
         inpRepo.value = ghRepo;
+      }
+      if (ghRepo && ghToken) {
         inpToken.value = ghToken;
         connectStudio();
       }
