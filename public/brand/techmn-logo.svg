@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 160" width="1120" height="320" fill="none">
+  <rect width="560" height="160" rx="24" fill="#FFFFFF"/>
+  <g transform="translate(36, 30) scale(1.5625)">
+    <g stroke="#0F1D3D" stroke-width="3.6" stroke-linecap="round">
+      <line x1="32" y1="8" x2="32" y2="21.5"/>
+      <line x1="32" y1="42.5" x2="32" y2="56"/>
+      <line x1="8" y1="32" x2="21.5" y2="32"/>
+      <line x1="42.5" y1="32" x2="56" y2="32"/>
+      <line x1="15" y1="15" x2="24.5" y2="24.5"/>
+      <line x1="39.5" y1="39.5" x2="49" y2="49"/>
+      <line x1="49" y1="15" x2="39.5" y2="24.5"/>
+      <line x1="24.5" y1="39.5" x2="15" y2="49"/>
+    </g>
+    <circle cx="32" cy="32" r="24" stroke="#0F1D3D" stroke-width="4"/>
+    <circle cx="32" cy="32" r="10.8" fill="#2563EB"/>
+    <circle cx="32" cy="32" r="6.8" fill="#FFFFFF"/>
+    <circle cx="32" cy="32" r="3.4" fill="#2563EB"/>
+    <circle cx="32" cy="8" r="4.2" fill="#FBBF24" stroke="#0F1D3D" stroke-width="2"/>
+    <circle cx="32" cy="56" r="4.2" fill="#FBBF24" stroke="#0F1D3D" stroke-width="2"/>
+    <circle cx="8" cy="32" r="4.2" fill="#FBBF24" stroke="#0F1D3D" stroke-width="2"/>
+    <circle cx="56" cy="32" r="4.2" fill="#FBBF24" stroke="#0F1D3D" stroke-width="2"/>
+  </g>
+  <text x="158" y="96" font-family="Inter, Arial, Helvetica, sans-serif" font-size="64" font-weight="800" letter-spacing="-2">
+    <tspan fill="#0F1D3D">Tech</tspan><tspan fill="#2563EB">MN</tspan>
+  </text>
+  <text x="160" y="124" font-family="Inter, Arial, Helvetica, sans-serif" font-size="14" font-weight="600" letter-spacing="2.2" fill="#4B5B78">
+    ТЕХНОЛОГИ · ИНЖЕНЕРЧЛЭЛ
+  </text>
+</svg>

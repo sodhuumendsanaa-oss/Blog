@@ -2,13 +2,22 @@
 interface Props {
   size?: 'sm' | 'md';
   suffix?: string;
+  variant?: 'light' | 'dark';
 }
 
-const { size = 'md', suffix } = Astro.props;
-const iconPx = size === 'sm' ? 24 : 30;
+const { size = 'md', suffix, variant = 'light' } = Astro.props;
+const iconPx = size === 'sm' ? 28 : 34;
+
+const isDark = variant === 'dark';
+const outerStroke = isDark ? '#FFFFFF' : '#0F1D3D';
+const innerRing = isDark ? '#60A5FA' : '#2563EB';
+const innerCoreBg = isDark ? '#0E1E46' : '#FFFFFF';
+const innerDot = isDark ? '#60A5FA' : '#2563EB';
+const nodeFill = '#FBBF24';
+const nodeStroke = isDark ? '#0E1E46' : '#0F1D3D';
 ---
 
-<span class={`brand-lockup brand-lockup--${size}`}>
+<span class={`brand-lockup brand-lockup--${size} brand-lockup--${variant}`}>
   <svg
     width={iconPx}
     height={iconPx}
@@ -17,12 +26,31 @@ const iconPx = size === 'sm' ? 24 : 30;
     aria-hidden="true"
     class="brand-lockup__icon"
   >
-    <rect width="64" height="64" rx="14" fill="#171923" />
-    <rect x="12" y="17" width="20" height="6" rx="2" fill="#FFFFFF" />
-    <rect x="19" y="21" width="6" height="26" rx="2" fill="#FFFFFF" />
-    <rect x="34" y="34" width="4.8" height="13" rx="1.6" fill="#2DA44E" />
-    <rect x="40.6" y="26" width="4.8" height="21" rx="1.6" fill="#34D399" />
-    <rect x="47.2" y="17" width="4.8" height="30" rx="1.6" fill="#4ADE80" />
+    <!-- 8 radial spokes (cardinal + diagonal) -->
+    <g stroke={outerStroke} stroke-width="3.6" stroke-linecap="round">
+      <line x1="32" y1="8" x2="32" y2="21.5" />
+      <line x1="32" y1="42.5" x2="32" y2="56" />
+      <line x1="8" y1="32" x2="21.5" y2="32" />
+      <line x1="42.5" y1="32" x2="56" y2="32" />
+      <line x1="15" y1="15" x2="24.5" y2="24.5" />
+      <line x1="39.5" y1="39.5" x2="49" y2="49" />
+      <line x1="49" y1="15" x2="39.5" y2="24.5" />
+      <line x1="24.5" y1="39.5" x2="15" y2="49" />
+    </g>
+
+    <!-- Outer ring -->
+    <circle cx="32" cy="32" r="24" stroke={outerStroke} stroke-width="4" />
+
+    <!-- Inner blue ring & core dot -->
+    <circle cx="32" cy="32" r="10.8" fill={innerRing} />
+    <circle cx="32" cy="32" r="6.8" fill={innerCoreBg} />
+    <circle cx="32" cy="32" r="3.4" fill={innerDot} />
+
+    <!-- 4 golden cardinal nodes -->
+    <circle cx="32" cy="8" r="4.2" fill={nodeFill} stroke={nodeStroke} stroke-width="2" />
+    <circle cx="32" cy="56" r="4.2" fill={nodeFill} stroke={nodeStroke} stroke-width="2" />
+    <circle cx="8" cy="32" r="4.2" fill={nodeFill} stroke={nodeStroke} stroke-width="2" />
+    <circle cx="56" cy="32" r="4.2" fill={nodeFill} stroke={nodeStroke} stroke-width="2" />
   </svg>
   <span class="brand-lockup__word">
     <span class="brand-lockup__tech">Tech</span><span class="brand-lockup__mn">MN</span>
@@ -46,21 +74,29 @@ const iconPx = size === 'sm' ? 24 : 30;
   .brand-lockup__word {
     font-weight: 800;
     letter-spacing: -0.03em;
-    font-size: 1.12rem;
+    font-size: 1.2rem;
     display: inline-flex;
     align-items: baseline;
   }
 
   .brand-lockup--sm .brand-lockup__word {
-    font-size: 0.98rem;
+    font-size: 1.02rem;
   }
 
   .brand-lockup__tech {
-    color: var(--text);
+    color: #0f1d3d;
   }
 
   .brand-lockup__mn {
-    color: var(--accent-dark);
+    color: #2563eb;
+  }
+
+  .brand-lockup--dark .brand-lockup__tech {
+    color: #ffffff;
+  }
+
+  .brand-lockup--dark .brand-lockup__mn {
+    color: #60a5fa;
   }
 
   .brand-lockup__suffix {

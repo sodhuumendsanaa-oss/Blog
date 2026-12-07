@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 312" width="1640" height="624" fill="none">
+  <rect width="820" height="312" fill="#FFFFFF"/>
+  <rect x="0" y="0" width="820" height="5" fill="#2563EB"/>
+
+  <!-- Centered compact lockup inside Facebook desktop+mobile safe zone -->
+  <g transform="translate(215, 108)">
+    <!-- Emblem (84x84) -->
+    <g transform="scale(1.3125)">
+      <g stroke="#0F1D3D" stroke-width="3.6" stroke-linecap="round">
+        <line x1="32" y1="8" x2="32" y2="21.5"/>
+        <line x1="32" y1="42.5" x2="32" y2="56"/>
+        <line x1="8" y1="32" x2="21.5" y2="32"/>
+        <line x1="42.5" y1="32" x2="56" y2="32"/>
+        <line x1="15" y1="15" x2="24.5" y2="24.5"/>
+        <line x1="39.5" y1="39.5" x2="49" y2="49"/>
+        <line x1="49" y1="15" x2="39.5" y2="24.5"/>
+        <line x1="24.5" y1="39.5" x2="15" y2="49"/>
+      </g>
+      <circle cx="32" cy="32" r="24" stroke="#0F1D3D" stroke-width="4"/>
+      <circle cx="32" cy="32" r="10.8" fill="#2563EB"/>
+      <circle cx="32" cy="32" r="6.8" fill="#FFFFFF"/>
+      <circle cx="32" cy="32" r="3.4" fill="#2563EB"/>
+      <circle cx="32" cy="8" r="4.2" fill="#FBBF24" stroke="#0F1D3D" stroke-width="2"/>
+      <circle cx="32" cy="56" r="4.2" fill="#FBBF24" stroke="#0F1D3D" stroke-width="2"/>
+      <circle cx="8" cy="32" r="4.2" fill="#FBBF24" stroke="#0F1D3D" stroke-width="2"/>
+      <circle cx="56" cy="32" r="4.2" fill="#FBBF24" stroke="#0F1D3D" stroke-width="2"/>
+    </g>
+
+    <!-- Wordmark & Tagline -->
+    <text x="104" y="50" font-family="Inter, Arial, Helvetica, sans-serif" font-size="52" font-weight="800" letter-spacing="-1.5">
+      <tspan fill="#0F1D3D">Tech</tspan><tspan fill="#2563EB">MN</tspan>
+    </text>
+    <text x="106" y="76" font-family="Inter, Arial, Helvetica, sans-serif" font-size="13" font-weight="600" letter-spacing="2" fill="#4B5B78">
+      ТЕХНОЛОГИ · ИНЖЕНЕРЧЛЭЛ
+    </text>
+  </g>
+</svg>
