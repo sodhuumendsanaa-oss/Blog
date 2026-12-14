@@ -53,8 +53,9 @@ const { kicker, title, before, after } = Astro.props;
   .ba-frame {
     margin: 1.85rem 0;
     padding: 1.45rem 1.5rem;
-    background: #ffffff;
-    border: 1px solid var(--border);
+    background: var(--bg-widget);
+    border: 1px solid var(--border-widget);
+    border-top: 3px solid var(--slate-dark);
     border-radius: var(--radius);
     box-shadow: var(--shadow-card);
   }
@@ -66,7 +67,7 @@ const { kicker, title, before, after } = Astro.props;
   .ba-frame__kicker {
     font-size: 0.74rem;
     font-weight: 700;
-    color: #0d9488;
+    color: var(--cb-blue);
     letter-spacing: 0.03em;
     margin-bottom: 0.2rem;
   }
@@ -91,7 +92,8 @@ const { kicker, title, before, after } = Astro.props;
   }
 
   .ba-col--before {
-    background: #f8f9fa;
+    background: var(--bg-widget-card);
+    border-color: var(--border-widget);
   }
 
   .ba-col--after {
@@ -117,12 +119,13 @@ const { kicker, title, before, after } = Astro.props;
   }
 
   .ba-badge--before {
-    background: #e5e7eb;
-    color: #374151;
+    background: var(--cb-amber-soft);
+    color: #92400e;
+    border: 1px solid var(--cb-amber-border);
   }
 
   .ba-badge--after {
-    background: var(--accent);
+    background: var(--cb-blue);
     color: #ffffff;
   }
 

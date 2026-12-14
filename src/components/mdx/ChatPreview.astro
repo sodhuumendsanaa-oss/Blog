@@ -38,8 +38,9 @@ const { title = 'Бодит жишээ', messages } = Astro.props;
 <style>
   .chat-frame {
     margin: 1.85rem 0;
-    background: #ffffff;
-    border: 1px solid var(--border);
+    background: var(--bg-widget);
+    border: 1px solid var(--border-widget);
+    border-top: 3px solid var(--slate-dark);
     border-radius: var(--radius);
     box-shadow: var(--shadow-card);
     overflow: hidden;
@@ -47,8 +48,8 @@ const { title = 'Бодит жишээ', messages } = Astro.props;
 
   .chat-frame__head {
     padding: 0.65rem 1.1rem;
-    background: var(--bg-subtle);
-    border-bottom: 1px solid var(--border);
+    background: #e2ebf5;
+    border-bottom: 1px solid var(--border-widget);
     display: flex;
     align-items: center;
     gap: 0.5rem;
@@ -97,8 +98,8 @@ const { title = 'Бодит жишээ', messages } = Astro.props;
   }
 
   .chat-row--ai .chat-bubble {
-    background: var(--accent-soft);
-    border: 1px solid var(--accent-border);
+    background: var(--bg-widget-card);
+    border: 1px solid var(--border-widget);
     color: var(--text-body);
   }
 

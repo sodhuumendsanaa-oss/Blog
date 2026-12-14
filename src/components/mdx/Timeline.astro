@@ -41,8 +41,9 @@ const { kicker, title, items } = Astro.props;
   .tl-frame {
     margin: 1.85rem 0;
     padding: 1.45rem 1.5rem;
-    background: #ffffff;
-    border: 1px solid var(--border);
+    background: var(--bg-widget);
+    border: 1px solid var(--border-widget);
+    border-top: 3px solid var(--slate-dark);
     border-radius: var(--radius);
     box-shadow: var(--shadow-card);
   }
@@ -54,7 +55,7 @@ const { kicker, title, items } = Astro.props;
   .tl-frame__kicker {
     font-size: 0.74rem;
     font-weight: 700;
-    color: #0d9488;
+    color: var(--cb-blue);
     letter-spacing: 0.03em;
     margin-bottom: 0.2rem;
   }
@@ -68,7 +69,7 @@ const { kicker, title, items } = Astro.props;
   .tl-list {
     position: relative;
     padding-left: 1.45rem;
-    border-left: 2px solid var(--border);
+    border-left: 2px solid var(--border-widget);
     margin-left: 0.45rem;
     display: flex;
     flex-direction: column;
@@ -86,13 +87,13 @@ const { kicker, title, items } = Astro.props;
     width: 12px;
     height: 12px;
     border-radius: 999px;
-    background: #94a3b8;
-    border: 2px solid #ffffff;
-    box-shadow: 0 0 0 1px var(--border-strong);
+    background: #475569;
+    border: 2px solid var(--bg-widget);
+    box-shadow: 0 0 0 1px var(--border-widget);
   }
 
   .tl-item--hi .tl-dot {
-    background: var(--accent);
+    background: var(--cb-blue);
     box-shadow: 0 0 0 2px var(--accent-border);
   }
 

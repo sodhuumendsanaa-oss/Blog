@@ -36,8 +36,9 @@ const { kicker, title, steps } = Astro.props;
   .flow-frame {
     margin: 1.85rem 0;
     padding: 1.45rem 1.5rem;
-    background: #ffffff;
-    border: 1px solid var(--border);
+    background: var(--bg-widget);
+    border: 1px solid var(--border-widget);
+    border-top: 3px solid var(--slate-dark);
     border-radius: var(--radius);
     box-shadow: var(--shadow-card);
   }
@@ -49,7 +50,7 @@ const { kicker, title, steps } = Astro.props;
   .flow-frame__kicker {
     font-size: 0.74rem;
     font-weight: 700;
-    color: #0d9488;
+    color: var(--cb-blue);
     letter-spacing: 0.03em;
     margin-bottom: 0.2rem;
   }
@@ -69,8 +70,8 @@ const { kicker, title, steps } = Astro.props;
 
   .flow-step {
     position: relative;
-    background: var(--bg-card-inner);
-    border: 1px solid var(--border);
+    background: var(--bg-widget-card);
+    border: 1px solid var(--border-widget);
     border-radius: 6px;
     padding: 0.95rem 0.95rem 1rem;
   }

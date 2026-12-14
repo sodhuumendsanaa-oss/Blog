@@ -44,8 +44,9 @@ const { kicker, title, subtitle, footerNote, items } = Astro.props;
   .slide-frame {
     margin: 1.85rem 0;
     padding: 1.5rem 1.55rem;
-    background: #ffffff;
-    border: 1px solid var(--border);
+    background: var(--bg-widget);
+    border: 1px solid var(--border-widget);
+    border-top: 3px solid var(--slate-dark);
     border-radius: var(--radius);
     box-shadow: var(--shadow-card);
   }
@@ -57,7 +58,7 @@ const { kicker, title, subtitle, footerNote, items } = Astro.props;
   .slide-frame__kicker {
     font-size: 0.74rem;
     font-weight: 700;
-    color: #0d9488;
+    color: var(--cb-blue);
     letter-spacing: 0.03em;
     margin-bottom: 0.2rem;
   }
@@ -83,7 +84,8 @@ const { kicker, title, subtitle, footerNote, items } = Astro.props;
   }
 
   .stat-card {
-    background: var(--bg-card-inner);
+    background: var(--bg-widget-card);
+    border: 1px solid var(--border-widget);
     border-radius: 6px;
     padding: 1.1rem 1.1rem;
     display: flex;
@@ -117,7 +119,7 @@ const { kicker, title, subtitle, footerNote, items } = Astro.props;
     margin-top: 0.25rem;
     font-size: 0.78rem;
     font-weight: 600;
-    color: #0f766e;
+    color: var(--cb-blue);
     line-height: 1.4;
   }
 

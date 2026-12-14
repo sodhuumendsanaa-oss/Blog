@@ -12,7 +12,7 @@ const isGreen = type === 'takeaway' || type === 'note';
   <span class="callout__icon" aria-hidden="true">
     {isGreen && (
       <svg width="18" height="18" viewBox="0 0 20 20" fill="none">
-        <circle cx="10" cy="10" r="9" fill="#4CB10D" />
+        <circle cx="10" cy="10" r="9" fill="#005AB5" />
         <path
           d="M6.2 10.3l2.4 2.4 5.2-5.4"
           stroke="#FFFFFF"
@@ -70,13 +70,13 @@ const isGreen = type === 'takeaway' || type === 'note';
   }
 
   .callout--info {
-    background: #f3f5f7;
-    border: 1px solid var(--border);
+    background: var(--bg-widget);
+    border: 1px solid var(--border-widget);
   }
 
   .callout--warning {
-    background: #fef9c3;
-    border: 1px solid #fde047;
+    background: var(--cb-amber-soft);
+    border: 1px solid var(--cb-amber-border);
   }
 
   .callout__icon {
