@@ -1,0 +1,265 @@
+---
+import { SITE } from '@/site.config';
+
+const pathname = Astro.url.pathname;
+
+const isHome = pathname === '/';
+const isNews = pathname.startsWith('/blog');
+const isLearn = pathname.startsWith('/learn');
+const isFacts = pathname.startsWith('/facts');
+const isOther = pathname.startsWith('/career') || pathname.startsWith('/tags');
+---
+
+<nav class="m-bottom-nav" aria-label="Гар утасны үндсэн цэс">
+  <a href="/" class={`m-bottom-nav__item ${isHome ? 'm-bottom-nav__item--active' : ''}`}>
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true">
+      <path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1v-9.5z" />
+    </svg>
+    <span>Нүүр</span>
+  </a>
+
+  <a href="/blog" class={`m-bottom-nav__item ${isNews ? 'm-bottom-nav__item--active' : ''}`}>
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true">
+      <rect x="3" y="4" width="18" height="16" rx="1" />
+      <line x1="7" y1="9" x2="17" y2="9" />
+      <line x1="7" y1="13" x2="17" y2="13" />
+      <line x1="7" y1="17" x2="12" y2="17" />
+    </svg>
+    <span>Мэдээ</span>
+  </a>
+
+  <a href="/learn" class={`m-bottom-nav__item ${isLearn ? 'm-bottom-nav__item--active' : ''}`}>
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true">
+      <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
+      <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
+    </svg>
+    <span>Сургалт</span>
+  </a>
+
+  <a href="/facts" class={`m-bottom-nav__item ${isFacts ? 'm-bottom-nav__item--active' : ''}`}>
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true">
+      <circle cx="12" cy="12" r="9" />
+      <line x1="12" y1="8" x2="12" y2="12" />
+      <line x1="12" y1="16" x2="12.01" y2="16" />
+    </svg>
+    <span>Баримт</span>
+  </a>
+
+  <button
+    type="button"
+    id="m-menu-toggle"
+    class={`m-bottom-nav__item ${isOther ? 'm-bottom-nav__item--active' : ''}`}
+    aria-expanded="false"
+    aria-controls="m-menu-drawer"
+  >
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true">
+      <line x1="4" y1="7" x2="20" y2="7" />
+      <line x1="4" y1="12" x2="20" y2="12" />
+      <line x1="4" y1="17" x2="20" y2="17" />
+    </svg>
+    <span>Цэс</span>
+  </button>
+</nav>
+
+<div id="m-menu-drawer" class="m-drawer" hidden>
+  <div class="m-drawer__backdrop" id="m-drawer-backdrop"></div>
+  <div class="m-drawer__panel" role="dialog" aria-modal="true" aria-label="Булан ба цэс">
+    <div class="m-drawer__head">
+      <span class="m-drawer__title">Үндсэн булан</span>
+      <button type="button" id="m-menu-close" class="m-drawer__close">Хаах</button>
+    </div>
+
+    <div class="m-drawer__links">
+      <a href="/" class="m-drawer__link"><span>Нүүр</span><span aria-hidden="true">→</span></a>
+      <a href="/blog" class="m-drawer__link"><span>Мэдээ &amp; Нийтлэл</span><span aria-hidden="true">→</span></a>
+      <a href="/learn" class="m-drawer__link"><span>Сургалт (Learn)</span><span aria-hidden="true">→</span></a>
+      <a href="/facts" class="m-drawer__link"><span>Баримт (Facts)</span><span aria-hidden="true">→</span></a>
+      <a href="/career" class="m-drawer__link"><span>Карьер өсөлт (Career)</span><span aria-hidden="true">→</span></a>
+      <a href="/tags" class="m-drawer__link"><span>Бүх сэдвүүд</span><span aria-hidden="true">→</span></a>
+    </div>
+
+    <div class="m-drawer__footer">
+      <a href={SITE.social.facebook} target="_blank" rel="noopener noreferrer" class="m-drawer__fb">
+        Facebook Page дагах →
+      </a>
+    </div>
+  </div>
+</div>
+
+<script is:inline>
+  (function () {
+    var toggle = document.getElementById('m-menu-toggle');
+    var drawer = document.getElementById('m-menu-drawer');
+    var closeBtn = document.getElementById('m-menu-close');
+    var backdrop = document.getElementById('m-drawer-backdrop');
+    if (!toggle || !drawer) return;
+
+    function setOpen(open) {
+      drawer.hidden = !open;
+      toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+      document.body.style.overflow = open ? 'hidden' : '';
+    }
+
+    toggle.addEventListener('click', function () {
+      setOpen(drawer.hidden);
+    });
+    if (closeBtn) closeBtn.addEventListener('click', function () { setOpen(false); });
+    if (backdrop) backdrop.addEventListener('click', function () { setOpen(false); });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && !drawer.hidden) setOpen(false);
+    });
+  })();
+</script>
+
+<style>
+  /* Desktop: 100% hidden so PC users are completely untouched */
+  .m-bottom-nav,
+  .m-drawer {
+    display: none;
+  }
+
+  @media (max-width: 720px) {
+    .m-bottom-nav {
+      display: flex;
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 60;
+      height: calc(54px + env(safe-area-inset-bottom, 0px));
+      padding-bottom: env(safe-area-inset-bottom, 0px);
+      background: #ffffff;
+      border-top: 1px solid #cbd5e1;
+      align-items: stretch;
+      justify-content: space-around;
+    }
+
+    .m-bottom-nav__item {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      border: none;
+      border-top: 2.5px solid transparent;
+      background: transparent;
+      color: #475569;
+      font-family: inherit;
+      font-size: 0.65rem;
+      font-weight: 600;
+      line-height: 1.1;
+      text-decoration: none;
+      cursor: pointer;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .m-bottom-nav__item:hover {
+      text-decoration: none;
+    }
+
+    .m-bottom-nav__item--active {
+      border-top-color: #2563eb;
+      color: #1d4ed8;
+    }
+
+    .m-drawer:not([hidden]) {
+      display: flex;
+      position: fixed;
+      inset: 0;
+      z-index: 70;
+      flex-direction: column;
+      justify-content: flex-end;
+    }
+
+    .m-drawer__backdrop {
+      position: absolute;
+      inset: 0;
+      background: rgba(15, 29, 61, 0.55);
+    }
+
+    .m-drawer__panel {
+      position: relative;
+      z-index: 1;
+      background: #ffffff;
+      border-top: 3px solid #fbbf24;
+      padding: 1rem 1.15rem calc(1.25rem + env(safe-area-inset-bottom, 0px));
+    }
+
+    .m-drawer__head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 0.7rem;
+      border-bottom: 1px solid #e2e8f0;
+    }
+
+    .m-drawer__title {
+      font-size: 0.76rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #0f1d3d;
+    }
+
+    .m-drawer__close {
+      border: 1px solid #cbd5e1;
+      border-radius: 3px;
+      background: #f8fafc;
+      color: #0f1d3d;
+      font-family: inherit;
+      font-size: 0.76rem;
+      font-weight: 600;
+      padding: 0.25rem 0.6rem;
+      cursor: pointer;
+    }
+
+    .m-drawer__links {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .m-drawer__link {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.75rem 0;
+      border-bottom: 1px solid #e2e8f0;
+      color: #0f1d3d;
+      font-size: 0.92rem;
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .m-drawer__link:last-child {
+      border-bottom: none;
+    }
+
+    .m-drawer__link span:last-child {
+      color: #64748b;
+      font-weight: 400;
+    }
+
+    .m-drawer__footer {
+      margin-top: 0.75rem;
+      padding-top: 0.75rem;
+      border-top: 1px solid #e2e8f0;
+    }
+
+    .m-drawer__fb {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      padding: 0.6rem 1rem;
+      border-radius: 3px;
+      background: #0f1d3d;
+      color: #ffffff;
+      font-size: 0.84rem;
+      font-weight: 700;
+      text-decoration: none;
+      border-bottom: 2px solid #fbbf24;
+    }
+  }
+</style>

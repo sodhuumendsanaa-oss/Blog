@@ -1,30 +1,31 @@
 :root {
-  /* Warm editorial paper & crisp ink palette (Nikkei / Monocle inspired) */
-  --bg-canvas: #faf8f4;
+  /* TechMN Brand Palette (Navy · Blue · Gold · Crisp White) */
+  --bg-canvas: #f8fafc;
   --bg: #ffffff;
-  --bg-subtle: #f5f2eb;
-  --bg-card-inner: #f5f2eb;
-  --text: #111315;
-  --text-body: #24292f;
-  --text-muted: #525866;
-  --text-faint: #6e7781;
-  --border: #e2ded5;
-  --border-strong: #c8c2b6;
+  --bg-subtle: #f1f5f9;
+  --bg-card-inner: #f8fafc;
+  --text: #0f1d3d;
+  --text-body: #1e293b;
+  --text-muted: #475569;
+  --text-faint: #64748b;
+  --border: #e2e8f0;
+  --border-strong: #cbd5e1;
 
-  /* Signature editorial forest emerald */
-  --accent: #0f764a;
-  --accent-dark: #095836;
-  --accent-soft: #eaf5ef;
-  --accent-border: #b7dec9;
+  /* Signature Brand Blue & Gold Accent */
+  --accent: #2563eb;
+  --accent-dark: #1d4ed8;
+  --accent-soft: #eff6ff;
+  --accent-border: #bfdbfe;
+  --brand-gold: #fbbf24;
 
   /* Tag chip colors */
-  --tag-bg: #efeae0;
-  --tag-bg-hover: #e4ded0;
-  --tag-text: #454b54;
+  --tag-bg: #eff6ff;
+  --tag-bg-hover: #dbeafe;
+  --tag-text: #1d4ed8;
 
   /* Code & table header */
-  --slate-dark: #141619;
-  --code-bg: #181a1f;
+  --slate-dark: #0f1d3d;
+  --code-bg: #0f1d3d;
   --code-text: #f8fafc;
 
   --radius-sm: 3px;
@@ -210,7 +211,7 @@ main {
 .prose blockquote {
   margin: 1.5rem 0;
   padding: 0.85rem 1.15rem;
-  border-left: 3px solid var(--border-strong);
+  border-left: 3px solid var(--accent);
   background: var(--bg-subtle);
   color: var(--text-muted);
   border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
@@ -260,6 +261,7 @@ main {
   padding: 0.65rem 0.85rem;
   text-align: left;
   border: 1px solid var(--slate-dark);
+  border-bottom: 2px solid var(--brand-gold);
 }
 
 .prose tbody td {

@@ -46,6 +46,18 @@ const canonicalUrl = shareUrlObj.href;
     tags,
   }}
 >
+  <div class="m-read-progress" aria-hidden="true">
+    <div id="m-read-progress-bar" class="m-read-progress__bar"></div>
+  </div>
+
+  <div class="m-article-bar">
+    <a href="/" class="m-article-bar__back">← Нүүр / {category}</a>
+    <div class="m-font-controls" aria-label="Үсгийн хэмжээ">
+      <button type="button" id="m-font-dec" aria-label="Үсэг жижигрүүлэх">A-</button>
+      <button type="button" id="m-font-inc" aria-label="Үсэг томруулах">A+</button>
+    </div>
+  </div>
+
   <div class="article-outer">
     <article class="article-sheet">
       <header class="article-header">
@@ -112,7 +124,7 @@ const canonicalUrl = shareUrlObj.href;
         </figure>
       )}
 
-      <div class="prose">
+      <div class="prose" id="article-prose">
         <slot />
       </div>
 
@@ -139,6 +151,38 @@ const canonicalUrl = shareUrlObj.href;
       </footer>
     </article>
   </div>
+
+  <script is:inline>
+    (function () {
+      var bar = document.getElementById('m-read-progress-bar');
+      if (bar) {
+        var onScroll = function () {
+          var doc = document.documentElement;
+          var max = doc.scrollHeight - window.innerHeight;
+          var pct = max > 0 ? Math.min(100, Math.max(0, (window.scrollY / max) * 100)) : 0;
+          bar.style.width = pct + '%';
+        };
+        window.addEventListener('scroll', onScroll, { passive: true });
+        onScroll();
+      }
+
+      var prose = document.getElementById('article-prose');
+      var dec = document.getElementById('m-font-dec');
+      var inc = document.getElementById('m-font-inc');
+      if (prose && dec && inc) {
+        var size = 15.5;
+        var apply = function () { prose.style.fontSize = size + 'px'; };
+        dec.addEventListener('click', function () {
+          size = Math.max(13.5, size - 1);
+          apply();
+        });
+        inc.addEventListener('click', function () {
+          size = Math.min(19.5, size + 1);
+          apply();
+        });
+      }
+    })();
+  </script>
 
   {contributorTrackingId && (
     <script is:inline define:vars={{ contributorTrackingId }}>
@@ -258,7 +302,7 @@ const canonicalUrl = shareUrlObj.href;
   .hero-caption {
     margin-top: 0.5rem;
     padding-left: 0.65rem;
-    border-left: 2px solid var(--accent);
+    border-left: 2px solid #fbbf24;
     font-size: 0.78rem;
     color: var(--text-muted);
     line-height: 1.5;
@@ -335,7 +379,68 @@ const canonicalUrl = shareUrlObj.href;
     text-decoration: none;
   }
 
-  @media (max-width: 680px) {
+  .m-read-progress,
+  .m-article-bar {
+    display: none;
+  }
+
+  @media (max-width: 720px) {
+    .m-read-progress {
+      display: block;
+      position: sticky;
+      top: 48px;
+      z-index: 35;
+      height: 2.5px;
+      width: 100%;
+      background: #e2e8f0;
+    }
+
+    .m-read-progress__bar {
+      height: 100%;
+      width: 0%;
+      background: #2563eb;
+      transition: width 0.08s linear;
+    }
+
+    .m-article-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.55rem 1rem;
+      background: #f8fafc;
+      border-bottom: 1px solid #e2e8f0;
+      font-size: 0.78rem;
+    }
+
+    .m-article-bar__back {
+      color: #2563eb;
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .m-font-controls {
+      display: inline-flex;
+      border: 1px solid #cbd5e1;
+      border-radius: 3px;
+      background: #ffffff;
+      overflow: hidden;
+    }
+
+    .m-font-controls button {
+      border: none;
+      background: transparent;
+      color: #0f1d3d;
+      font-family: inherit;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 0.22rem 0.55rem;
+      cursor: pointer;
+    }
+
+    .m-font-controls button + button {
+      border-left: 1px solid #e2e8f0;
+    }
+
     .article-outer {
       margin-top: 0;
       padding: 0;
@@ -344,27 +449,47 @@ const canonicalUrl = shareUrlObj.href;
     .article-sheet {
       border-left: none;
       border-right: none;
+      border-top: none;
       border-radius: 0;
-      padding: 1.35rem 1rem 2rem;
+      padding: 1.15rem 1rem 2rem;
     }
 
     .article-header {
-      margin-bottom: 1.65rem;
+      margin-bottom: 1.35rem;
     }
 
     .article-title {
-      font-size: 1.42rem;
-      line-height: 1.36;
+      font-size: 1.38rem;
+      line-height: 1.32;
+    }
+
+    .hero-figure {
+      margin: 0 -1rem 1.5rem;
+    }
+
+    .hero-image {
+      border-radius: 0;
+      border-left: none;
+      border-right: none;
+    }
+
+    .hero-caption {
+      margin: 0.5rem 1rem 0;
+      border-left-color: #fbbf24;
     }
 
     .article-footer {
-      margin-top: 2.25rem;
+      margin-top: 2rem;
       flex-direction: column;
       align-items: stretch;
     }
 
     .footer-fb-btn {
       justify-content: center;
+      background: #0f1d3d;
+      color: #ffffff;
+      border-color: #0f1d3d;
+      border-bottom: 2px solid #fbbf24;
     }
   }
 </style>
