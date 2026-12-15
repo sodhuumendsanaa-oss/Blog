@@ -9,7 +9,7 @@ const { quote, author, role } = Astro.props;
 ---
 
 <figure class="qcard">
-  <blockquote class="qcard__text">«{quote}»</blockquote>
+  <blockquote class="qcard__text">"{quote}"</blockquote>
   <figcaption class="qcard__meta">
     <strong>{author}</strong>
     {role && <span> — {role}</span>}
